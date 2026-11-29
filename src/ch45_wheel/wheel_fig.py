@@ -651,40 +651,30 @@ def get_tower_x_positions(
 
 def draw_tower_fig(fig_obj: Drawing, family_desc: str, t_descs: list[str]):
     towers_count = len(t_descs)
-    tower_width = (fig_obj.width / (towers_count + 1)) - (towers_count * 20)
+    t_width = (fig_obj.width / (towers_count + 1)) - (towers_count * 20)
 
     family_y0 = 90
     family_height = 50
-    family_width = tower_width * towers_count
+    family_width = t_width * towers_count
     family_x0 = (fig_obj.width - family_width) / 2
     trapunits = [
         TrapeziodUnit(family_x0, family_y0, family_width, family_desc, family_height)
     ]
-    tower_height = 170
-    tower_y0 = family_y0 + family_height + 10
+    t_height = 170
+    t_y0 = family_y0 + family_height + 10
     if towers_count == 2:
-        tower0_x0 = (fig_obj.width / 2) - tower_width - 10
-        tower1_x0 = (fig_obj.width / 2) + 10
-        trapunits.append(
-            TrapeziodUnit(tower0_x0, tower_y0, tower_width, t_descs[0], tower_height)
-        )
-        trapunits.append(
-            TrapeziodUnit(tower1_x0, tower_y0, tower_width, t_descs[1], tower_height)
-        )
+        t0_x0 = (fig_obj.width / 2) - t_width - 10
+        t1_x0 = (fig_obj.width / 2) + 10
+        trapunits.append(TrapeziodUnit(t0_x0, t_y0, t_width, t_descs[0], t_height))
+        trapunits.append(TrapeziodUnit(t1_x0, t_y0, t_width, t_descs[1], t_height))
     elif towers_count == 3:
-        tower_x0s = get_tower_x_positions(fig_obj.width, tower_width, 3)
-        trapunits.append(
-            TrapeziodUnit(tower_x0s[0], tower_y0, tower_width, t_descs[0], tower_height)
-        )
-        trapunits.append(
-            TrapeziodUnit(tower_x0s[1], tower_y0, tower_width, t_descs[1], tower_height)
-        )
-        trapunits.append(
-            TrapeziodUnit(tower_x0s[2], tower_y0, tower_width, t_descs[2], tower_height)
-        )
+        t_x0s = get_tower_x_positions(fig_obj.width, t_width, 3)
+        trapunits.append(TrapeziodUnit(t_x0s[0], t_y0, t_width, t_descs[0], t_height))
+        trapunits.append(TrapeziodUnit(t_x0s[1], t_y0, t_width, t_descs[1], t_height))
+        trapunits.append(TrapeziodUnit(t_x0s[2], t_y0, t_width, t_descs[2], t_height))
 
     draw_trapezoid_stack(fig_obj, trapunits)
-    draw_tower_land(fig_obj, tower_y0, tower_height, "Land")
+    draw_tower_land(fig_obj, t_y0, t_height, "Land")
 
 
 @dataclass
@@ -1101,6 +1091,15 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
             "tower_descs": ["Clergy", "Nobles", "Mercenaries"],
         },
     }
+    fig1_11_dict = {
+        "fig_title_str": low_trust_str,
+        "sub_title_str": "The King is supported by the Clergy, Nobles, Mercs, Bakers.",
+        "footer_str": "fig1_11",
+        "tower_attrs": {
+            "family_desc": "KingFamily",
+            "tower_descs": ["Clergy", "Nobles", "Mercs", "Bakers"],
+        },
+    }
     return {
         "wheel_fig0_0": get_wheel_fig(fig0_0_dict),
         "wheel_fig0_1": get_wheel_fig(fig0_1_dict),
@@ -1122,6 +1121,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "wheel_fig1_08": get_wheel_fig(fig1_08_dict),
         "wheel_fig1_09": get_wheel_fig(fig1_09_dict),
         "wheel_fig1_10": get_wheel_fig(fig1_10_dict),
+        "wheel_fig1_11": get_wheel_fig(fig1_11_dict),
     }
 
 

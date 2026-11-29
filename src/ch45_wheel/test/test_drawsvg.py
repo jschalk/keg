@@ -1,4 +1,4 @@
-from ch45_wheel.wheel_fig import (
+from ch45_wheel.wheel_fig import (  # TowerBook,; Towerunit,
     TrapeziodUnit,
     draw_contact_rows,
     draw_contacts_row,
@@ -17,8 +17,23 @@ from os.path import exists as os_path_exists
 from pathlib import Path
 from re import Match as re_Match, compile as re_compile
 
+# def test_TowerUnit_Exists():
+#     # ESTABLISH / WHEN
+#     x_towerunit = Towerunit()
+#     # THEN
+#     assert x_towerunit
+#     assert x_towerunit.tower_desc
 
-# TODO reactivate tests where drawsvg library stops failing
+
+# def test_TowerBook_Exists():
+#     # ESTABLISH / WHEN
+#     x_towerbook = TowerBook()
+#     # THEN
+#     assert x_towerbook
+#     assert x_towerbook.family_desc
+#     assert x_towerbook.family_desc
+
+
 def _get_elements_count(d: Drawing) -> int:
     return len(d.__dict__.get("elements"))
 
@@ -279,6 +294,7 @@ def test_get_markdown_wheel_theory_drawings_ReturnsObj_HasExpectedKeys():
         "wheel_fig1_08",
         "wheel_fig1_09",
         "wheel_fig1_10",
+        "wheel_fig1_11",
     }
     assert wheel_theory_filebasenames == expected_wheel_theory_filebasenames
 
