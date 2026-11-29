@@ -43,7 +43,8 @@ def test_Chapters_test_TestsInCorrectDirStructure():
 def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH
-    not_allowed_strs = {"print", "assert", "ESTABLISH"}
+    not_allowed_strs = {"print", "assert", "ESTABLISH", "# THEN", "def test_"}
+    # style.py should not be in the excluded_files list
     excluded_files = {
         "puncher_app.py",
         "ch_create_script.py",
@@ -67,10 +68,8 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
                 print_str_in_py_file_bool = False
                 for not_allowed_str in not_allowed_strs:
                     print_str_in_py_file_bool = not_allowed_str in py_file_str
-                if print_str_in_py_file_bool:
-                    print(f"{not_allowed_str=} {py_file=}")
-                assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has not_allowed_strs str"
-                assert not print_str_in_py_file_bool, assertion_fail_str
+                    assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has {not_allowed_str=}"
+                    assert not print_str_in_py_file_bool, assertion_fail_str
 
 
 def test_Chapters_NonTestFilesDoNotHaveStringFunctionsImports():
@@ -169,7 +168,6 @@ def test_Chapters_ReferenceDir_ref_ExistsForEveryChapter_Scenario0():
         assert chapter_ref_ch_int == chapter_desc_ch_int, assertion_fail_str
 
 
-# TODO create special test that on --rebuild_docs deletes empty chapters
 def test_Chapters_DoNotHaveEmptyDirectories():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH

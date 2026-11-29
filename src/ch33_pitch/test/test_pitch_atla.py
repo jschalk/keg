@@ -8,12 +8,12 @@ def test_AtlaUnit_Exists():
     x_atlaunit = AtlaUnit()
 
     # THEN
-    assert not x_atlaunit.atla_name
-    assert not x_atlaunit.pitch_id
-    assert not x_atlaunit.old_world_dir
-    assert not x_atlaunit.gift_world_dir
-    assert not x_atlaunit.new_world_dir
-    assert not x_atlaunit.difference_report
+    assert x_atlaunit.atla_name is None
+    assert x_atlaunit.pitch_id is None
+    assert x_atlaunit.old_world_dir is None
+    assert x_atlaunit.gift_world_dir is None
+    assert x_atlaunit.new_world_dir is None
+    assert x_atlaunit.difference_report is None
     assert set(x_atlaunit.__dict__.keys()) == {
         "atla_name",
         "pitch_id",
