@@ -111,6 +111,7 @@ In a low trust society model power purely from FamilyUnits and Land.
 <div align="center"><img src="images/wheel_fig1_08.svg" alt="wheel fig1_08" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_09.svg" alt="wheel fig1_09" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_10.svg" alt="wheel fig1_10" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_11.svg" alt="wheel fig1_11" width="60%"></div>   
 
 ### Oligarchy
 
