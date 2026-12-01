@@ -1,0 +1,449 @@
+{
+    "ii00001": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00002": {
+        "attributes": {
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "pledge": {"otx_key": false},
+            "poynt": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00005": {
+        "attributes": {
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "pledge": {"otx_key": false},
+            "poynt": {"otx_key": false},
+            "reason_context": {"otx_key": true},
+            "reason_state": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00007": {
+        "attributes": {
+            "fact_context": {"otx_key": true},
+            "fact_state": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00100": {
+        "attributes": {
+            "c400_number": {"otx_key": false},
+            "epoch_label": {"otx_key": false},
+            "fund_grain": {"otx_key": false},
+            "job_listen_rotations": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "mana_grain": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "monthday_index": {"otx_key": false},
+            "respect_grain": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "yr1_jan1_offset": {"otx_key": false}}
+    },
+    "ii00101": {
+        "attributes": {
+            "bud_time": {"otx_key": true},
+            "celldepth": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "quota": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00102": {
+        "attributes": {
+            "amount": {"otx_key": false},
+            "contact_name": {"otx_key": true},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "tran_time": {"otx_key": true}}
+    },
+    "ii00103": {
+        "attributes": {
+            "cumulative_minute": {"otx_key": true},
+            "hour_label": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00104": {
+        "attributes": {
+            "cumulative_day": {"otx_key": true},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "month_label": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00105": {
+        "attributes": {
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "weekday_label": {"otx_key": false},
+            "weekday_order": {"otx_key": true}}
+    },
+    "ii00106": {
+        "attributes": {
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "offi_time": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00112": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "group_title": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00119": {
+        "attributes": {
+            "addin": {"otx_key": false},
+            "begin": {"otx_key": false},
+            "close": {"otx_key": false},
+            "denom": {"otx_key": false},
+            "gogo_want": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "morph": {"otx_key": false},
+            "numor": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "stop_want": {"otx_key": false}}
+    },
+    "ii00120": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "group_cred_mass": {"otx_key": false},
+            "group_debt_mass": {"otx_key": false},
+            "group_title": {"otx_key": true},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00121": {
+        "attributes": {
+            "contact_cred_mass": {"otx_key": false},
+            "contact_debt_mass": {"otx_key": false},
+            "contact_name": {"otx_key": true},
+            "knot": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00122": {
+        "attributes": {
+            "awardee_title": {"otx_key": true},
+            "give_force": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "take_force": {"otx_key": false}}
+    },
+    "ii00123": {
+        "attributes": {
+            "fact_context": {"otx_key": true},
+            "fact_lower": {"otx_key": false},
+            "fact_state": {"otx_key": false},
+            "fact_upper": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00124": {
+        "attributes": {
+            "knot": {"otx_key": false},
+            "labor_title": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "solo": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00125": {
+        "attributes": {
+            "healer_name": {"otx_key": true},
+            "knot": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00126": {
+        "attributes": {
+            "knot": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "reason_context": {"otx_key": true},
+            "reason_divisor": {"otx_key": false},
+            "reason_lower": {"otx_key": false},
+            "reason_state": {"otx_key": true},
+            "reason_upper": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00127": {
+        "attributes": {
+            "active_requisite": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "reason_context": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00128": {
+        "attributes": {
+            "addin": {"otx_key": false},
+            "begin": {"otx_key": false},
+            "close": {"otx_key": false},
+            "denom": {"otx_key": false},
+            "gogo_want": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "morph": {"otx_key": false},
+            "numor": {"otx_key": false},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "pledge": {"otx_key": false},
+            "poynt": {"otx_key": false},
+            "problem_bool": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "stop_want": {"otx_key": false}}
+    },
+    "ii00129": {
+        "attributes": {
+            "credor_respect": {"otx_key": false},
+            "debtor_respect": {"otx_key": false},
+            "fund_grain": {"otx_key": false},
+            "fund_pool": {"otx_key": false},
+            "knot": {"otx_key": false},
+            "mana_grain": {"otx_key": false},
+            "max_tree_traverse": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "respect_grain": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00136": {
+        "attributes": {
+            "healer_name": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_label": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "problem_bool": {"otx_key": false},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00142": {
+        "attributes": {
+            "inx_knot": {"otx_key": false},
+            "inx_title": {"otx_key": false},
+            "otx_knot": {"otx_key": false},
+            "otx_title": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "unknown_str": {"otx_key": false}}
+    },
+    "ii00143": {
+        "attributes": {
+            "inx_knot": {"otx_key": false},
+            "inx_name": {"otx_key": false},
+            "otx_knot": {"otx_key": false},
+            "otx_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "unknown_str": {"otx_key": false}}
+    },
+    "ii00144": {
+        "attributes": {
+            "inx_knot": {"otx_key": false},
+            "inx_label": {"otx_key": false},
+            "otx_knot": {"otx_key": false},
+            "otx_label": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "unknown_str": {"otx_key": false}}
+    },
+    "ii00145": {
+        "attributes": {
+            "inx_knot": {"otx_key": false},
+            "inx_rope": {"otx_key": false},
+            "otx_knot": {"otx_key": false},
+            "otx_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true},
+            "unknown_str": {"otx_key": false}}
+    },
+    "ii00150": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "group_title_ERASE": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00151": {
+        "attributes": {
+            "contact_name_ERASE": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00152": {
+        "attributes": {
+            "awardee_title_ERASE": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00153": {
+        "attributes": {
+            "fact_context_ERASE": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00154": {
+        "attributes": {
+            "labor_title_ERASE": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00155": {
+        "attributes": {
+            "healer_name_ERASE": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00156": {
+        "attributes": {
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "reason_context": {"otx_key": true},
+            "reason_state_ERASE": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00157": {
+        "attributes": {
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "reason_context_ERASE": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00158": {
+        "attributes": {
+            "person_name": {"otx_key": true},
+            "plan_rope_ERASE": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00159": {
+        "attributes": {
+            "moment_rope": {"otx_key": true},
+            "person_name_ERASE": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00170": {
+        "attributes": {
+            "inx_time": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "otx_time": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00171": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "inx_name": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "otx_name": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00172": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "inx_title": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "otx_title": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00173": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "inx_label": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "otx_label": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00174": {
+        "attributes": {
+            "contact_name": {"otx_key": true},
+            "inx_rope": {"otx_key": false},
+            "moment_rope": {"otx_key": true},
+            "otx_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "spark_face": {"otx_key": true},
+            "spark_num": {"otx_key": true}}
+    },
+    "ii00502": {
+        "attributes": {
+            "spark_face": {"otx_key": true},
+            "moment_rope": {"otx_key": true},
+            "person_name": {"otx_key": true},
+            "plan_rope": {"otx_key": true},
+            "poynt": {"otx_key": false},
+            "knot": {"otx_key": false}}
+    }
+}
