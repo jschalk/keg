@@ -8,7 +8,7 @@ def test_PitchUnit_Exists():
 
     # THEN
     assert not x_pitchunit.pitcher_name
-    assert not x_pitchunit.peer_name
+    assert not x_pitchunit.client_name
     assert not x_pitchunit.gift_promiseunit
     assert not x_pitchunit.request_promiseunit
     assert not x_pitchunit.offer_promiseunit
@@ -18,7 +18,7 @@ def test_PitchUnit_Exists():
         kw.pitcher_name,
         "pitch_active",
         kw.pitch_id,
-        "peer_name",
+        "client_name",
         "gift_promiseunit",
         "gift_spark_num",
         "request_promiseunit",
@@ -34,7 +34,7 @@ def test_pitchunit_shop_ReturnsObj():
 
     # THEN
     assert sue_pitchunit.pitcher_name == exx.sue
-    assert not sue_pitchunit.peer_name
+    assert not sue_pitchunit.client_name
     assert not sue_pitchunit.gift_promiseunit
     assert not sue_pitchunit.request_promiseunit
     assert not sue_pitchunit.offer_promiseunit

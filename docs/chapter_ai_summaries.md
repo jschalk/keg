@@ -1545,7 +1545,7 @@ Ontology note:
 Ch33 is an **early-stage design stub** — its ref file's `chapter_blurb` is incomplete ("Defines Finance Tools for "), and `pitch.py` consists of a dataclass, a generation function, and inline design notes rather than a working implementation.
 
 **`PitchUnit`** is the dataclass representing a negotiation between two persons:
-- `pitcher_name` / `peer_name` — the two parties.
+- `pitcher_name` / `client_name` — the two parties.
 - `pitch_id` / `pitch_active` — identifier and current status of the negotiation.
 - Three `PromiseUnit` slots with associated `SparkInt` sequence numbers:
   - `gift_promiseunit` / `gift_spark_num` — ideas the pitcher is committing to (already bricked).

@@ -3974,7 +3974,6 @@ class Ch42Keywords(str, Enum):
     offer = "offer"
     oil = "oil"
     pay = "pay"
-    peer = "peer"
     person = "person"
     plan = "plan"
     power = "power"

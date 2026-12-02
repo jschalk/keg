@@ -63,7 +63,11 @@ def test_PromiseUnit_Exists():
     promiseunit = PromiseUnit()
     # THEN
     assert not promiseunit.ideas
-    assert set(promiseunit.__dict__.keys()) == {f"{kw.idea}s"}
+    assert set(promiseunit.__dict__.keys()) == {
+        f"{kw.idea}s",
+        kw.spark_face,
+        kw.spark_num,
+    }
 
 
 def test_promiseunit_shop_ReturnsObj():
@@ -71,6 +75,56 @@ def test_promiseunit_shop_ReturnsObj():
     x_promiseunit = promiseunit_shop()
     # THEN
     assert x_promiseunit
+    assert x_promiseunit.spark_face is None
+    assert x_promiseunit.spark_num is None
+    assert x_promiseunit.ideas == {}
+
+
+def test_PromiseUnit_set_idea_Scenario0_SetsAttr_ii00001():
+    # ESTABLISH
+    x_promiseunit = promiseunit_shop()
+    x_idea_type = "ii00001"
+    x_idea_csv = f"""spark_num,spark_face,moment_rope,person_name,contact_name"
+1,{exx.bob},{exx.a23},{exx.sue},{exx.yao}"""
+    assert x_promiseunit.ideas == {}
+
+    # WHEN
+    x_promiseunit.set_idea(x_idea_type, x_idea_csv)
+
+    # THEN
+    assert x_promiseunit.ideas == {x_idea_type: x_idea_csv}
+
+
+def test_PromiseUnit_del_idea_Scenario0_SetsAttr_ii00001():
+    # ESTABLISH
+    x_promiseunit = promiseunit_shop()
+    x0_idea_type = "ii00003"
+    x0_idea_csv = f"""spark_num,spark_face,moment_rope,person_name,contact_name"
+1,{exx.bob},{exx.a23},{exx.sue},{exx.yao}"""
+    x1_idea_type = "ii00001"
+    x1_idea_csv = f"""spark_num,spark_face,moment_rope,person_name,contact_name"
+1,{exx.bob},{exx.a23},{exx.sue},{exx.yao}"""
+    x_promiseunit.set_idea(x0_idea_type, x0_idea_csv)
+    x_promiseunit.set_idea(x1_idea_type, x1_idea_csv)
+    assert x_promiseunit.ideas == {x0_idea_type: x0_idea_csv, x1_idea_type: x1_idea_csv}
+
+    # WHEN
+    x_promiseunit.del_idea(x0_idea_type)
+
+    # THEN
+    assert x_promiseunit.ideas == {x1_idea_type: x1_idea_csv}
+
+
+def test_PromiseUnit_del_idea_Scenario1_SetsAttr_NothingChanges():
+    # ESTABLISH
+    x_promiseunit = promiseunit_shop()
+    x0_idea_type = "ii00003"
+    assert x_promiseunit.ideas == {}
+
+    # WHEN
+    x_promiseunit.del_idea(x0_idea_type)
+
+    # THEN
     assert x_promiseunit.ideas == {}
 
 

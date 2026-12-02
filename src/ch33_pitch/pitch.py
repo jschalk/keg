@@ -11,7 +11,7 @@ class PitchUnit:
     pitcher_name: PersonName = None
     pitch_id: str = None
     pitch_active: bool = None
-    peer_name: PersonName = None
+    client_name: PersonName = None
     gift_promiseunit: PromiseUnit = None
     gift_spark_num: SparkInt = None
     request_promiseunit: PromiseUnit = None
@@ -39,7 +39,7 @@ class PitchUnit:
 
 def pitchunit_shop(
     pitcher_name: PersonName,
-    peer_name: PersonName = None,
+    client_name: PersonName = None,
     gift_ideas: PromiseUnit = None,
     request_ideas: PromiseUnit = None,
     offer_ideas: PromiseUnit = None,

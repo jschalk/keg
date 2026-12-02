@@ -29,17 +29,16 @@ def test_get_promiseidea_config_dict_ReturnsObj():
     promiseidea_config = get_promiseidea_config_dict()
 
     # THEN
-    # TODO rebuild the promise_ii_config file, it needs to hold all ideas
     idea_config_dict = get_idea_config_dict()
     idea_args = get_idea_args()
     idea_jkeys_args = idea_args.get(kw.jkeys)
     idea_jvalues_args = idea_args.get(kw.jvalues)
     expected_promiseidea_cofig = {}
     for idea_type, ii_dict in idea_config_dict.items():
-        ii_brick_type = ii_dict.get("brick_type")
+        ii_brick_type = ii_dict.get(kw.brick_type)
         brick_filename = get_brick_format_filename(ii_brick_type)
         brick_ref_dict = get_brickref_from_file(brick_filename)
-        brick_ref_attrs = brick_ref_dict.get("attributes")
+        brick_ref_attrs = brick_ref_dict.get(kw.attributes)
         # print(f"""{ii_brick_type}""")
 
         ii_config_keys = set(ii_dict.keys())
@@ -53,10 +52,10 @@ def test_get_promiseidea_config_dict_ReturnsObj():
                 elif src_col in idea_jvalues_args:
                     expected_otx_bool = False
                 # print(f"{src_col} {expected_otx_bool=}")
-                expected_attrs_dict[src_col] = {"otx_key": expected_otx_bool}
-            expected_promiseidea_cofig[idea_type] = {"attributes": expected_attrs_dict}
+                expected_attrs_dict[src_col] = {kw.otx_key: expected_otx_bool}
+            expected_promiseidea_cofig[idea_type] = {kw.attributes: expected_attrs_dict}
         else:
-            expected_promiseidea_cofig[idea_type] = {"attributes": brick_ref_attrs}
+            expected_promiseidea_cofig[idea_type] = {kw.attributes: brick_ref_attrs}
     # print(expected_promiseidea_cofig)
     # To override currrent file
     # save_json(promiseidea_config_path(), None, expected_promiseidea_cofig)

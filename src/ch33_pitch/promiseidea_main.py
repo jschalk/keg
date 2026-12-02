@@ -69,7 +69,16 @@ PITCH_NUMERICAL_ARGS = {
 
 @dataclass
 class PromiseUnit:
+    spark_face: str = None
+    spark_num: str = None
     ideas: dict[str,] = None
+
+    def set_idea(self, idea_type: str, idea_csv: str):
+        self.ideas[idea_type] = idea_csv
+
+    def del_idea(self, idea_type: str):
+        if idea_type in self.ideas.keys():
+            self.ideas.pop(idea_type)
 
 
 def promiseunit_shop() -> PromiseUnit:
