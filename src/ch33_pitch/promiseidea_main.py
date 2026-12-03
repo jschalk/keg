@@ -1,4 +1,5 @@
 from ch00_py.file_toolbox import create_path, open_json
+from ch33_pitch._ref.ch33_semantic_types import FaceName, SparkInt
 from dataclasses import dataclass
 
 
@@ -81,5 +82,7 @@ class PromiseUnit:
             self.ideas.pop(idea_type)
 
 
-def promiseunit_shop() -> PromiseUnit:
-    return PromiseUnit(ideas={})
+def promiseunit_shop(
+    spark_face: FaceName = None, spark_num: SparkInt = None
+) -> PromiseUnit:
+    return PromiseUnit(spark_face=spark_face, spark_num=spark_num, ideas={})

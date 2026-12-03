@@ -3634,6 +3634,7 @@ class Ch32Keywords(str, Enum):
 class Ch33Keywords(str, Enum):
     Atla = "Atla"
     Deal = "Deal"
+    FaceName = "FaceName"
     Gift = "Gift"
     Keyword = "Keyword"
     Peer = "Peer"

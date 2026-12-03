@@ -1,4 +1,5 @@
 from ch33_pitch.pitch import PitchUnit, pitchunit_shop
+from ch33_pitch.promiseidea_main import promiseunit_shop
 from ch99_glossary.ch_keyword import Ch33Keywords as kw, ExampleStrs as exx
 
 
@@ -20,33 +21,30 @@ def test_PitchUnit_Exists():
         kw.pitch_id,
         "client_name",
         "gift_promiseunit",
-        "gift_spark_num",
         "request_promiseunit",
-        "request_spark_num",
         "offer_promiseunit",
-        "offer_spark_num",
     }
 
 
-def test_pitchunit_shop_ReturnsObj():
+def test_pitchunit_shop_ReturnsObj_Scenario0():
     # ESTABLISH / WHEN
-    sue_pitchunit = pitchunit_shop(exx.sue)
+    sue_pitchunit = pitchunit_shop(exx.sue, exx.bob)
 
     # THEN
     assert sue_pitchunit.pitcher_name == exx.sue
     assert not sue_pitchunit.client_name
-    assert not sue_pitchunit.gift_promiseunit
-    assert not sue_pitchunit.request_promiseunit
-    assert not sue_pitchunit.offer_promiseunit
+    assert sue_pitchunit.gift_promiseunit == promiseunit_shop(exx.sue, 0)
+    assert sue_pitchunit.request_promiseunit == promiseunit_shop(exx.bob, 1)
+    assert sue_pitchunit.offer_promiseunit == promiseunit_shop(exx.sue, 2)
     assert not sue_pitchunit.pitch_id
 
 
 def test_PitchUnit_validate_spark_nums_ReturnsObj_Scenario0_Basic():
     # ESTABLISH
-    sue_pitchunit = pitchunit_shop(exx.sue)
-    sue_pitchunit.gift_spark_num = 11
-    sue_pitchunit.request_spark_num = 22
-    sue_pitchunit.offer_spark_num = 33
+    sue_pitchunit = pitchunit_shop(exx.sue, exx.bob)
+    sue_pitchunit.gift_promiseunit.spark_num = 11
+    sue_pitchunit.request_promiseunit.spark_num = 22
+    sue_pitchunit.offer_promiseunit.spark_num = 33
     # WHEN
     validate_spark_nums_bool = sue_pitchunit.validate_spark_nums()
     # THEN
@@ -55,10 +53,10 @@ def test_PitchUnit_validate_spark_nums_ReturnsObj_Scenario0_Basic():
 
 def test_PitchUnit_validate_spark_nums_ReturnsObj_Scenario1_False():
     # ESTABLISH
-    sue_pitchunit = pitchunit_shop(exx.sue)
-    sue_pitchunit.gift_spark_num = 30
-    sue_pitchunit.request_spark_num = 22
-    sue_pitchunit.offer_spark_num = 33
+    sue_pitchunit = pitchunit_shop(exx.sue, exx.bob)
+    sue_pitchunit.gift_promiseunit.spark_num = 30
+    sue_pitchunit.request_promiseunit.spark_num = 22
+    sue_pitchunit.offer_promiseunit.spark_num = 33
     # WHEN
     validate_spark_nums_bool = sue_pitchunit.validate_spark_nums()
     # THEN
@@ -67,10 +65,10 @@ def test_PitchUnit_validate_spark_nums_ReturnsObj_Scenario1_False():
 
 def test_PitchUnit_validate_spark_nums_ReturnsObj_Scenario2_False():
     # ESTABLISH
-    sue_pitchunit = pitchunit_shop(exx.sue)
-    sue_pitchunit.gift_spark_num = 11
-    sue_pitchunit.request_spark_num = 35
-    sue_pitchunit.offer_spark_num = 33
+    sue_pitchunit = pitchunit_shop(exx.sue, exx.bob)
+    sue_pitchunit.gift_promiseunit.spark_num = 11
+    sue_pitchunit.request_promiseunit.spark_num = 35
+    sue_pitchunit.offer_promiseunit.spark_num = 33
     # WHEN
     validate_spark_nums_bool = sue_pitchunit.validate_spark_nums()
     # THEN
