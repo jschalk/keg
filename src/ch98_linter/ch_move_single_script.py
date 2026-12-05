@@ -2,7 +2,8 @@
 # Open up CMD, change directory to repo
 # $env:PYTHONPATH = "src"
 # python -m ch98_linter.create_notebook_script
-# TODO create linter test that all files ending in "script.py" have a how to use at the beginning
+# TODO create linter test that all files ending in "script.py" have a how use text
+# TODO maybe consider making new chapter with only helper file scripts
 
 from ch00_py.file_toolbox import open_file, open_json, save_file, save_json
 from ch01_keyword.keyword_class_builder import (
