@@ -1,3 +1,8 @@
+# HOW TO USE:
+# Open up CMD, change directory to repo
+# $env:PYTHONPATH = "src"
+# python -m ch98_linter.create_notebook_script
+
 # test_file_path = "src\ch22_etl_config\test\z_heard\test_heard_agg_update_reasonnum_columns.py"
 # test_name = "test_get_update_prncase_inx_epoch_diff_sqlstr_SetsColumnValues"
 

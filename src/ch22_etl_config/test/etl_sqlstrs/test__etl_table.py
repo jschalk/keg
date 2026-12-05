@@ -231,7 +231,7 @@ def test_get_etl_stage_types_config_dict_ReturnsObj_Scenario0_IsFullyPopulated()
         kw.i_src,
         kw.i_dst,
         kw.b_src,
-        kw.lego,
+        kw.gold,
     }
     expected_abbv9_stage_types = {
         kw.heard_agg,
@@ -246,7 +246,7 @@ def test_get_etl_stage_types_config_dict_ReturnsObj_Scenario0_IsFullyPopulated()
         kw.ideax_dst,
         kw.ideax_src,
         kw.brick_src,
-        kw.legox_mst,
+        kw.goldx_mst,
     }
     track_stage_type_orders = {}
     for stage_type, stage_type_dict in etl_stage_types_config.items():
@@ -288,7 +288,7 @@ def test_get_ordered_stage_types_ReturnsObj():
         kw.h_raw,
         kw.h_agg,
         kw.h_vld,
-        kw.lego,
+        kw.gold,
         kw.i_dst,
     ]
     print(expected_ordered_stage_types)

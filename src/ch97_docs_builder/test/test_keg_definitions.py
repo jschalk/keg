@@ -19,7 +19,7 @@ from ch18_jargon.jargon_config import (
 )
 from ch21_brick.brick_config import get_brick_config_dict
 from ch22_etl_config.etl_config import get_etl_stage_types_config_dict
-from ch26_heard.heard import etl_heard_raw_tables_to_lego_moment_ote1_agg
+from ch26_heard.heard import etl_heard_raw_tables_to_gold_moment_ote1_agg
 from ch97_docs_builder._ref.ch97_semantic_types import (
     AudieTitle,
     BossMass,
@@ -121,7 +121,7 @@ def test_get_keywords_definitions_ReturnsObj_Check_moment_ote1_agg():
     keywords_definitions = get_keywords_definitions()
 
     # THEN
-    moment_ote1_agg_desc = inspect_getdoc(etl_heard_raw_tables_to_lego_moment_ote1_agg)
+    moment_ote1_agg_desc = inspect_getdoc(etl_heard_raw_tables_to_gold_moment_ote1_agg)
     assert moment_ote1_agg_desc in keywords_definitions.get(kw.moment_ote1_agg)
 
 

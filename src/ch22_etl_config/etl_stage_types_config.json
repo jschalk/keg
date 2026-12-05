@@ -14,6 +14,11 @@
     "description": "Brick files. Brick formats with SparkNum.", 
     "stage_type_order": 2
   }, 
+  "gold": {
+    "abbv9": "goldx_mst", 
+    "description": "File buildout of Moments and PersonUnits", 
+    "stage_type_order": 13
+  }, 
   "h_agg": {
     "abbv9": "heard_agg", 
     "description": "Populated by aggregated Heard Raw tables. Tash number conversions take place here.", 
@@ -43,11 +48,6 @@
     "abbv9": "brick_vld", 
     "description": "Brick Valid: The Brick Agg tables filtered to correct datatypes. ", 
     "stage_type_order": 6
-  }, 
-  "lego": {
-    "abbv9": "legox_mst", 
-    "description": "File buildout of Moments and PersonUnits", 
-    "stage_type_order": 13
   }, 
   "s_agg": {
     "abbv9": "sound_agg", 

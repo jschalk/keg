@@ -58,7 +58,7 @@ Two KPIs are currently defined, both implemented as `CREATE TABLE AS SELECT` SQL
 
 **Google Calendar day-punches (`gcalendar.py`)**
 
-`lego_to_person_gcal_day_punchs(world_dir, person_name, day, focus_group_title)` — the most operationally complex function in ch31:
+`gold_to_person_gcal_day_punchs(world_dir, person_name, day, focus_group_title)` — the most operationally complex function in ch31:
 1. Loads the person's job `PersonUnit` from disk.
 2. Calls `add_epoch_planunit` and `set_epoch_fact` (from ch14) to inject the current datetime's `TimeNum` as a fact into the person's plan tree.
 3. Runs `thinkout()` to re-evaluate plan activation at that specific point in time.

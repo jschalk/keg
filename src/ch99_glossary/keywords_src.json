@@ -553,6 +553,8 @@
     "sort_ordinal": 108, 
     "valid_ch": "7, 8, 9, 10, 14, 18, 19, 21, 22, 23, 26, 27, 33, 63, 90"
   }, 
+  "gold": {"valid_ch": "22, 26, 27, 30, 31, 32, 90, 97"}, 
+  "goldx_mst": {"valid_ch": "22"}, 
   "grateful": {"valid_ch": "41, 42, 54"}, 
   "gravity": {"valid_ch": "41"}, 
   "group_cred_mass": {"sort_ordinal": 113, "valid_ch": "3, 8, 9, 10, 18, 19, 21, 22, 23, 27, 33, 63"}, 
@@ -702,8 +704,6 @@
   "land": {"valid_ch": "41, 42, 44, 45"}, 
   "lasso": {"valid_ch": "10, 11, 12, 15, 22, 26, 27, 30, 31, 32"}, 
   "last_lesson_id": {"valid_ch": "8, 10, 11"}, 
-  "lego": {"valid_ch": "22, 26, 27, 30, 31, 32, 90, 97"}, 
-  "legox_mst": {"valid_ch": "22"}, 
   "lift": {"valid_ch": "45"}, 
   "linchpin": {"valid_ch": "45"}, 
   "listener": {"valid_ch": "11"}, 

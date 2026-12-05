@@ -505,7 +505,7 @@ def get_person_gcal_day_punchs(
     return day_punchs
 
 
-def lego_to_person_gcal_day_punchs(
+def gold_to_person_gcal_day_punchs(
     world_dir: str,
     person_name: PersonName,
     day: datetime,

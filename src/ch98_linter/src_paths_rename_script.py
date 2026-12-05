@@ -1,6 +1,7 @@
 # HOW TO USE:
 # Open up CMD, change directory to repo
-# Enter this: python -m src.ch98_linter.src_paths_rename
+# $env:PYTHONPATH = "src"
+# python -m ch98_linter.src_paths_rename_script
 # And this:
 from ch98_linter.ch_move_tool import rename_files_and_dirs_4times
 from inspect import getfile as inspect_getfile

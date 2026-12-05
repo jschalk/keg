@@ -14,10 +14,10 @@ from ch23_idea_src.idea_csv import (
     add_personunit_to_idea_csv_strs,
     create_init_idea_csv_strs,
 )
-from ch30_idea_dst._ref.ch30_path import create_lego0001_path
-from ch30_idea_dst.lego_db2df import (
+from ch30_idea_dst._ref.ch30_path import create_gold0001_path
+from ch30_idea_dst.gold_db2df import (
     collect_full_world_idea_csv_strs,
-    create_lego0001_file,
+    create_gold0001_file,
 )
 from ch99_glossary.ch_keyword import Ch30Keywords as kw, ExampleStrs as exx
 from os.path import exists as os_path_exists
@@ -253,26 +253,26 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario4_JargonRowsInDB(
     assert ii00145_csv == expected_ii00145_csv
 
 
-def test_create_lego0001_file_CreatesFile_Scenario0_NoMomentUnits(
+def test_create_gold0001_file_CreatesFile_Scenario0_NoMomentUnits(
     temp3_fs,
 ):
     # ESTABLISH
     world_dir = str(temp3_fs)
     output_dir = create_path(world_dir, "output")
-    lego0001_path = create_lego0001_path(output_dir)
-    assert os_path_exists(lego0001_path) is False
+    gold0001_path = create_gold0001_path(output_dir)
+    assert os_path_exists(gold0001_path) is False
 
     # WHEN
-    create_lego0001_file(world_dir, output_dir, exx.sue)
+    create_gold0001_file(world_dir, output_dir, exx.sue)
 
     # THEN
-    assert os_path_exists(lego0001_path)
-    bob_lego0001_sheetnames = get_sheet_names(lego0001_path)
+    assert os_path_exists(gold0001_path)
+    bob_gold0001_sheetnames = get_sheet_names(gold0001_path)
     idea_csv_strs = create_init_idea_csv_strs()
-    assert set(bob_lego0001_sheetnames) == set(idea_csv_strs.keys())
+    assert set(bob_gold0001_sheetnames) == set(idea_csv_strs.keys())
 
 
-def test_create_lego0001_file_CreatesFile_Scenario1_JargonRowsInDB(
+def test_create_gold0001_file_CreatesFile_Scenario1_JargonRowsInDB(
     temp3_fs,
 ):
     # ESTABLISH database with jargon data
@@ -317,26 +317,26 @@ def test_create_lego0001_file_CreatesFile_Scenario1_JargonRowsInDB(
         cursor.execute(insert_trlcore_sqlstr)
     db_conn.close()
 
-    lego0001_path = create_lego0001_path(output_dir)
-    assert os_path_exists(lego0001_path) is False
+    gold0001_path = create_gold0001_path(output_dir)
+    assert os_path_exists(gold0001_path) is False
 
     # WHEN
-    create_lego0001_file(world_dir, output_dir, exx.yao, False)
+    create_gold0001_file(world_dir, output_dir, exx.yao, False)
 
     # THEN
-    assert os_path_exists(lego0001_path)
-    bob_lego0001_sheetnames = get_sheet_names(lego0001_path)
-    print(f"{bob_lego0001_sheetnames=}")
+    assert os_path_exists(gold0001_path)
+    bob_gold0001_sheetnames = get_sheet_names(gold0001_path)
+    print(f"{bob_gold0001_sheetnames=}")
     idea_csv_strs = create_init_idea_csv_strs()
-    assert set(bob_lego0001_sheetnames) == set(idea_csv_strs.keys())
+    assert set(bob_gold0001_sheetnames) == set(idea_csv_strs.keys())
     ii00142_str = "ii00142"
     ii00143_str = "ii00143"
     ii00144_str = "ii00144"
     ii00145_str = "ii00145"
-    ii00142_df = pandas_read_excel(lego0001_path, ii00142_str)
-    ii00143_df = pandas_read_excel(lego0001_path, ii00143_str)
-    ii00144_df = pandas_read_excel(lego0001_path, ii00144_str)
-    ii00145_df = pandas_read_excel(lego0001_path, ii00145_str)
+    ii00142_df = pandas_read_excel(gold0001_path, ii00142_str)
+    ii00143_df = pandas_read_excel(gold0001_path, ii00143_str)
+    ii00144_df = pandas_read_excel(gold0001_path, ii00144_str)
+    ii00145_df = pandas_read_excel(gold0001_path, ii00145_str)
     assert len(ii00142_df) == 0
     assert len(ii00143_df) == 2
     assert len(ii00144_df) == 0

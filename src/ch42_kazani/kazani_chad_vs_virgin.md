@@ -142,7 +142,7 @@ One good example would be Boris Yeltsin
 
 I think this is a great, and a very precise observation
 
-<div align="center"><img src="images/yelstin_tweet.webp" alt="Tweet by LegoRacers2 describing how handsome Boris Yelstin was" width="600"></div>
+<div align="center"><img src="images/yelstin_tweet.webp" alt="Tweet by GoldRacers2 describing how handsome Boris Yelstin was" width="600"></div>
 
 Because, indeed, Yeltsin looks nothing like a “normal” Russian politician, of a type we see on TV. In fact, I have a much time imagining him as a republican politician from a flyover state rather than as something who could make a career now, in Putin’s Russia.
 

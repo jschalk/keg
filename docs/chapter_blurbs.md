@@ -29,8 +29,8 @@ What does each one do?
 - **ch23_idea_src**: Defines the 'Idea Src' process. Data going to 'Bricks'.
 - **ch24_etl_brick**: Defines the 'Etl Bricks' process. From 'Source Ideas' to 'Sound'.
 - **ch25_sound**: Defines the 'Sound' process. From 'Bricks' to 'Heard'.
-- **ch26_heard**: Defines the 'Heard' process. From 'Sound' to 'lego'.
-- **ch27_lego**: Defines the lego stage of data. Source of Job Persons, complete Moment data.
+- **ch26_heard**: Defines the 'Heard' process. From 'Sound' to 'gold'.
+- **ch27_gold**: Defines the gold stage of data. Source of Job Persons, complete Moment data.
 - **ch30_idea_dst**: Defines how ideas for outside audiences are created.
 - **ch31_kpi**: Defines the analytics outcomes of completed MomentUnits.
 - **ch32_world**: Defines WorldDirs that admin MomentUnits input data and outcomes

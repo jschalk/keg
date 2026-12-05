@@ -3,7 +3,7 @@ from ch22_etl_config.etl_sqlstr import (
     create_sound_and_heard_tables,
 )
 from ch23_idea_src.idea_csv import create_init_idea_csv_strs
-from ch30_idea_dst.lego_db2df import (
+from ch30_idea_dst.gold_db2df import (
     add_jargon_rows_to_idea_csv_strs,
     add_to_ii00142_csv,
     add_to_ii00143_csv,

@@ -17,7 +17,7 @@ from ch07_plan.plan import planunit_shop
 from ch08_person_logic.person_main import personunit_shop
 from ch20_db_tool.db_toolbox import get_row_count
 from ch22_etl_config.etl_sqlstr import create_job_tables
-from ch27_lego.lego_job2db import (
+from ch27_gold.gold_job2db import (
     ObjKeysHolder,
     insert_job_obj,
     insert_job_prnawar,

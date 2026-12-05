@@ -3,15 +3,15 @@ from ch05_rope.rope import create_rope
 from ch20_db_tool.db_toolbox import get_row_count
 from ch21_brick.brick_db_tool import create_brick_sorted_table, save_sheet
 from ch22_etl_config.etl_sqlstr import create_prime_tablename
-from ch27_lego.lego_core import get_max_b_agg_spark_num
-from ch32_world.world import WorldDir, idea_sheets_to_lego_mstr, worlddir_shop
+from ch27_gold.gold_core import get_max_b_agg_spark_num
+from ch32_world.world import WorldDir, idea_sheets_to_gold_mstr, worlddir_shop
 from ch99_glossary.ch_keyword import Ch32Keywords as kw, ExampleStrs as exx
 from os.path import exists as os_path_exists
 from pandas import DataFrame
 from sqlite3 import connect as sqlite3_connect
 
 
-def test_idea_sheets_to_lego_mstr_Scenario0_CreatesDatabaseFile(
+def test_idea_sheets_to_gold_mstr_Scenario0_CreatesDatabaseFile(
     temp3_fs,
 ):  # sourcery skip: extract-method
     # ESTABLISH:
@@ -59,7 +59,7 @@ def test_idea_sheets_to_lego_mstr_Scenario0_CreatesDatabaseFile(
     assert not os_path_exists(b_src_dir_file_path)
 
     # WHEN
-    idea_sheets_to_lego_mstr(fay_wdir)
+    idea_sheets_to_gold_mstr(fay_wdir)
 
     # THEN
     assert not os_path_exists(ideas_src_dir_file_path)
@@ -146,7 +146,7 @@ def create_brick_agg_record(wdir: WorldDir, spark_num: int):
     db_conn.close()
 
 
-def test_idea_sheets_to_lego_mstr_Scenario1_DatabaseFileExists(
+def test_idea_sheets_to_gold_mstr_Scenario1_DatabaseFileExists(
     temp3_fs,
 ):  # sourcery skip: extract-method
     # ESTABLISH:
@@ -183,7 +183,7 @@ def test_idea_sheets_to_lego_mstr_Scenario1_DatabaseFileExists(
     assert not os_path_exists(b_src_dir_file_path)
 
     # WHEN
-    idea_sheets_to_lego_mstr(fay_wdir)
+    idea_sheets_to_gold_mstr(fay_wdir)
 
     # THEN
     assert os_path_exists(fay_db_path)

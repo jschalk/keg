@@ -4,7 +4,7 @@ from ch10_person_lesson.lasso import lassounit_shop
 from ch12_bud.bud_main import tranbook_shop
 from ch15_moment.moment_main import momentunit_shop
 from ch20_db_tool.db_toolbox import db_table_exists, get_row_count
-from ch27_lego.lego_core import (
+from ch27_gold.gold_core import (
     CREATE_MOMENT_TRANBOOK_NETS_SQLSTR,
     etl_moment_json_contact_nets_to_moment_tranbook_nets_table,
     insert_tranunit_contacts_net,

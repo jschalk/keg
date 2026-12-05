@@ -1198,7 +1198,7 @@ The sound layer is where the data first becomes semantically trustworthy — typ
 ## 2. Prompt Used to Build This
 
 From `ch26_ref.json`:
-> "Defines the 'Heard' process. Where valid 'Sound' data is aggregated into clean 'lego' data."
+> "Defines the 'Heard' process. Where valid 'Sound' data is aggregated into clean 'gold' data."
 
 Ontology note:
 > "Sounds are turned into trusted concepts, Tash interpreted (time conversion included) and produces Moment and Person objects."
@@ -1232,25 +1232,25 @@ Ontology note:
 
 **`etl_heard_vld_tables_to_mind_moment_jsons(cursor, moment_mstr_dir)`** — iterates all `moment_rope`s from `momentunit_h_vld`, calls `get_moment_dict_from_heard_tables` for each, and writes the result as a `moment.json` file to the appropriate directory. The inline comment notes a known architectural tension: using rope-based file paths is idiomatic but problematic when `moment_rope` contains characters that don't jargon to valid OS paths — a hash-based directory scheme is suggested as an alternative.
 
-**`etl_heard_raw_tables_to_lego_moment_ote1_agg`** — builds the `moment_ote1_agg` table: a mapping of `(moment_rope, person_name, spark_num) → bud_time`, which tells later chapters which spark to apply at which budget time.
+**`etl_heard_raw_tables_to_gold_moment_ote1_agg`** — builds the `moment_ote1_agg` table: a mapping of `(moment_rope, person_name, spark_num) → bud_time`, which tells later chapters which spark to apply at which budget time.
 
-**`etl_heard_vld_to_lego_spark_person_csvs`** — splits validated `h_vld` person dimension tables into per-moment/per-person/per-spark CSV files on disk, organized as `moments/{moment}/persons/{person}/sparks/{spark_num}/{dimen_h_vld_put.csv}`. These CSVs are the raw material later chapters convert into `LessonUnit`s.
+**`etl_heard_vld_to_gold_spark_person_csvs`** — splits validated `h_vld` person dimension tables into per-moment/per-person/per-spark CSV files on disk, organized as `moments/{moment}/persons/{person}/sparks/{spark_num}/{dimen_h_vld_put.csv}`. These CSVs are the raw material later chapters convert into `LessonUnit`s.
 
-# ch27_lego — Chapter Summary
+# ch27_gold — Chapter Summary
 
 *This summary is authored by AI 5-26-2026.*
 
 ## 1. Title and Summary Declaration
 
-**Chapter 27 — `ch27_lego`**
-**"Lego — the final ETL stage: assembling PersonAtoms from heard CSVs into LessonUnits, applying them cumulatively to produce gut files, running the listening pipeline, and loading job PersonUnits into the database"**
+**Chapter 27 — `ch27_gold`**
+**"Gold — the final ETL stage: assembling PersonAtoms from heard CSVs into LessonUnits, applying them cumulatively to produce gut files, running the listening pipeline, and loading job PersonUnits into the database"**
 
 ---
 
 ## 2. Prompt Used to Build This
 
 From `ch27_ref.json`:
-> "Defines the lego stage of data. Source of Job Persons, complete Moment data."
+> "Defines the gold stage of data. Source of Job Persons, complete Moment data."
 
 Ontology note:
 > "The most static and clear of all etl stages. Everything has been calculated except for audience idea."
@@ -1272,19 +1272,19 @@ Ch27 is the final integration point of the entire ETL pipeline. It imports from 
 - **ch20_db_tool**: `delete_all_duplicate_rows`, `get_db_tables`.
 - **ch21_brick**: `get_brick_sqlite_types` for type-aware CSV parsing.
 - **ch22_etl_config**: Path helpers, `create_job_tables`, `create_prime_tablename`, `save_to_split_csvs`.
-- **ch27_lego.lego_job2db**: `insert_job_obj` — inserts a fully evaluated job `PersonUnit` into all job-tracking SQLite tables.
+- **ch27_gold.gold_job2db**: `insert_job_obj` — inserts a fully evaluated job `PersonUnit` into all job-tracking SQLite tables.
 
 ---
 
 ## 4. Summary of What This Chapter Does
 
-`ch27_lego` is where all ETL threads converge into running `PersonUnit` and `MomentUnit` objects.
+`ch27_gold` is where all ETL threads converge into running `PersonUnit` and `MomentUnit` objects.
 
 **`etl_moment_ote1_agg_csvs_to_jsons`** — converts the `moment_ote1_agg` CSVs (from ch26) into JSON dicts mapping `person_name → bud_time → spark_num`, creating the lookup table that tells the system which spark to apply at each budget time.
 
-**`etl_lego_spark_person_csvs_to_lesson_json`** — walks the `moments/{moment}/persons/{person}/sparks/{spark_num}/` directory tree (written by ch26) and for each spark directory, reads all `h_vld_put` and `h_vld_del` CSVs, reconstructs `PersonAtom`s row by row (skipping provenance columns `spark_face`, `spark_num`, `moment_rope`, `person_name`), assembles them into a `LessonUnit`'s `PersonDelta`, and saves the result as `spark_all_lesson.json`.
+**`etl_gold_spark_person_csvs_to_lesson_json`** — walks the `moments/{moment}/persons/{person}/sparks/{spark_num}/` directory tree (written by ch26) and for each spark directory, reads all `h_vld_put` and `h_vld_del` CSVs, reconstructs `PersonAtom`s row by row (skipping provenance columns `spark_face`, `spark_num`, `moment_rope`, `person_name`), assembles them into a `LessonUnit`'s `PersonDelta`, and saves the result as `spark_all_lesson.json`.
 
-**`etl_lego_spark_lesson_json_to_spark_inherited_personunits`** — the cumulative application loop. For each person across all moments, it walks sparks in order. For each spark:
+**`etl_gold_spark_lesson_json_to_spark_inherited_personunits`** — the cumulative application loop. For each person across all moments, it walks sparks in order. For each spark:
 1. Loads the previous spark's `PersonUnit` from disk (or creates an empty one for spark 0).
 2. Loads the current spark's `LessonUnit` from `spark_all_lesson.json`.
 3. Calls `get_minimal_persondelta` to strip no-op atoms.
@@ -1296,17 +1296,17 @@ This is the moment when the full atom-based version history from ch09/ch10 is re
 
 **`etl_spark_inherited_personunits_to_mind_gut`** — identifies the max spark number for each person (the most recent state) and copies that `PersonUnit` JSON to the person's `gut` file — their current belief system.
 
-**`add_lego_epoch_to_mind_guts`** — injects the shared epoch into all gut files via `MomentUnit.add_epoch_to_guts()`.
+**`add_gold_epoch_to_mind_guts`** — injects the shared epoch into all gut files via `MomentUnit.add_epoch_to_guts()`.
 
 **`etl_mind_guts_to_mind_jobs`** — calls `MomentUnit.generate_all_jobs()` for each moment, running the full listening pipeline (ch11) across all persons to produce job files.
 
-**`etl_mind_job_jsons_to_job_tables`** — loads each person's job `PersonUnit` and inserts it into the SQLite job tables via `lego_job2db.insert_job_obj`, making the final computed state queryable from SQL.
+**`etl_mind_job_jsons_to_job_tables`** — loads each person's job `PersonUnit` and inserts it into the SQLite job tables via `gold_job2db.insert_job_obj`, making the final computed state queryable from SQL.
 
 **`calc_moment_bud_contact_mandate_net_ledgers`** — orchestrates the full cell-tree pipeline from ch15: builds root cells from `ote1` data, creates cell trees, propagates found facts, computes decrees, sets mandates, and generates bud mandate ledgers — the fund-distribution calculation for each budget time point.
 
 **`create_last_run_metrics_json`** — records the max `spark_num` seen across all `b_agg` tables, providing a aguamark for the next ETL run.
 
-`lego_job2db.py` provides `insert_job_obj` which calls `thinkout()` on the job `PersonUnit` and inserts the resulting contacts, memberships, plans, reasons, facts, and fund metrics into dedicated `_job` SQLite tables — making the fully evaluated, post-listening state of every person queryable.
+`gold_job2db.py` provides `insert_job_obj` which calls `thinkout()` on the job `PersonUnit` and inserts the resulting contacts, memberships, plans, reasons, facts, and fund metrics into dedicated `_job` SQLite tables — making the fully evaluated, post-listening state of every person queryable.
 
 # ch30_idea_dst — Chapter Summary
 
@@ -1353,18 +1353,18 @@ Ch30 is the **output inverse of ch23** — where ch23 reads human-authored idea 
 2. For each person within each moment, loads the **gut** `PersonUnit` (the person's own belief system, not the job) and calls `add_personunit_to_idea_csv_strs` to serialize their full plan tree, contacts, reasons, facts, etc.
 3. Opens the world SQLite database, creates sound/heard tables if absent, then calls `add_jargon_rows_to_idea_csv_strs` to append validated translation mappings (from `trltitl_s_vld`, `trlname_s_vld`, `trllabe_s_vld`, `trlrope_s_vld` joined with `trlcore_s_vld`) into the four translation idea sheets (`ii00142`–`ii00145`).
 
-**`create_lego0001_file(world_dir, output_dir, world_name)`** — produces the **world-level** output Excel:
+**`create_gold0001_file(world_dir, output_dir, world_name)`** — produces the **world-level** output Excel:
 - Calls `collect_full_world_idea_csv_strs`.
 - Replaces the `spark_face` column value with `world_name` on every sheet (re-attributing all data to the world as author for the audience).
 - Deletes the `spark_num` column (internal provenance not relevant to the audience).
-- Writes the result as `lego0001.xlsx` and optionally prettifies it.
+- Writes the result as `gold0001.xlsx` and optionally prettifies it.
 
-**`create_lego0002_file(world_dir, output_dir, person_name)`** — produces a **person-level** output Excel:
+**`create_gold0002_file(world_dir, output_dir, person_name)`** — produces a **person-level** output Excel:
 - Collects only the moments and **job** `PersonUnit`s (the post-listening state) for the specified person.
 - Strips both `spark_face` and `spark_num` columns entirely.
 - Writes as `{person_name}_ideas.xlsx`, removes empty sheets, and prettifies.
 
-The distinction between `lego0001` (gut-based, world-attributed) and `lego0002` (job-based, person-scoped) reflects the gut/job duality established in ch11: the world sees raw belief systems; a person sees their listening-synthesized agenda.
+The distinction between `gold0001` (gut-based, world-attributed) and `gold0002` (job-based, person-scoped) reflects the gut/job duality established in ch11: the world sees raw belief systems; a person sees their listening-synthesized agenda.
 
 # ch31_kpi — Chapter Summary
 
@@ -1426,7 +1426,7 @@ Two KPIs are currently defined, both implemented as `CREATE TABLE AS SELECT` SQL
 
 **Google Calendar day-punches (`gcalendar.py`)**
 
-`lego_to_person_gcal_day_punchs(world_dir, person_name, day, focus_group_title)` — the most operationally complex function in ch31:
+`gold_to_person_gcal_day_punchs(world_dir, person_name, day, focus_group_title)` — the most operationally complex function in ch31:
 1. Loads the person's job `PersonUnit` from disk.
 2. Calls `add_epoch_planunit` and `set_epoch_fact` (from ch14) to inject the current datetime's `TimeNum` as a fact into the person's plan tree.
 3. Runs `thinkout()` to re-evaluate plan activation at that specific point in time.
@@ -1442,7 +1442,7 @@ Two KPIs are currently defined, both implemented as `CREATE TABLE AS SELECT` SQL
 ## 1. Title and Summary Declaration
 
 **Chapter 32 — `ch32_world`**
-**"WorldDir — the top-level orchestrator: a single entry point that runs the complete ETL pipeline from idea sheets to lego output and KPIs"**
+**"WorldDir — the top-level orchestrator: a single entry point that runs the complete ETL pipeline from idea sheets to gold output and KPIs"**
 
 ---
 
@@ -1466,9 +1466,9 @@ Ch32 imports from every ETL chapter (ch23–ch31) simultaneously — it is the c
 - **ch24_etl_brick**: All six brick ETL stage functions.
 - **ch25_sound**: All four sound ETL stage functions.
 - **ch26_heard**: All seven heard ETL stage functions.
-- **ch27_lego**: All eleven lego ETL stage functions.
-- **ch30_idea_dst**: `create_lego0001_file` — world-level idea export.
-- **ch31_kpi**: `create_calendar_markdown_files`, `populate_kpi_bundle`, `lego_to_person_gcal_day_punchs`, `copy_person_day_punches_to_dst_dir`, `get_day_punchs_persons`.
+- **ch27_gold**: All eleven gold ETL stage functions.
+- **ch30_idea_dst**: `create_gold0001_file` — world-level idea export.
+- **ch31_kpi**: `create_calendar_markdown_files`, `populate_kpi_bundle`, `gold_to_person_gcal_day_punchs`, `copy_person_day_punches_to_dst_dir`, `get_day_punchs_persons`.
 
 New semantic type: `WorldName` (a `str`) — identifies a world, the top-level container for one or more disjoint `MomentUnit`s.
 
@@ -1487,22 +1487,22 @@ New semantic type: `WorldName` (a `str`) — identifies a world, the top-level c
 - `ideas_src_dir` — where human-authored idea Excel files are placed.
 - `output_dir` — where output Excel files and CSVs are written.
 
-**`brick_sheets_to_lego_with_cursor(cursor, bricks_src_dir, moment_mstr_dir)`** — the complete ordered ETL pipeline as a single function. Called with an open SQLite cursor, it executes all ~20 ETL stage functions in sequence:
+**`brick_sheets_to_gold_with_cursor(cursor, bricks_src_dir, moment_mstr_dir)`** — the complete ordered ETL pipeline as a single function. Called with an open SQLite cursor, it executes all ~20 ETL stage functions in sequence:
 1. `etl_brick_dfs_to_brick_raw_tables` through `etl_brick_vld_tables_to_sound_raw_tables` (ch24 — brick validation).
 2. `etl_sound_raw_tables_to_sound_agg_tables` through `etl_sound_vld_tables_to_heard_raw_tables` (ch25 — sound/translation).
-3. `etl_heard_raw_tables_to_heard_agg_tables` through `etl_heard_vld_to_lego_spark_person_csvs` (ch26 — heard/reconstruction).
-4. `etl_lego_spark_person_csvs_to_lesson_json` through `calc_moment_bud_contact_mandate_net_ledgers` (ch27 — lego/listening).
+3. `etl_heard_raw_tables_to_heard_agg_tables` through `etl_heard_vld_to_gold_spark_person_csvs` (ch26 — heard/reconstruction).
+4. `etl_gold_spark_person_csvs_to_lesson_json` through `calc_moment_bud_contact_mandate_net_ledgers` (ch27 — gold/listening).
 5. `etl_mind_job_jsons_to_job_tables` + `etl_moment_json_contact_nets_to_moment_tranbook_nets_table` (ch27 — DB population).
 6. `populate_kpi_bundle` + `create_last_run_metrics_json` (ch31/ch27 — analytics).
 
-**`brick_sheets_to_lego_mstr(worlddir)`** — wraps the above in a `sqlite3_connect` context manager, commits, and optionally exports the full database to a formatted Excel file via `save_and_reformat_db_export`.
+**`brick_sheets_to_gold_mstr(worlddir)`** — wraps the above in a `sqlite3_connect` context manager, commits, and optionally exports the full database to a formatted Excel file via `save_and_reformat_db_export`.
 
-**`idea_sheets_to_lego_mstr(worlddir)`** — the end-to-end user-facing pipeline:
+**`idea_sheets_to_gold_mstr(worlddir)`** — the end-to-end user-facing pipeline:
 1. Reads the current `max_b_agg_spark_num` from the existing database (to avoid re-processing already-ingested sparks).
 2. Calls `ideas_sheets_to_brick_sheets` (ch23) to convert idea sheets to brick sheets.
-3. Calls `brick_sheets_to_lego_mstr`.
+3. Calls `brick_sheets_to_gold_mstr`.
 
-**`idea_sheets_to_gcal_day_punchs(worlddir, person_names, day)`** — runs `idea_sheets_to_lego_mstr` then generates Google Calendar day-punch files for each named person for the given day.
+**`idea_sheets_to_gcal_day_punchs(worlddir, person_names, day)`** — runs `idea_sheets_to_gold_mstr` then generates Google Calendar day-punch files for each named person for the given day.
 
 **`create_today_punchs`** — convenience wrapper that calls `idea_sheets_to_gcal_day_punchs` with `datetime.now()`.
 
@@ -1689,7 +1689,7 @@ Ontology note:
 - **ch15_moment**: `momentunit_shop` — moment objects are built for example templates.
 - **ch21_brick**: `csv_dict_to_excel`, `prettify_excel_file`, `remove_empty_sheets`, `prettify_excel_files` — all Excel output formatting is delegated to ch21.
 - **ch23_idea_src**: `add_momentunits_to_idea_csv_strs`, `add_personunit_to_idea_csv_strs`, `create_init_idea_csv_strs` — example idea files are generated using the same CSV machinery as the ETL source layer.
-- **ch30_idea_dst**: `create_lego0002_file` — person-level idea export is triggered from the GUI.
+- **ch30_idea_dst**: `create_gold0002_file` — person-level idea export is triggered from the GUI.
 - **ch32_world**: `worlddir_shop`, `create_today_punchs` — the entire ETL pipeline is invoked via ch32's `WorldDir` entry point.
 
 New semantic type: none. `ch90_semantic_types.py` re-exports through ch22.
@@ -1726,7 +1726,7 @@ Eight named example generators build `PersonUnit`s and `MomentUnit`s programmati
 - A dark-themed desktop window with labeled entry fields for `world_name`, `worlds_dir`, `me_name`, `you_name`, and `output_dir`.
 - A scrollable option table listing the example generator functions from `get_option_table_options`.
 - A "Run ETL" button that calls `create_today_punchs` (ch32) — the end-to-end pipeline from ideas to Google Calendar day punches — with a live log output pane showing stdout.
-- A "Create Person Ideas" button that calls `create_lego0002_file` (ch30) to produce a person-scoped idea Excel for the named person.
+- A "Create Person Ideas" button that calls `create_gold0002_file` (ch30) to produce a person-scoped idea Excel for the named person.
 - Settings are persisted to a local JSON config file between sessions.
 
 ch96 pass

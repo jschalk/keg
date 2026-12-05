@@ -6,7 +6,7 @@ from ch07_plan.plan import HealerUnit, PlanUnit
 from ch08_person_logic.person_main import PersonUnit
 from ch12_bud.bud_main import MomentRope
 from ch20_db_tool.db_toolbox import sqlite_obj_str
-from ch27_lego._ref.ch27_semantic_types import (
+from ch27_gold._ref.ch27_semantic_types import (
     ContactName,
     FaceName,
     GroupTitle,

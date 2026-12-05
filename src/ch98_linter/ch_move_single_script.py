@@ -1,3 +1,9 @@
+# HOW TO USE:
+# Open up CMD, change directory to repo
+# $env:PYTHONPATH = "src"
+# python -m ch98_linter.create_notebook_script
+# TODO create linter test that all files ending in "script.py" have a how to use at the beginning
+
 from ch00_py.file_toolbox import open_file, open_json, save_file, save_json
 from ch01_keyword.keyword_class_builder import (
     create_src_keywords_src_path,

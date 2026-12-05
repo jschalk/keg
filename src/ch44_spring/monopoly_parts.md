@@ -244,7 +244,7 @@ Create:
 Suggested materials:
 
 - Wooden cubes
-- LEGO pieces
+- GOLD pieces
 - Beads
 - Printed paper tokens
 
@@ -285,7 +285,7 @@ Examples:
 - Coin
 - Button
 - Chess piece
-- LEGO figure
+- GOLD figure
 - Printed cardboard standee
 
 ---

@@ -47,7 +47,7 @@ from ch22_etl_config._ref.ch22_path import (
     create_moment_ote1_json_path,
 )
 from ch22_etl_config.etl_sqlstr import create_job_tables, create_prime_tablename
-from ch27_lego.lego_job2db import insert_job_obj
+from ch27_gold.gold_job2db import insert_job_obj
 from copy import deepcopy as copy_deepcopy
 from os.path import exists as os_path_exists
 from sqlite3 import Cursor as sqlite3_Cursor
@@ -74,7 +74,7 @@ def etl_moment_ote1_agg_csvs_to_jsons(moment_mstr_dir: str):
         save_json(json_path, None, x_dict)
 
 
-def etl_lego_spark_person_csvs_to_lesson_json(moment_mstr_dir: str):
+def etl_gold_spark_person_csvs_to_lesson_json(moment_mstr_dir: str):
     """One reason file architecture is used instead of database is because it scales well and
     demonstrates how and where domains of data exist. However because of the difficulties in
     using moment_rope to create file paths Database may be the way to go. Maybe hashing moment_ropes
@@ -90,30 +90,30 @@ def etl_lego_spark_person_csvs_to_lesson_json(moment_mstr_dir: str):
             person_path = create_path(persons_path, person_name)
             sparks_path = create_path(person_path, "sparks")
             for spark_num in get_level1_dirs(sparks_path):
-                save_lego_spark_lesson_json(
+                save_gold_spark_lesson_json(
                     moment_mstr_dir, moment_lasso, person_name, spark_num, sparks_path
                 )
 
 
-def save_lego_spark_lesson_json(
+def save_gold_spark_lesson_json(
     moment_mstr_dir, moment_lasso, person_name, spark_num, sparks_path
 ):
-    lego_spark_lesson = lessonunit_shop(
+    gold_spark_lesson = lessonunit_shop(
         person_name=person_name,
         spark_face=None,
         moment_rope=moment_lasso.moment_rope,
         spark_num=spark_num,
     )
     spark_dir = create_path(sparks_path, spark_num)
-    add_personatoms_from_csv(lego_spark_lesson, spark_dir)
+    add_personatoms_from_csv(gold_spark_lesson, spark_dir)
     spark_all_lesson_path = create_spark_all_lesson_path(
         moment_mstr_dir, moment_lasso, person_name, spark_num
     )
-    lego_spark_lesson_json = lego_spark_lesson.get_serializable_step_dict()
-    save_json(spark_all_lesson_path, None, lego_spark_lesson_json)
+    gold_spark_lesson_json = gold_spark_lesson.get_serializable_step_dict()
+    save_json(spark_all_lesson_path, None, gold_spark_lesson_json)
 
 
-def add_personatoms_from_csv(lego_spark_lesson: LessonUnit, spark_dir: str):
+def add_personatoms_from_csv(gold_spark_lesson: LessonUnit, spark_dir: str):
     brick_sqlite_types = get_brick_sqlite_types()
     person_dimens = get_person_dimens()
     person_dimens.remove("personunit")
@@ -137,7 +137,7 @@ def add_personatoms_from_csv(lego_spark_lesson: LessonUnit, spark_dir: str):
                         "person_name",
                     }:
                         x_atom.set_arg(col_name, row_value)
-                lego_spark_lesson.persondelta.set_personatom(x_atom)
+                gold_spark_lesson.persondelta.set_personatom(x_atom)
 
         if os_path_exists(del_path):
             del_rows = open_csv_with_types(del_path, brick_sqlite_types)
@@ -152,10 +152,10 @@ def add_personatoms_from_csv(lego_spark_lesson: LessonUnit, spark_dir: str):
                         "person_name",
                     }:
                         x_atom.set_arg(col_name, row_value)
-                lego_spark_lesson.persondelta.set_personatom(x_atom)
+                gold_spark_lesson.persondelta.set_personatom(x_atom)
 
 
-def etl_lego_spark_lesson_json_to_spark_inherited_personunits(moment_mstr_dir: str):
+def etl_gold_spark_lesson_json_to_spark_inherited_personunits(moment_mstr_dir: str):
     moments_dir = create_moments_dir_path(moment_mstr_dir)
     for moment_label in get_level1_dirs(moments_dir):
         moment_path = create_path(moments_dir, moment_label)
@@ -188,11 +188,11 @@ def create_lesson_json_and_get_spark_num(
     personspark_path = create_personspark_path(m_dir, m_lasso, p_name, spark_num)
     spark_dir = create_person_spark_dir_path(m_dir, m_lasso, p_name, spark_num)
     all_lesson_path = create_spark_all_lesson_path(m_dir, m_lasso, p_name, spark_num)
-    lego_spark_lesson = get_lessonunit_from_dict(open_json(all_lesson_path))
-    sift_delta = get_minimal_persondelta(lego_spark_lesson.persondelta, prev_person)
-    curr_person = lego_spark_lesson.get_lesson_edited_person(prev_person)
+    gold_spark_lesson = get_lessonunit_from_dict(open_json(all_lesson_path))
+    sift_delta = get_minimal_persondelta(gold_spark_lesson.persondelta, prev_person)
+    curr_person = gold_spark_lesson.get_lesson_edited_person(prev_person)
     save_json(personspark_path, None, curr_person.to_dict())
-    expressed_lesson = copy_deepcopy(lego_spark_lesson)
+    expressed_lesson = copy_deepcopy(gold_spark_lesson)
     expressed_lesson.set_persondelta(sift_delta)
     expressed_lesson_json = expressed_lesson.get_serializable_step_dict()
     save_json(spark_dir, "expressed_lesson.json", expressed_lesson_json)
@@ -225,7 +225,7 @@ def etl_spark_inherited_personunits_to_mind_gut(moment_mstr_dir: str):
             save_file(gut_path, None, max_spark_person_json)
 
 
-def add_lego_epoch_to_mind_guts(moment_mstr_dir: str):
+def add_gold_epoch_to_mind_guts(moment_mstr_dir: str):
     moments_dir = create_moments_dir_path(moment_mstr_dir)
     for moment_label in get_level1_dirs(moments_dir):
         moment_lasso = lassounit_shop(create_rope(moment_label))

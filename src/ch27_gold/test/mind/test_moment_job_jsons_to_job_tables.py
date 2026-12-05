@@ -10,7 +10,7 @@ from ch11_person_listen.keep_tool import save_job_file
 from ch15_moment.moment_main import momentunit_shop
 from ch20_db_tool.db_toolbox import db_table_exists, get_row_count
 from ch22_etl_config.etl_sqlstr import create_prime_tablename as prime_table
-from ch27_lego.lego_core import etl_mind_job_jsons_to_job_tables
+from ch27_gold.gold_core import etl_mind_job_jsons_to_job_tables
 from ch99_glossary.ch_keyword import Ch27Keywords as kw, ExampleStrs as exx
 from os.path import exists as os_path_exists
 from sqlite3 import Cursor

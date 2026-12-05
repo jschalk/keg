@@ -5,7 +5,7 @@ from ch22_etl_config._ref.ch22_path import (
     create_moment_ote1_csv_path,
     create_moment_ote1_json_path,
 )
-from ch27_lego.lego_core import etl_moment_ote1_agg_csvs_to_jsons
+from ch27_gold.gold_core import etl_moment_ote1_agg_csvs_to_jsons
 from ch99_glossary.ch_keyword import Ch27Keywords as kw, ExampleStrs as exx
 from os.path import exists as os_path_exists
 
