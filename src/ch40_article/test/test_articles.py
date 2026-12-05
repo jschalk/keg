@@ -108,7 +108,7 @@ def test_get_snippets_locations_dict_ReturnsDict_Scenario08_SearchIsCaseSensitiv
 def test_get_snippets_locations_dict_ReturnsDict_Scenario09_MultipleSearchStringsEachGetOwnEntry():
     # ESTABLISH
     x_markdown_str = "# keg2 Title\nBody text about keg2 and stuff.\n"
-    x_search_list = ["keg2", "stuff", "swimming"]
+    x_search_list = ["keg2", "stuff", "silver"]
 
     # WHEN
     x_result_dict = get_snippets_locations_dict(x_markdown_str, x_search_list)
@@ -117,7 +117,7 @@ def test_get_snippets_locations_dict_ReturnsDict_Scenario09_MultipleSearchString
     assert x_result_dict == {
         "keg2": [(1, 3), (2, 17)],
         "stuff": [(2, 26)],
-        "swimming": [],
+        "silver": [],
     }
 
 
