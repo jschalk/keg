@@ -9,16 +9,20 @@ def test_AtlaUnit_Exists():
 
     # THEN
     assert x_atlaunit.atla_name is None
-    assert x_atlaunit.pitch_id is None
-    assert x_atlaunit.old_world_dir is None
+    assert x_atlaunit.src_worlds_dir is None
     assert x_atlaunit.gift_world_dir is None
-    assert x_atlaunit.new_world_dir is None
-    assert x_atlaunit.difference_report is None
+    assert x_atlaunit.request_world_dir is None
+    assert x_atlaunit.offer_world_dir is None
     assert set(x_atlaunit.__dict__.keys()) == {
         "atla_name",
-        "pitch_id",
-        "old_world_dir",
+        "src_worlds_dir",
         "gift_world_dir",
-        "new_world_dir",
-        "difference_report",
+        "request_world_dir",
+        "offer_world_dir",
     }
+
+
+# TODO test_atlaunit_shop_ReturnsObj()
+# TODO test_AtlaUnit_create_worlds_SetsFiles
+# TODO test_AtlaUnit_get_world_metrics_SetsFiles
+# TODO test_AtlaUnit_get_world_metrics_SetsFiles

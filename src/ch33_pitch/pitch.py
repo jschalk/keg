@@ -67,8 +67,7 @@ def pitchunit_shop(
 @dataclass
 class AtlaUnit:
     atla_name: str = None
-    pitch_id: str = None
-    old_world_dir: str = None
+    src_worlds_dir: str = None
     gift_world_dir: str = None
-    new_world_dir: str = None
-    difference_report: str = None
+    request_world_dir: str = None
+    offer_world_dir: str = None

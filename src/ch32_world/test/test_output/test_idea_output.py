@@ -71,6 +71,7 @@ def test_create_ideas_CreatesFile_Senario1_SingleSmallSpark(temp3_fs):
     assert ii00121_sheet_df.iloc[0][kw.spark_face] == "Fay"
 
 
+# TODO get this working for all prime tables
 def test_create_ideas_CreatesFile_Senario2_CreatedIdeaCanBeBricksForOtherWorldDir(
     temp3_fs,
 ):

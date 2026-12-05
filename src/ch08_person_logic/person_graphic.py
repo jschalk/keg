@@ -557,11 +557,11 @@ def fund_graph0(
     add_rect_arrow(fig, 9, -0.6, 7.75, -0.6, green_str)
     contactunit_str = "contactunit"
     purple_str = "purple"
-    add_simp_rect(fig, 9, -0.4, 9.75, 0.2, contactunit_str, "gold")
-    add_simp_rect(fig, 9, -1.0, 9.75, -0.4, contactunit_str, "gold")
-    add_simp_rect(fig, 9, -1.6, 9.75, -1.0, contactunit_str, "gold")
-    add_simp_rect(fig, 9, -2.2, 9.75, -1.6, contactunit_str, "gold")
-    add_simp_rect(fig, 9, -4.0, 9.75, -2.2, contactunit_str, "gold")
+    add_simp_rect(fig, 9, -0.4, 9.75, 0.2, contactunit_str, purple_str)
+    add_simp_rect(fig, 9, -1.0, 9.75, -0.4, contactunit_str, purple_str)
+    add_simp_rect(fig, 9, -1.6, 9.75, -1.0, contactunit_str, purple_str)
+    add_simp_rect(fig, 9, -2.2, 9.75, -1.6, contactunit_str, purple_str)
+    add_simp_rect(fig, 9, -4.0, 9.75, -2.2, contactunit_str, purple_str)
 
     fund_t0 = "PersonUnit.fund_pool"
     fund_t1_0 = "PlanUnit.fund_onset"
