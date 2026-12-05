@@ -5,12 +5,14 @@
 **Source:** https://x.com/kamilkazani viewed from Emmanuel Schalk's twitter login.<br>
 **Copied to Keg:** 2026-06-09<br>
 
+
 **Mar 14, 2024**<br>
 > Of all the definitions of “colony” I love this one the most:
 >
 > “A colony is country's territory from the perspective of the international law, but it is a foreign territory from the perspective of the domestic law”
 >
 > (Carl Schmitt)
+
 
 **Jul 25, 2025**<br>
 In response to someone making fun of Economists for being divorced from reality. 
@@ -21,19 +23,23 @@ In response to someone making fun of Economists for being divorced from reality.
 > 
 > Over the time, the gap only grows, resulting in a collapse
 
+
 **Sep 3, 2025**<br>
 In response to an attack on a politican accusing him of having too many women in his leadership Kazani does not refute the accusation, he writes:
 > When the French royal family was debating whether a King's or a Queen's government is better, theoretically speaking, Louis XIV's daughter in law Marie Adelaide opinionated that a Queen's rule is obviously better:
 > 
 > "For a Queen is governed by men, and a King by women"
 
+
 **Oct 29, 2025**<br>
 In response to question about Ukraine being able to give Russia a symbolic vistory:
 > No. Status & prestige is a zero sum game, and the war - at this point - is being fought for status and prestige. The only thing Ukraine could do to *permanently* end the war is kneel. That includes accepting their fault for the war, and paying some reparations to Russia
 
+
 **Dec 20th, 2025**<br>
 In response to a comment accusing Kamil of ignoring the political interests of Siberian natives
 > Siberian natives are a low status, low prestige and with a (partial) exception of Yakuts completely powerless minority with no leverage in any form at all. Either under Putin, or under the “democratic” (= majoritarian) system it is more or less irrelevant what they are thinking
+
 
 **June 15th, 2026**<br>
 In response to the following comment:
@@ -82,6 +88,7 @@ In response to someone complimenting a Mandani's political skills
 >
 > True consistency requires - at the basic minimum - omniscience and omnipresence (+ also, probably omnipotence). Short of that, every life lived is full of hypocrisy and self-contradictions, in words and actions
 
+
 **June 30th, 2026 #1**<br>
 In response to someone who has observed a writer going through the effort of writing a paper with their own voice and then choosing to replace their voice with an AI voice.
 > That is because people are terrified to use their own voice. Like, scared to hell, expecting some sort of punishment
@@ -89,6 +96,7 @@ In response to someone who has observed a writer going through the effort of wri
 > Imagine a generative AI user as an abused dog, and you won't be far from truth. The primary purpose of the generative AI slop is to escape beatings
 
 <div align="center"><img src="images/kazani_scared_of_voice_tweet.webp" alt="Kamil tweet 'terrified to use their own voice'" width="500"></div>
+
 
 **June 30th, 2026 #2**<br>
 Discussing the autobiography of Vasily Vasil'evich Nalimov (1910-1997), a prominent Russian mathematician and philosopher.
@@ -156,6 +164,7 @@ THOSE are the issues. We don’t need to be unkind to be honest."
 > 
 > The most important thing is to never ever ever be overly accommodating. That is a guaranteed catastrophe, in 100% of cases. People may follow a fool, they may follow an asshole, but they will never ever follow a whimp
 
+
 **August 6th, 2026**<br>
 Responding to Branko Milanovic @BrankoMilan post *The irony of Russia is the best times for ordinary people in the past 120+ years were the boring years of Brezhnev's "stagnation" (zastoi).*
 > I would say that the best times in terms of material consumption were probably under early Putin. It was only in the 2010s, that the gov realized that the uncontrollable rise in living standards makes people *more* discontent and prone for turmoil, and not the other way around
@@ -195,6 +204,7 @@ Responding to popular media figure asking why one politician is continually aske
 > 
 > To be honest with you, I don’t watch Piker’s content because I don’t watch any streams at all. But based on the public reaction it is clear to me that he is turning into one of the top public intellectuals of modernity, and may very soon be *the* top one in terms of actual impact
 
+
 **August 12, 2026**<br>
 > Free market is those regulations I support
 > 
@@ -212,6 +222,7 @@ Repsonding to Joe McReynolds @McReynoldsJoe<br>
 > 
 > (In this, and in other cases, people ascribe some profound eternal wisdom to what is basically just war propaganda)
 
+
 **September 27, 2026**<br>
 Responding to this tweet: Zinoviev & Kamenev had a really insane arc. From very important figures in the early USSR to getting clipped then dumped in an unmarked grave and erased from history/forgotten.
 > I find the history of intra-party struggle in the 20s a very positive, optimistic story. Everyone got what they wanted
@@ -219,6 +230,7 @@ Responding to this tweet: Zinoviev & Kamenev had a really insane arc. From very 
 > Zinoviev & Kamenev wanted to destroy Trotsky. Trotsky wanted to take vengeance against these two. Stalin wanted to get on top of them all
 > 
 > Everyone’s wishes were fulfilled
+
 
 **September 30, 2026**<br>
 > Marxism relies upon the labour theory of value
@@ -232,6 +244,7 @@ Responding to this tweet: Zinoviev & Kamenev had a really insane arc. From very 
 > People suspect they may be secretly having good time in the university. *That* is unacceptable
 > 
 > In a corporation, they at least suffer, which makes the economy economier
+
 
 **October 27, 2026**<br>
 Responding to a tweet concerning a movie character being good and of the previous historial enemy: 
@@ -250,6 +263,7 @@ Responding to a tweet concerning political representation in a democracy:
 > 
 > (For context, consult Guicciardini "Counsels and Reflections")
 
+
 **October 30, 2026**<br>
 Responding to a tweet concerning how much opportunity a globally average person has: 
 > I am genuinely puzzled regarding what I would do, were I a 17 year old today
@@ -264,6 +278,7 @@ Responding to a tweet concerning whether Ukraine gained the right to secede
 > 1. Soviet Union collapsed *exactly* according to the Soviet administrative boundaries
 > 2. It did not really matter how much separatist sentiment there was on the ground
 > 3. All Union republics received independence, no one of the lower status autonomies did
+
 
 **November 10, 2026**<br>
 Responding to a tweet concerning car centric vs walkable cities: 
@@ -293,11 +308,13 @@ USA was rapidly growing as population back then, the demography of Russia and th
 > 
 > Lord, poke me in one eye
 
+
 **November 12, 2026**<br>
 Responding to tweet about how racism against Polish people has mainly stopped in British society.
 > Racism is by and large only directed against the poor
 > 
 > Poland becomes less poor ->
+
 
 **November 15, 2026**<br>
 Responding to tweet "If you truly believe people maximize utility (preference satisfaction) and firms maximize profits, you are making an ideological statement. But most economists are blind to that."
@@ -331,6 +348,7 @@ James Hudson @Philonous responded:
 > 
 > Following them all, is a logical impossibility
 
+
 **November 24, 2026**<br>
 In response to @BrankoMilan<br>
 *Kallas' remarks on Ireland are typical of East European self-centrism. I was for years struck how little many E Europeans know about the world.  For Kaja, as for many others, the world consists only of Russia, "Europe", and their country. I believe that many E Europeans do not know anything about colonialism, East India company, Indonesian village administrations  , Congo, Bengal famine, opium wars, "Irish troubles"... And the top of the irony is that Kallas' own father was a highly placed Soviet official, part of the red bourgeoise that has never read Marx but liked to amass capital and profit both under communism & capitalism.*
@@ -358,3 +376,63 @@ To which @elivagar_11 responded with a picture of Henry Kissinger
 > Bad example. As a superpower you can get away with almost anything, and very rarely receive any *immediate* blowback. Ergo, there is no reason to expect that a superpower will have a particularly skilful diplomacy
 > 
 >Managing foreign relations of a superpower is not a hard job
+
+
+**November 28, 2026**<br>
+In response to @mkazin<br>
+*The battle for Ukraine is the Spanish Civil War of our time. People should be judged in the future by the position they take on it now*
+
+> It depends
+> 
+> 1. In the Russian-Ukrainian conflict, Russia is clearly on the wrong, at least since 2014
+> 
+> 2. (Looooooooooots of) anti-Russia/pro-Ukraine aligned folk are unfathomably evil + in every possible way
+> 
+> It is impossible to ignore that
+> 
+> So, basically, the conflict taking place in East & South Ukraine, is one thing. And the whole of the world, is quite another. Saying that the world as a whole is divided into a goodie good vs baddie bad tribe depending on their stance on Rus-Ukr is either narcissism or stupidity
+
+Декор для Бобрів @pustota_pustot1 responded with
+*@kamilkazani so dividing the world into those who supported the Nazis and those who didn't is stupidity and narcissism, is that right?*
+
+> To a certain degree, yes
+> 
+> Russian propaganda itself, is a good example
+> 
+> That lots of people squeezed between Germany & Russia inclined to the Nazi side, had more to do with their particular position at that very moment rather than with them being essentially good or evil
+> 
+> I reject LOTR narrative of the WWII, like I reject it in other cases. Plenty and plenty of Nazi collaborators were actually only moderately (like, average level of) bad & if they ended on the Nazi side, that was more about fortune and force of circumstances
+
+
+**December 1, 2026**<br>
+In response to Clash Report @clashreport<br>
+*NATO's Rutte on Russia: Russia is not winning. Its economy is collapsing. Ukraine is pushing back Russia.*
+
+> 1. Russia is not winning. What it got, is exactly the opposite to what it had intended
+> 
+> 2. The tiredness & disappointment among the general populace are probably much greater than I had thought
+> 
+> 3. Nothing is collapsing & the whole structure seems pretty (robust) for now
+> 
+> 4. That is because the system collapsing results not from the peasants displeasure, but from the *upper* elite defection
+> 
+> 5. For now, the upper elites have exactly zero incentive to defect. The only logical thing for them to do is to stand by their President till the end -> system gonna stand
+
+Then @indigo_bg asks
+*Does Russia really have zero counter-elite? Nobody who sees the chaos of regime change as a ladder to climp up?*
+
+> Gatekeepers of the turmoil are always the upper elites, never the counter elites
+> 
+> As of January 1917, what can Vladimir Lenin do against the Russian King. Absolutely fucking nothing. Because he is not an upper elite
+> 
+> Counter elites (like Lenin) enter the stage only in the Act 2
+
+
+**December 2, 2026**<br>
+In response to Jonathan Fine @jonathanbfine<br>
+*forging archival documents is such pick me behavior. what you’re supposed to do is only refer to documents that can be reasonably construed to support the argument you wanted to make in the first place and simply ignore anything else you find.*
+
+> Or else, you can simply lie about the content of the sources you're citing, because nobody's gonna check anyway
+> 
+> Many such cases!
+
