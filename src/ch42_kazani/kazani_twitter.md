@@ -485,3 +485,21 @@ In response to Jonathan Fine @jonathanbfine<br>
 > 
 > Many such cases!
 
+
+**December 6, 2026**<br>
+In response to Laura Rozen @lrozen<br>
+*Ratcliffe: Putin has essentially promised that this is the cold season that the Ukrainians will stop resisting, and if that doesn't happen, I think even he will be in a position to have to consider some of the diplomatic options that he won't right now.*
+
+> Not gonna happen. There are two strong-held convictions that make the long & bloody war inescapable:
+> 
+> 1. Putin is determined to fight this war till the bitter end, no matter what
+> 2. The West is determined to only talk with Putin, and no one else in Russia
+> 
+> Combined together, these two principles guarantee that the war will continue and - almost certainly - escalate
+
+Ramon Ribas Casasayas @mon_ribas responded<br>
+*About 2.- Who else has any power but Putin?*
+
+> In every regime, be it a monarchy, a democracy, or a theocracy, an oligarchy always lurks behind
+> 
+> The premise that one man can have "all the power" is absurd: it is always and in 100% cases a circle, that holds it
