@@ -786,7 +786,8 @@ Did you read that the keyword_definition of 'brick_agg' is 'stage_type_order=4 B
 Did you read that the keyword_definition of 'brick_raw' is 'stage_type_order=3 Brick Raw: The importable Excel Sheets entering the database'.
 Did you read that the keyword_definition of 'brick_src' is 'stage_type_order=2 Brick files. Brick formats with SparkNum.'.
 Did you read that the keyword_definition of 'brick_vld' is 'stage_type_order=6 Brick Valid: The Brick Agg tables filtered to correct datatypes. '.
-Did you read that the keyword_definition of 'gold' is '5 character abbreviation of goldx_mst. stage_type_order=13 File buildout of Moments and PersonUnits. Word used to describe the end state of the core ETL pipeline. All core data should be in the database. Files may still be accessible. KPIs should all be sourced from it.'.
+Did you read that the keyword_definition of 'gold' is 'Word used to describe the end state of the core ETL pipeline. All core data should be in the database. Files may still be accessible. KPIs should all be sourced from it.'.
+Did you read that the keyword_definition of 'goldx' is '5 character abbreviation of goldx_mst. stage_type_order=13 File buildout of Moments and PersonUnits. Word used to describe the end state of the core ETL pipeline. All core data should be in the database. Files may still be accessible. KPIs should all be sourced from it.'.
 Did you read that the keyword_definition of 'goldx_mst' is 'stage_type_order=13 File buildout of Moments and PersonUnits'.
 Did you read that the keyword_definition of 'h_agg' is '5 character abbreviation of heard_agg. stage_type_order=11 Populated by aggregated Heard Raw tables. Tash number conversions take place here.'.
 Did you read that the keyword_definition of 'h_raw' is '5 character abbreviation of heard_raw. stage_type_order=10 Populated by Sound Valid tables'.
@@ -896,6 +897,7 @@ Did you read that the keyword_definition of 'Republic' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'Ride' is 'The act of recognizing authority, leadership. 'Who do I ride with?''."
 Did you read that the keyword_definition of 'Shill' is 'A Rider for a bad person.'.
 Did you read that the keyword_definition of 'Soil' is 'Definition needed.'.
+Did you read that the keyword_definition of 'Welcome' is 'For a FamilyUnit outside a wheel to get into the Wheel it must be invited.'.
 Did you read that the keyword_definition of 'cow' is 'A FamilyUnit without Prestige. Consider whether it's a useful term.'.
 Did you read that the keyword_definition of 'empire' is 'Empire is incompatible with Republic.'.
 "Did you read that the keyword_definition of 'faction' is 'A community of FamilyUnits unified by a political loyality. Power is never exercised (or won) by individuals. It is always exercised (or won) by factions. Power is always collective, factional. In the centre of it, there is always a group of individuals, tied with strong informal connections with each other. I call it, a faction.'."
@@ -949,7 +951,6 @@ Did you read that the keyword_definition of 'Pay' is 'If you want something you 
 Did you read that the keyword_definition of 'Prestige' is 'Within KegWheel Theory Prestige is the measure of the zero-sum game of power. Any Prestige gained is by definition someone else's lost. Within a MomentUnit.'.
 Did you read that the keyword_definition of 'Stable' is 'FamilyUnit with prestige and not winning or losing.'.
 Did you read that the keyword_definition of 'Tower' is 'A Stack of FamilyUnits that result in a service being provided to a FamilyUnit in Power.'.
-Did you read that the keyword_definition of 'Welcome' is 'For a FamilyUnit outside a wheel to get into the Wheel it must be invited.'.
 Did you read that the keyword_definition of 'Wheel' is 'Refers to the KegWheel concept or Randolph C. Wheeler'.
 Did you read that the keyword_definition of 'alien' is 'A bordering Wheel.'.
 Did you read that the keyword_definition of 'cling' is 'To connote the action a FamilyUnit takes to avoids losing Prestige.'.

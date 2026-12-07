@@ -781,6 +781,7 @@ brick_raw,0,"22, 24, 32"
 brick_src,0,22
 brick_vld,0,"22, 24, 32"
 gold,0,"22, 26, 27, 30, 31, 32, 90, 97"
+goldx,0,22
 goldx_mst,0,22
 h_agg,0,"22, 26, 32"
 h_raw,0,"22, 25, 26, 32"
@@ -890,6 +891,7 @@ Republic,0,42
 Ride,0,42
 Shill,0,42
 Soil,0,42
+Welcome,0,"42, 45"
 cow,0,"42, 45"
 empire,0,42
 faction,0,42
@@ -943,7 +945,6 @@ Pay,0,45
 Prestige,0,45
 Stable,0,45
 Tower,0,45
-Welcome,0,45
 Wheel,0,"45, 46"
 alien,0,45
 cling,0,45

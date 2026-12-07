@@ -40,7 +40,7 @@ def _get_color_for_planunit_trace(x_planunit: PlanUnit, mode: str) -> str:
         elif x_planunit.tree_level == 4:
             return "Purple"
         elif x_planunit.tree_level == 5:
-            return "Gold"
+            return "Yellow"
         else:
             return "Black"
     elif mode == "case_task":

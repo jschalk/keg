@@ -32,17 +32,17 @@ In response to an attack on a politican accusing him of having too many women in
 
 
 **Oct 29, 2025**<br>
-In response to question about Ukraine being able to give Russia a symbolic vistory:
+In response to question about Ukraine being able to give Russia a symbolic vistory:<br>
 > No. Status & prestige is a zero sum game, and the war - at this point - is being fought for status and prestige. The only thing Ukraine could do to *permanently* end the war is kneel. That includes accepting their fault for the war, and paying some reparations to Russia
 
 
 **Dec 20th, 2025**<br>
-In response to a comment accusing Kamil of ignoring the political interests of Siberian natives
+In response to a comment accusing Kamil of ignoring the political interests of Siberian natives<br>
 > Siberian natives are a low status, low prestige and with a (partial) exception of Yakuts completely powerless minority with no leverage in any form at all. Either under Putin, or under the “democratic” (= majoritarian) system it is more or less irrelevant what they are thinking
 
 
 **June 15th, 2026**<br>
-In response to the following comment:
+In response to the following comment:<br>
 *The most manipulative but effective thing I’ve ever done in my life was when I read an article about how children moderate their behavior to protect their self-identity, so if a child believes he’s smart, for example, he’ll intentionally study and try to do well to protect his image of himself.*
 
 *Anyway, I would pull children aside with behavioral issues at church and tell them, “David (obviously fake name), you’re such a kind person and so good at listening. I can see that in you. Thank you for always listening.” “Little Annie, thank you for taking such good care of the babies around you. You’re going to be such a good big sister. Can you be in charge of watching Sally?”*
@@ -51,20 +51,20 @@ In response to the following comment:
 
 *Will publish longitudinal results of this method once my kid is old enough to report back.*
 
-Kamil Kazani:
+Kamil Kazani responded:<br>
 
 > And the truth is, that everyone in the world needs (and will have!) a positive image of themselves. Everyone, no exception. And yes, that includes the outgroup as well. The outgroup too needs to see itself as fundamentally good, and will see itself this way no matter what you do <br><br>
-Lots of politics nowadays, is focused on choosing some sort of an outgroup and making them feel bad about themselves. And not just bad, but irrevocably, eternally bad, with no escape
-<br>
-(usually justified by some sort of 'pain' they caused to others, in the past)
-<br><br>
-That is the most common kind of political demand in today's world, *and that demand is absurd*
-<br>
-It is very important to understand that. Your pain is not worth that much. If you want to make a real world change, you need first of all stop making absurd demands
-<br><br>
-What you can do, is suggest them another *positive* image of themselves. Which makes perfect sense. They need positive image, and they have it, but you can give them another, provided that it's also positive
-<br>
-Positive self-image (which they have) can be replaced by another one
+> Lots of politics nowadays, is focused on choosing some sort of an outgroup and making them feel bad about themselves. And not just bad, but irrevocably, eternally bad, with no escape
+> <br>
+> (usually justified by some sort of 'pain' they caused to others, in the past)
+> <br><br>
+> That is the most common kind of political demand in today's world, *and that demand is absurd*
+> <br>
+> It is very important to understand that. Your pain is not worth that much. If you want to make a real world change, you need first of all stop making absurd demands
+> <br><br>
+> What you can do, is suggest them another *positive* image of themselves. Which makes perfect sense. They need positive image, and they have it, but you can give them another, provided that it's also positive
+> <br>
+> Positive self-image (which they have) can be replaced by another one
 
 
 **June 28th, 2026 #1**<br>
@@ -90,7 +90,7 @@ In response to someone complimenting a Mandani's political skills
 
 
 **June 30th, 2026 #1**<br>
-In response to someone who has observed a writer going through the effort of writing a paper with their own voice and then choosing to replace their voice with an AI voice.
+In response to someone who has observed a writer going through the effort of writing a paper with their own voice and then choosing to replace their voice with an AI voice.<br>
 > That is because people are terrified to use their own voice. Like, scared to hell, expecting some sort of punishment
 > 
 > Imagine a generative AI user as an abused dog, and you won't be far from truth. The primary purpose of the generative AI slop is to escape beatings
@@ -109,7 +109,7 @@ Discussing the autobiography of Vasily Vasil'evich Nalimov (1910-1997), a promin
 
 
 **July 2nd, 2026**<br>
-Kazani has, at least for me, interesting opinions about how people lie and how they are incapable of lieing when it is opposite their inner beliefs. On this day he tweets something cynical for me but probably standard for most political players.
+Kazani has, at least for me, interesting opinions about how people lie and how they are incapable of lieing when it is opposite their inner beliefs. On this day he tweets something cynical for me but probably standard for most political players.<br>
 > 1. It is permissible to lie for a good cause
 > 2. Every cause is good
 > 3. Lie is always permissible
@@ -125,7 +125,7 @@ Reposted a personal attack against a public figure.
 
 
 **July 15th, 2026**<br>
-Reposted a twitter user's post describing Stalin as dumb because he didn't find philosophers interesting.
+Reposted a twitter user's post describing Stalin as dumb because he didn't find philosophers interesting.<br>
 > That is basically how he obtained power. Everyone thought this guy is dumb, so no one got alarmed until his power became absolute & total. And even *then*, many (like Trotsky) simply could not believe
 > 
 > Stalin was not dumb. It's human opinions that are dumb. Reject human opinions
@@ -136,7 +136,8 @@ Reposted a twitter user's post describing Stalin as dumb because he didn't find 
 
 
 **July 18th, 2026**<br>
-Responding to the following post "Might be superficial observation of mine but EastAsians don't seem to be given over to navel-gazing or inward reflection in the way Westerners are prone to"
+Responding to the following post <br>
+*Might be superficial observation of mine but EastAsians don't seem to be given over to navel-gazing or inward reflection in the way Westerners are prone to*
 > No, I don't think this is true
 > 
 > People are the same everywhere
@@ -148,12 +149,12 @@ Responding to the following post "Might be superficial observation of mine but E
 
 
 **July 18th, 2026**<br>
-Responding to the following post: 
-"It’s become impossible to ignore the way that people online make fun of my opponent for things that have nothing to do with her policies or politics. It’s unkind and unhelpful. If you support me, please stop. 
+Responding to the following post: <br>
+*It’s become impossible to ignore the way that people online make fun of my opponent for things that have nothing to do with her policies or politics. It’s unkind and unhelpful. If you support me, please stop.*
 
-Focus on the issues: Congresswoman Stevens has ask corporations and special interests to support her. She votes to send our money abroad while Michiganders struggle. She’s bought by DTE, Blue Cross, Big Tech, and Big Pharma who pick our pockets. AIPAC, Trump-aligned billionaires, and corporate PACs are spending $50,000,000+ to support her. 
+*Focus on the issues: Congresswoman Stevens has ask corporations and special interests to support her. She votes to send our money abroad while Michiganders struggle. She’s bought by DTE, Blue Cross, Big Tech, and Big Pharma who pick our pockets. AIPAC, Trump-aligned billionaires, and corporate PACs are spending $50,000,000+ to support her.* 
 
-THOSE are the issues. We don’t need to be unkind to be honest."
+*THOSE are the issues. We don’t need to be unkind to be honest.*
 > Daily reminder
 > 
 > For a politician, acting like an asshole is ten thousand times preferable to apologising. The former may be a downside, sometimes, a big downside. It depends. The latter is an immediate & guaranteed catastrophe
@@ -166,7 +167,8 @@ THOSE are the issues. We don’t need to be unkind to be honest."
 
 
 **August 6th, 2026**<br>
-Responding to Branko Milanovic @BrankoMilan post *The irony of Russia is the best times for ordinary people in the past 120+ years were the boring years of Brezhnev's "stagnation" (zastoi).*
+Responding to Branko Milanovic @BrankoMilan post<br> 
+*The irony of Russia is the best times for ordinary people in the past 120+ years were the boring years of Brezhnev's "stagnation" (zastoi).*
 > I would say that the best times in terms of material consumption were probably under early Putin. It was only in the 2010s, that the gov realized that the uncontrollable rise in living standards makes people *more* discontent and prone for turmoil, and not the other way around
 > 
 > Broke: rich populace will be grateful & content
@@ -177,8 +179,7 @@ Responding to Branko Milanovic @BrankoMilan post *The irony of Russia is the bes
 > 
 > The enlightened ruler keeps his people in poverty
 
-Post from anon account: *Early neoloberal Putin, I'd say until the 2008 financial crisis, was looking like a Chinese leader - leave politics to me, I'll let you live your lives and grow the economy.<br>
-Then Attlas shrugged, USA looked vulnerable, and he got big ideas.*
+Post from anon account: *Early neoloberal Putin, I'd say until the 2008 financial crisis, was looking like a Chinese leader - leave politics to me, I'll let you live your lives and grow the economy. <br>Then Attlas shrugged, USA looked vulnerable, and he got big ideas.*
 
 > Actually, yes. I don’t really like these labels, neoliberal schmeoliberal because they usually obfuscate more than they clarify. But at this specific case, it is up to the point. Early Putin’s policies were indeed far more “neoliberal” than almost anyone realises
 > 
@@ -247,7 +248,7 @@ Responding to this tweet: Zinoviev & Kamenev had a really insane arc. From very 
 
 
 **October 27, 2026**<br>
-Responding to a tweet concerning a movie character being good and of the previous historial enemy: 
+Responding to a tweet concerning a movie character being good and of the previous historial enemy: <br>
 > No one in the world hates another people because of “historical grievances”. That is a complete fake, now and always. The reasons for conflict are always current and contemporary.
 > 
 > If the reasons for disliking e.g. Germans are “historical”, that means they do not exist
@@ -265,14 +266,14 @@ Responding to a tweet concerning political representation in a democracy:
 
 
 **October 30, 2026**<br>
-Responding to a tweet concerning how much opportunity a globally average person has: 
+Responding to a tweet concerning how much opportunity a globally average person has: <br>
 > I am genuinely puzzled regarding what I would do, were I a 17 year old today
 > 
 > Many of the laders I've tried cliimbing simply do not exist anymore
 > 
 > Looks like the youth that is starting from the relatively below, without much resources on their hands, is fucked
 
-Responding to a tweet concerning whether Ukraine gained the right to secede 
+Responding to a tweet concerning whether Ukraine gained the right to secede <br>
 > Hard to swallow pill
 > 
 > 1. Soviet Union collapsed *exactly* according to the Soviet administrative boundaries
@@ -281,14 +282,16 @@ Responding to a tweet concerning whether Ukraine gained the right to secede
 
 
 **November 10, 2026**<br>
-Responding to a tweet concerning car centric vs walkable cities: 
+Responding to a tweet concerning car centric vs walkable cities:<br> 
 > No one needs walkability as much as small children
 >
 > Non walkable, car-centric environment is an absolutely psychotic, pathological landscape to grow up in
 > 
 > A child needs to roam, and he needs the freedom of roaming, the earlier, the better
 
-Responding to this tweet: Russia is that most troops are not from Moscow or St. Petersburg. This war acts as a wealth transfer from moscow to poor regions in the caucauses or east russia. A stimulus. With trooper salaries.
+Responding to this tweet:<br>
+*Russia is that most troops are not from Moscow or St. Petersburg. This war acts as a wealth transfer from moscow to poor regions in the caucauses or east russia. A stimulus. With trooper salaries.*
+
 > There is another (more important) aspect here
 > 
 > What everyone gets wrong about the political instability, is that people tend to huuuuuugely exaggerate the importance of peasants & what they think, or do
@@ -298,10 +301,10 @@ Responding to this tweet: Russia is that most troops are not from Moscow or St. 
 > 
 > Looting and protests per se are perfectly impotent and do not lead to anything
 
-Responding to this tweet: 100 people died in the Iran war and the Americans kicked out the Republicans. 500,000 people died in Russia and Putin is fine.
+Responding to this tweet: *100 people died in the Iran war and the Americans kicked out the Republicans. 500,000 people died in Russia and Putin is fine.*
 > In the Civil War, the Union lost something like 360,000 men and it did not stop. For Putin, it is not Iran, nor even Vietnam. It is the Civil War, and he is not going to stop until the Confederacy is wiped out, for good
 
-USA was rapidly growing as population back then, the demography of Russia and the economical conditions now are completely different
+*USA was rapidly growing as population back then, the demography of Russia and the economical conditions now are completely different*
 > Russia belongs to Eastern Europe. On the Eastern European mindset, I can tell you a joke:
 > 
 > God told a man. I will grant you your any wish, but beware, whatever you get, your neighbour will get double of that. The man considered it for a while and said:
@@ -330,7 +333,7 @@ Responding to tweet "If you truly believe people maximize utility (preference sa
 > 
 > But of course. Times were different. Conditions were different. Hank was different
 
-@mutawasiti1 responded:
+@mutawasiti1 responded:<br>
 *There may be a Platonic hope of sorts of people to be consistent and fair like an ideal judge.*
 
 > But that is absurd
@@ -341,7 +344,7 @@ Responding to tweet "If you truly believe people maximize utility (preference sa
 > 
 > Nothing special about it
 
-James Hudson @Philonous responded:
+James Hudson @Philonous responded:<br>
 *Behaving contrary to the ideals you professed fifty years ago is not hypocrisy. Behaving contrary to ideals at the same time you are professing them is hypocrisy.*
 
 > Every society, every culture, every institution is always based on a schizophrenic blend of mutually incompatible principles
@@ -392,7 +395,7 @@ In response to @mkazin<br>
 > 
 > So, basically, the conflict taking place in East & South Ukraine, is one thing. And the whole of the world, is quite another. Saying that the world as a whole is divided into a goodie good vs baddie bad tribe depending on their stance on Rus-Ukr is either narcissism or stupidity
 
-Декор для Бобрів @pustota_pustot1 responded with
+Декор для Бобрів @pustota_pustot1 responded with<br>
 *@kamilkazani so dividing the world into those who supported the Nazis and those who didn't is stupidity and narcissism, is that right?*
 
 > To a certain degree, yes
@@ -403,6 +406,52 @@ In response to @mkazin<br>
 > 
 > I reject LOTR narrative of the WWII, like I reject it in other cases. Plenty and plenty of Nazi collaborators were actually only moderately (like, average level of) bad & if they ended on the Nazi side, that was more about fortune and force of circumstances
 
+
+**November 30, 2026**<br>
+In response to Glenn Diesen @Glenn_Diesen<br>
+*Poland’s FM explains his race theory about why Russians are inferior due to their Mongolian DNA. Welcome to the EU.*
+
+> Russians are inferior due to their Mongolian DNA
+> Poles are inferior due to their Sarmatian DNA
+> Ukrainians are inferior due to their Khazarian DNA
+> Hungarians are inferior due to their Slovakian DNA
+
+In response to Ishaan Tharoor @ishaantharoor <br>
+*Fascinating levels of derangement here. Because of his devotion to the Israeli state, which is also in the dock at the ICJ, this poster has turned his timeline into a relentless stream of hatred toward the Rohingya, one of the world's most marginalized communities.*
+
+> I think this kind of development has been inevitable all along. Once you've normalised the Israeli genocide of Palestinians, you will have to gradually normalise genocide, generally speaking\
+
+@jangregor18 responds<br>
+*You claim genocide in Gaza to avoid talking about putin´s genocide.*
+
+> I think Gaza makes for a much, much stronger - many orders of magnitude stronger - case for a genocide
+> 
+> I would not like to be a Ukrainian on the Russia-held territory. It sucks & there’s lots of awful war crimes, and there is certainly no future. I would try to leave
+> 
+> But Gaza is a many times deeper circle of hell. There’s simply no comparison
+
+Zash @Zash0v responds<br>
+*I can't recall UKR storming into RUS, shooting and kidnapping RUS citizens back in UKR. Yet we all do remember what happened on October 7!*
+
+> In Russian nationalist iconography, it is "Odessa" and "2nd of May" that played the role of "October 7", justifying everything that would happen next
+> <div align="center"><img src="images/odessa_may_2nd_poster.jpg" alt="In Russian nationalist iconography, it is Odessa and 2nd of May that played the role of October 7, justifying everything that would happen next" width="500"></div>
+
+Alex @garlandhater responds<br>
+*Don't listen to these eastern european zionists in the replies, they basically support Israel out of kneejerk racism and nothing else*
+> I know. Russians are exactly the same btw
+> 
+> One might think if Ivan and (Bohdan, Petr, Mark, etc) are quarreling, that means they would be somehow different from each other. But that is a non sequitur
+> 
+> They are actually not
+
+Alex @garlandhater responds<br>
+*I wasn't excluding Russians, lol. A lot of liberal "antiwar" Russians are loudly in favor of Israel's war and have moved there*
+
+> One could have thought that experience of systematic persecution & discrimination in the last years would make you reevaluate some of your priors
+> 
+> But it actually does not, not in the great majority of cases
+> 
+> To be fair though, I am talking more about adults, the youth is better
 
 **December 1, 2026**<br>
 In response to Clash Report @clashreport<br>
@@ -418,7 +467,7 @@ In response to Clash Report @clashreport<br>
 > 
 > 5. For now, the upper elites have exactly zero incentive to defect. The only logical thing for them to do is to stand by their President till the end -> system gonna stand
 
-Then @indigo_bg asks
+Then @indigo_bg asks<br>
 *Does Russia really have zero counter-elite? Nobody who sees the chaos of regime change as a ladder to climp up?*
 
 > Gatekeepers of the turmoil are always the upper elites, never the counter elites

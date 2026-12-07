@@ -14,7 +14,7 @@
     "description": "Brick files. Brick formats with SparkNum.", 
     "stage_type_order": 2
   }, 
-  "gold": {
+  "goldx": {
     "abbv9": "goldx_mst", 
     "description": "File buildout of Moments and PersonUnits", 
     "stage_type_order": 13

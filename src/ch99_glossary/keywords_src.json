@@ -201,7 +201,7 @@
   "Vertical": {"valid_ch": ""}, 
   "Water": {"valid_ch": "41, 42, 44"}, 
   "WeightNum": {"semantic_type": "float", "valid_ch": "2, 3, 5, 97"}, 
-  "Welcome": {"valid_ch": "45"}, 
+  "Welcome": {"valid_ch": "42, 45"}, 
   "Wheel": {"valid_ch": "45, 46"}, 
   "Winner": {"valid_ch": ""}, 
   "Winning": {"valid_ch": "44, 45"}, 
@@ -554,6 +554,7 @@
     "valid_ch": "7, 8, 9, 10, 14, 18, 19, 21, 22, 23, 26, 27, 33, 63, 90"
   }, 
   "gold": {"valid_ch": "22, 26, 27, 30, 31, 32, 90, 97"}, 
+  "goldx": {"valid_ch": "22"}, 
   "goldx_mst": {"valid_ch": "22"}, 
   "grateful": {"valid_ch": "41, 42, 54"}, 
   "gravity": {"valid_ch": "41"}, 
