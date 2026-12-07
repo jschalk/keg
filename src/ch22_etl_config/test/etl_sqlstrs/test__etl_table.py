@@ -231,7 +231,7 @@ def test_get_etl_stage_types_config_dict_ReturnsObj_Scenario0_IsFullyPopulated()
         kw.i_src,
         kw.i_dst,
         kw.b_src,
-        f"{kw.gold}x",
+        kw.goldx,
     }
     expected_abbv9_stage_types = {
         kw.heard_agg,
@@ -288,7 +288,7 @@ def test_get_ordered_stage_types_ReturnsObj():
         kw.h_raw,
         kw.h_agg,
         kw.h_vld,
-        f"{kw.gold}x",
+        kw.goldx,
         kw.i_dst,
     ]
     print(expected_ordered_stage_types)
