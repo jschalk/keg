@@ -4,6 +4,8 @@
 
 **[The Psychology of Conservatism: Why Do People Keep Voting for Republicans?](./ash_psychology_of_conservatism.md)** Dr. Ash? - 2026-09-13<br>
 
+**[A problem with Great Books education](./kazani_great_books_education.md)** Kamil Kazani - 2025-10-09<br>
+
 **[Against the brainrot](./kazani_against_brainrot.md)** Kamil Kazani - 2025-11-07<br>
 
 **[AI and Bureaucracy](./kazani_ai_and_bureaucracy.md)** Kamil Kazani - 2025-06-12<br>
