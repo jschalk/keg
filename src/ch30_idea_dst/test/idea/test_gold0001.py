@@ -111,27 +111,27 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario3_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        trlname_dimen = kw.jargon_name
-        trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-        print(f"{trlname_s_vld_tablename=}")
-        insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+        jrnname_dimen = kw.jargon_name
+        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+        print(f"{jrnname_s_vld_tablename=}")
+        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_trlname_sqlstr)
+        cursor.execute(insert_jrnname_sqlstr)
 
-        trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-        insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename}
+        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_trlcore_sqlstr)
+        cursor.execute(insert_jrncore_sqlstr)
     db_conn.close()
 
     # WHEN
@@ -193,27 +193,27 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario4_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        trlname_dimen = kw.jargon_name
-        trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-        print(f"{trlname_s_vld_tablename=}")
-        insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+        jrnname_dimen = kw.jargon_name
+        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+        print(f"{jrnname_s_vld_tablename=}")
+        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_trlname_sqlstr)
+        cursor.execute(insert_jrnname_sqlstr)
 
-        trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-        insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename}
+        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_trlcore_sqlstr)
+        cursor.execute(insert_jrncore_sqlstr)
     db_conn.close()
 
     # WHEN
@@ -294,27 +294,27 @@ def test_create_gold0001_file_CreatesFile_Scenario1_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        trlname_dimen = kw.jargon_name
-        trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-        print(f"{trlname_s_vld_tablename=}")
-        insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+        jrnname_dimen = kw.jargon_name
+        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+        print(f"{jrnname_s_vld_tablename=}")
+        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_trlname_sqlstr)
+        cursor.execute(insert_jrnname_sqlstr)
 
-        trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-        insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename}
+        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_trlcore_sqlstr)
+        cursor.execute(insert_jrncore_sqlstr)
     db_conn.close()
 
     gold0001_path = create_gold0001_path(output_dir)

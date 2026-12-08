@@ -1,6 +1,6 @@
 from ch20_db_tool.db_toolbox import get_row_count, get_table_columns
 from ch22_etl_config.etl_sqlstr import (
-    CREATE_TRLROPE_SOUND_RAW_SQLSTR,
+    CREATE_JRNROPE_SOUND_RAW_SQLSTR,
     create_prime_tablename,
     create_sound_and_heard_tables,
     create_sound_raw_update_inconsist_error_message_sqlstr,
@@ -27,10 +27,10 @@ def test_create_sound_raw_update_inconsist_error_message_sqlstr_ExecutedSqlUpdat
     spark5 = 5
     spark7 = 7
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_RAW_SQLSTR)
-    trlrope_str = "jargon_rope"
-    trlrope_s_raw_tablename = create_prime_tablename(trlrope_str, kw.s_raw)
-    insert_into_clause = f"""INSERT INTO {trlrope_s_raw_tablename} (
+    cursor0.execute(CREATE_JRNROPE_SOUND_RAW_SQLSTR)
+    jrnrope_str = "jargon_rope"
+    jrnrope_s_raw_tablename = create_prime_tablename(jrnrope_str, kw.s_raw)
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_raw_tablename} (
   {kw.brick_type}
 , {kw.spark_num}
 , {kw.spark_face}
@@ -55,12 +55,12 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    error_count_sqlstr = f"SELECT COUNT(*) FROM {trlrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
+    error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
     assert cursor0.execute(error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
     sqlstr = create_sound_raw_update_inconsist_error_message_sqlstr(
-        cursor0, trlrope_str
+        cursor0, jrnrope_str
     )
     cursor0.execute(sqlstr)
 
@@ -80,8 +80,8 @@ def test_set_sound_raw_tables_error_message_UpdatesTable_Scenario0(cursor0: Curs
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_s_raw_tablename = create_prime_tablename(kw.jargon_rope, kw.s_raw)
-    insert_into_clause = f"""INSERT INTO {trlrope_s_raw_tablename} (
+    jrnrope_s_raw_tablename = create_prime_tablename(kw.jargon_rope, kw.s_raw)
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_raw_tablename} (
   {kw.brick_type}
 , {kw.spark_num}
 , {kw.spark_face}
@@ -106,7 +106,7 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    error_count_sqlstr = f"SELECT COUNT(*) FROM {trlrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
+    error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
     assert cursor0.execute(error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
@@ -114,7 +114,7 @@ VALUES
 
     # THEN
     assert cursor0.execute(error_count_sqlstr).fetchone()[0] == 2
-    error_select_sqlstr = f"SELECT brick_type, spark_num FROM {trlrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
+    error_select_sqlstr = f"SELECT brick_type, spark_num FROM {jrnrope_s_raw_tablename} WHERE {kw.error_message} IS NOT NULL"
     cursor0.execute(error_select_sqlstr)
     assert cursor0.fetchall() == [("bk00174", 1), ("bk00177", 1)]
 
@@ -180,8 +180,8 @@ def test_insert_sound_raw_selects_into_sound_agg_tables_PopulatesTable_Scenario0
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_s_raw_tablename = create_prime_tablename("TRLROPE", kw.s_raw)
-    insert_into_clause = f"""INSERT INTO {trlrope_s_raw_tablename} (
+    jrnrope_s_raw_tablename = create_prime_tablename("JRNROPE", kw.s_raw)
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_raw_tablename} (
   {kw.brick_type}
 , {kw.spark_num}
 , {kw.spark_face}
@@ -231,21 +231,21 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    trlrope_s_agg_tablename = create_prime_tablename("trlrope", "s_agg")
+    jrnrope_s_agg_tablename = create_prime_tablename("jrnrope", "s_agg")
     prncont_put_s_agg_tblname = create_prime_tablename("PRNCONT", "s_agg", "put")
-    assert get_row_count(cursor0, trlrope_s_raw_tablename) == 7
+    assert get_row_count(cursor0, jrnrope_s_raw_tablename) == 7
     assert get_row_count(cursor0, prncont_put_s_raw_tblname) == 6
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 0
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 0
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 0
 
     # WHEN
     insert_sound_raw_selects_into_sound_agg_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 2
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 2
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 2
 
-    select_agg_sqlstr = f"""SELECT * FROM {trlrope_s_agg_tablename};"""
+    select_agg_sqlstr = f"""SELECT * FROM {jrnrope_s_agg_tablename};"""
     cursor0.execute(select_agg_sqlstr)
     rows = cursor0.fetchall()
     print(rows)
@@ -329,8 +329,8 @@ def test_etl_sound_raw_tables_to_sound_agg_tables_PopulatesTable_Scenario0(
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_s_raw_tablename = create_prime_tablename("TRLROPE", kw.s_raw)
-    insert_into_clause = f"""INSERT INTO {trlrope_s_raw_tablename} (
+    jrnrope_s_raw_tablename = create_prime_tablename("JRNROPE", kw.s_raw)
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_raw_tablename} (
   {kw.brick_type}
 , {kw.spark_num}
 , {kw.spark_face}
@@ -382,21 +382,21 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    trlrope_s_agg_tablename = create_prime_tablename("trlrope", "s_agg")
+    jrnrope_s_agg_tablename = create_prime_tablename("jrnrope", "s_agg")
     prncont_put_s_agg_tblname = create_prime_tablename("PRNCONT", "s_agg", "put")
-    assert get_row_count(cursor0, trlrope_s_raw_tablename) == 8
+    assert get_row_count(cursor0, jrnrope_s_raw_tablename) == 8
     assert get_row_count(cursor0, prncont_put_s_raw_tblname) == 7
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 0
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 0
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 0
 
     # WHEN
     etl_sound_raw_tables_to_sound_agg_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 4
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 4
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 3
 
-    select_agg_sqlstr = f"""SELECT * FROM {trlrope_s_agg_tablename};"""
+    select_agg_sqlstr = f"""SELECT * FROM {jrnrope_s_agg_tablename};"""
     cursor0.execute(select_agg_sqlstr)
     rows = cursor0.fetchall()
     ex_row0 = (spark1, exx.sue, exx.bob, bob_inx, None, None, None, None)
@@ -433,8 +433,8 @@ def test_etl_sound_raw_tables_to_sound_agg_tables_PopulatesTable_Scenario1_NoDup
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_s_raw_tablename = create_prime_tablename("TRLROPE", kw.s_raw)
-    insert_into_clause = f"""INSERT INTO {trlrope_s_raw_tablename} (
+    jrnrope_s_raw_tablename = create_prime_tablename("JRNROPE", kw.s_raw)
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_raw_tablename} (
   {kw.brick_type}
 , {kw.spark_num}
 , {kw.spark_face}
@@ -485,10 +485,10 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    trlrope_s_agg_tablename = create_prime_tablename("trlrope", "s_agg")
+    jrnrope_s_agg_tablename = create_prime_tablename("jrnrope", "s_agg")
     prncont_put_s_agg_tblname = create_prime_tablename("PRNCONT", "s_agg", "put")
     etl_sound_raw_tables_to_sound_agg_tables(cursor0)
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 4
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 4
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 3
     values2_clause = f"""
 VALUES
@@ -496,14 +496,14 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values2_clause}")
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 4
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 4
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 3
     # WHEN
     etl_sound_raw_tables_to_sound_agg_tables(cursor0)
     # THEN
-    assert get_row_count(cursor0, trlrope_s_agg_tablename) == 4
+    assert get_row_count(cursor0, jrnrope_s_agg_tablename) == 4
     assert get_row_count(cursor0, prncont_put_s_agg_tblname) == 4
-    # select_agg_sqlstr = f"""SELECT * FROM {trlrope_s_agg_tablename};"""
+    # select_agg_sqlstr = f"""SELECT * FROM {jrnrope_s_agg_tablename};"""
     # cursor0.execute(select_agg_sqlstr)
     # rows = cursor0.fetchall()
     # ex_row0 = (spark1, exx.sue, exx.bob, bob_inx, None, None, None, None)

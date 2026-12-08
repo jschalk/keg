@@ -86,16 +86,16 @@ VALUES
     cursor0.execute(f"{insert_into_clause} {values_clause}")
     assert get_row_count(cursor0, bk00174_valid_tablename) == 2
     assert get_row_count(cursor0, bk00145_valid_tablename) == 3
-    trlrope_s_raw_tablename = create_prime_tablename("TRLROPE", kw.s_raw)
+    jrnrope_s_raw_tablename = create_prime_tablename("JRNROPE", kw.s_raw)
     prncont_put_s_raw_tblname = create_prime_tablename("PRNCONT", kw.s_raw, "put")
-    assert not db_table_exists(cursor0, trlrope_s_raw_tablename)
+    assert not db_table_exists(cursor0, jrnrope_s_raw_tablename)
     assert not db_table_exists(cursor0, prncont_put_s_raw_tblname)
 
     # WHEN
     etl_brick_vld_tables_to_sound_raw_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlrope_s_raw_tablename) == 5
+    assert get_row_count(cursor0, jrnrope_s_raw_tablename) == 5
     assert get_row_count(cursor0, prncont_put_s_raw_tblname) == 2
     b117 = "bk00174"
     b045 = "bk00145"
@@ -104,7 +104,7 @@ VALUES
     ex_row2 = (b045, spark2, exx.sue, exx.sue, exx.sue, rdx, rdx, ukx, None)
     ex_row3 = (b045, spark5, exx.sue, exx.bob, bob_inx, rdx, rdx, ukx, None)
     ex_row4 = (b045, spark7, exx.yao, exx.yao, yao_inx, rdx, rdx, ukx, None)
-    select_agg_sqlstr = f"""SELECT * FROM {trlrope_s_raw_tablename};"""
+    select_agg_sqlstr = f"""SELECT * FROM {jrnrope_s_raw_tablename};"""
     cursor0.execute(select_agg_sqlstr)
 
     rows = cursor0.fetchall()
@@ -166,7 +166,7 @@ VALUES
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
     assert get_row_count(cursor0, bk00174_valid_tablename) == 2
-    trlrope_s_raw_tablename = create_prime_tablename("TRLROPE", kw.s_raw)
+    jrnrope_s_raw_tablename = create_prime_tablename("JRNROPE", kw.s_raw)
     prncont_put_s_raw_tblname = create_prime_tablename("PRNCONT", kw.s_raw, "put")
     etl_brick_vld_tables_to_sound_raw_tables(cursor0)
     spark2 = 2
@@ -176,12 +176,12 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values2_clause}")
-    assert get_row_count(cursor0, trlrope_s_raw_tablename) == 2
+    assert get_row_count(cursor0, jrnrope_s_raw_tablename) == 2
     assert get_row_count(cursor0, prncont_put_s_raw_tblname) == 2
 
     # WHEN
     etl_brick_vld_tables_to_sound_raw_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlrope_s_raw_tablename) == 3
+    assert get_row_count(cursor0, jrnrope_s_raw_tablename) == 3
     assert get_row_count(cursor0, prncont_put_s_raw_tblname) == 3

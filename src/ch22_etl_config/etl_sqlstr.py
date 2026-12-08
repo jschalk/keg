@@ -175,21 +175,21 @@ CREATE_PRNUNIT_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_d
 CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
-CREATE_TRLCORE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_agg (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
-CREATE_TRLCORE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_raw (source_dimen TEXT, spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLCORE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_vld (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
-CREATE_TRLLABE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_agg (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLLABE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLLABE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_vld (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT)"""
-CREATE_TRLNAME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_agg (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLNAME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLNAME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_vld (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT)"""
-CREATE_TRLROPE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_agg (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLROPE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vld (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT)"""
-CREATE_TRLTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_TRLTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
+CREATE_JRNCORE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_agg (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
+CREATE_JRNCORE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_raw (source_dimen TEXT, spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNCORE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_vld (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
+CREATE_JRNLABE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_agg (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNLABE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNLABE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_vld (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT)"""
+CREATE_JRNNAME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_agg (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNNAME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNNAME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_vld (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT)"""
+CREATE_JRNROPE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_agg (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNROPE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vld (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT)"""
+CREATE_JRNTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
 
 
 def get_prime_create_table_sqlstrs() -> dict[str, str]:
@@ -361,21 +361,21 @@ def get_prime_create_table_sqlstrs() -> dict[str, str]:
         "tash_timenum_s_agg": CREATE_TSHTIME_SOUND_AGG_SQLSTR,
         "tash_timenum_s_raw": CREATE_TSHTIME_SOUND_RAW_SQLSTR,
         "tash_timenum_s_vld": CREATE_TSHTIME_SOUND_VLD_SQLSTR,
-        "jargon_core_s_agg": CREATE_TRLCORE_SOUND_AGG_SQLSTR,
-        "jargon_core_s_raw": CREATE_TRLCORE_SOUND_RAW_SQLSTR,
-        "jargon_core_s_vld": CREATE_TRLCORE_SOUND_VLD_SQLSTR,
-        "jargon_label_s_agg": CREATE_TRLLABE_SOUND_AGG_SQLSTR,
-        "jargon_label_s_raw": CREATE_TRLLABE_SOUND_RAW_SQLSTR,
-        "jargon_label_s_vld": CREATE_TRLLABE_SOUND_VLD_SQLSTR,
-        "jargon_name_s_agg": CREATE_TRLNAME_SOUND_AGG_SQLSTR,
-        "jargon_name_s_raw": CREATE_TRLNAME_SOUND_RAW_SQLSTR,
-        "jargon_name_s_vld": CREATE_TRLNAME_SOUND_VLD_SQLSTR,
-        "jargon_rope_s_agg": CREATE_TRLROPE_SOUND_AGG_SQLSTR,
-        "jargon_rope_s_raw": CREATE_TRLROPE_SOUND_RAW_SQLSTR,
-        "jargon_rope_s_vld": CREATE_TRLROPE_SOUND_VLD_SQLSTR,
-        "jargon_title_s_agg": CREATE_TRLTITL_SOUND_AGG_SQLSTR,
-        "jargon_title_s_raw": CREATE_TRLTITL_SOUND_RAW_SQLSTR,
-        "jargon_title_s_vld": CREATE_TRLTITL_SOUND_VLD_SQLSTR,
+        "jargon_core_s_agg": CREATE_JRNCORE_SOUND_AGG_SQLSTR,
+        "jargon_core_s_raw": CREATE_JRNCORE_SOUND_RAW_SQLSTR,
+        "jargon_core_s_vld": CREATE_JRNCORE_SOUND_VLD_SQLSTR,
+        "jargon_label_s_agg": CREATE_JRNLABE_SOUND_AGG_SQLSTR,
+        "jargon_label_s_raw": CREATE_JRNLABE_SOUND_RAW_SQLSTR,
+        "jargon_label_s_vld": CREATE_JRNLABE_SOUND_VLD_SQLSTR,
+        "jargon_name_s_agg": CREATE_JRNNAME_SOUND_AGG_SQLSTR,
+        "jargon_name_s_raw": CREATE_JRNNAME_SOUND_RAW_SQLSTR,
+        "jargon_name_s_vld": CREATE_JRNNAME_SOUND_VLD_SQLSTR,
+        "jargon_rope_s_agg": CREATE_JRNROPE_SOUND_AGG_SQLSTR,
+        "jargon_rope_s_raw": CREATE_JRNROPE_SOUND_RAW_SQLSTR,
+        "jargon_rope_s_vld": CREATE_JRNROPE_SOUND_VLD_SQLSTR,
+        "jargon_title_s_agg": CREATE_JRNTITL_SOUND_AGG_SQLSTR,
+        "jargon_title_s_raw": CREATE_JRNTITL_SOUND_RAW_SQLSTR,
+        "jargon_title_s_vld": CREATE_JRNTITL_SOUND_VLD_SQLSTR,
     }
 
 
@@ -522,7 +522,7 @@ def create_sound_agg_insert_sqlstrs(
 
 
 def create_insert_into_jargon_core_raw_sqlstr(dimen: str) -> str:
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", "s_raw")
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", "s_raw")
     jargon_s_agg_tablename = create_prime_tablename(dimen, "s_agg")
     return f"""INSERT INTO {jargon_core_s_raw_tablename} (source_dimen, spark_face, otx_knot, inx_knot, unknown_str)
 SELECT '{jargon_s_agg_tablename}', spark_face, otx_knot, inx_knot, unknown_str
@@ -564,7 +564,7 @@ GROUP BY {moment_person_sound_agg_tablename}.spark_face
 
 
 def create_update_jargon_sound_agg_inconsist_sqlstr(dimen: str) -> str:
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
     jargon_s_agg_tablename = create_prime_tablename(dimen, "s_agg")
     return f"""UPDATE {jargon_s_agg_tablename}
 SET error_message = 'Inconsistent jargon core data'
@@ -578,15 +578,15 @@ WHERE spark_face IN (
 """
 
 
-def create_update_trllabe_sound_agg_knot_error_sqlstr() -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
-    trllabe_s_agg_tablename = create_prime_tablename("trllabe", "s_agg")
-    return f"""UPDATE {trllabe_s_agg_tablename}
+def create_update_jrnlabe_sound_agg_knot_error_sqlstr() -> str:
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
+    jrnlabe_s_agg_tablename = create_prime_tablename("jrnlabe", "s_agg")
+    return f"""UPDATE {jrnlabe_s_agg_tablename}
 SET error_message = 'Knot cannot exist in LabelTerm'
 WHERE rowid IN (
     SELECT label_agg.rowid
-    FROM {trllabe_s_agg_tablename} label_agg
-    JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = label_agg.spark_face
+    FROM {jrnlabe_s_agg_tablename} label_agg
+    JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = label_agg.spark_face
     WHERE label_agg.otx_label LIKE '%' || core_vld.otx_knot || '%'
       OR label_agg.inx_label LIKE '%' || core_vld.inx_knot || '%'
 )
@@ -594,15 +594,15 @@ WHERE rowid IN (
 """
 
 
-def create_update_trlrope_sound_agg_knot_error_sqlstr() -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
-    trlrope_s_agg_tablename = create_prime_tablename("trlrope", "s_agg")
-    return f"""UPDATE {trlrope_s_agg_tablename}
+def create_update_jrnrope_sound_agg_knot_error_sqlstr() -> str:
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
+    jrnrope_s_agg_tablename = create_prime_tablename("jrnrope", "s_agg")
+    return f"""UPDATE {jrnrope_s_agg_tablename}
 SET error_message = 'Knot must exist in RopeTerm'
 WHERE rowid IN (
     SELECT rope_agg.rowid
-    FROM {trlrope_s_agg_tablename} rope_agg
-    JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = rope_agg.spark_face
+    FROM {jrnrope_s_agg_tablename} rope_agg
+    JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = rope_agg.spark_face
     WHERE NOT rope_agg.otx_rope LIKE core_vld.otx_knot || '%'
         OR NOT rope_agg.inx_rope LIKE core_vld.inx_knot || '%'
 )
@@ -610,15 +610,15 @@ WHERE rowid IN (
 """
 
 
-def create_update_trlname_sound_agg_knot_error_sqlstr() -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
-    trlname_s_agg_tablename = create_prime_tablename("trlname", "s_agg")
-    return f"""UPDATE {trlname_s_agg_tablename}
+def create_update_jrnname_sound_agg_knot_error_sqlstr() -> str:
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
+    jrnname_s_agg_tablename = create_prime_tablename("jrnname", "s_agg")
+    return f"""UPDATE {jrnname_s_agg_tablename}
 SET error_message = 'Knot cannot exist in NameTerm'
 WHERE rowid IN (
     SELECT name_agg.rowid
-    FROM {trlname_s_agg_tablename} name_agg
-    JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = name_agg.spark_face
+    FROM {jrnname_s_agg_tablename} name_agg
+    JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = name_agg.spark_face
     WHERE name_agg.otx_name LIKE '%' || core_vld.otx_knot || '%'
       OR name_agg.inx_name LIKE '%' || core_vld.inx_knot || '%'
 )
@@ -626,15 +626,15 @@ WHERE rowid IN (
 """
 
 
-def create_update_trltitl_sound_agg_knot_error_sqlstr() -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
-    trltitl_s_agg_tablename = create_prime_tablename("trltitl", "s_agg")
-    return f"""UPDATE {trltitl_s_agg_tablename}
+def create_update_jrntitl_sound_agg_knot_error_sqlstr() -> str:
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
+    jrntitl_s_agg_tablename = create_prime_tablename("jrntitl", "s_agg")
+    return f"""UPDATE {jrntitl_s_agg_tablename}
 SET error_message = 'Otx and inx titles must match knot.'
 WHERE rowid IN (
   SELECT title_agg.rowid
-  FROM {trltitl_s_agg_tablename} title_agg
-  JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = title_agg.spark_face
+  FROM {jrntitl_s_agg_tablename} title_agg
+  JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = title_agg.spark_face
   WHERE NOT ((
             title_agg.otx_title LIKE core_vld.otx_knot || '%' 
         AND title_agg.inx_title LIKE core_vld.inx_knot || '%') 
@@ -669,13 +669,13 @@ GROUP BY spark_num, spark_face
 
 
 def create_knot_exists_in_name_error_update_sqlstr(table: str, column: str) -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
     return f"""UPDATE {table}
 SET error_message = 'Knot cannot exist in NameTerm column {column}'
 WHERE rowid IN (
     SELECT sound_agg.rowid
     FROM {table} sound_agg
-    JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = sound_agg.spark_face
+    JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = sound_agg.spark_face
     WHERE sound_agg.{column} LIKE '%' || core_vld.otx_knot || '%'
 )
 ;
@@ -683,13 +683,13 @@ WHERE rowid IN (
 
 
 def create_knot_exists_in_label_error_update_sqlstr(table: str, column: str) -> str:
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", "s_vld")
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", "s_vld")
     return f"""UPDATE {table}
 SET error_message = 'Knot cannot exist in LabelTerm column {column}'
 WHERE rowid IN (
     SELECT sound_agg.rowid
     FROM {table} sound_agg
-    JOIN {trlcore_s_vld_tablename} core_vld ON core_vld.spark_face = sound_agg.spark_face
+    JOIN {jrncore_s_vld_tablename} core_vld ON core_vld.spark_face = sound_agg.spark_face
     WHERE sound_agg.{column} LIKE '%' || core_vld.otx_knot || '%'
 )
 ;

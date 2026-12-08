@@ -1,7 +1,7 @@
 from ch22_etl_config.etl_sqlstr import (
+    CREATE_JRNCORE_SOUND_VLD_SQLSTR,
     CREATE_MMTMONT_SOUND_AGG_SQLSTR,
     CREATE_PRNCONT_PUT_SOUND_AGG_SQLSTR,
-    CREATE_TRLCORE_SOUND_VLD_SQLSTR,
     create_knot_exists_in_label_error_update_sqlstr,
     create_knot_exists_in_name_error_update_sqlstr,
     create_prime_tablename,
@@ -32,16 +32,16 @@ VALUES
 ;
 """
     cursor0.execute(insert_prncont_sqlstr)
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
   {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{exx.sue}', '{colon}', '{colon}', '{ukx}')
 , ('{exx.yao}', '{comma}', '{comma}', '{ukx}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
     error_count_sqlstr = (
         f"SELECT COUNT(*) FROM {prncont_s_agg_put} WHERE {kw.error_message} IS NOT NULL"
     )
@@ -85,16 +85,16 @@ VALUES
 ;
 """
     cursor0.execute(insert_mmtmont_sqlstr)
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    trlcore_s_vld_tablename = create_prime_tablename(kw.trlcore, kw.s_vld)
-    insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jrncore_s_vld_tablename = create_prime_tablename(kw.jrncore, kw.s_vld)
+    insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
   {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{exx.sue}', '{colon}', '{colon}', '{ukx}')
 , ('{exx.yao}', '{comma}', '{comma}', '{ukx}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
     error_count_sqlstr = (
         f"SELECT COUNT(*) FROM {mmtmont_s_agg_put} WHERE {kw.error_message} IS NOT NULL"
     )
@@ -143,16 +143,16 @@ VALUES
 ;
 """
     cursor0.execute(insert_prncont_sqlstr)
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
   {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{exx.sue}', '{colon}', '{colon}', '{ukx}')
 , ('{exx.yao}', '{comma}', '{comma}', '{ukx}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
     error_count_sqlstr = (
         f"SELECT COUNT(*) FROM {prncont_s_agg_put} WHERE {kw.error_message} IS NOT NULL"
     )

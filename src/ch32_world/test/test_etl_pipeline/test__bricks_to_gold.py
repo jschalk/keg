@@ -69,12 +69,12 @@ def test_brick_sheets_to_gold_with_cursor_Scenario0_bk001071PopulatesTables(
     bk00171_agg = f"{bk00171_str}_b_agg"
     bk00171_valid = f"{bk00171_str}_b_vld"
     sparks_b_vld_tablename = kw.sparks_b_vld
-    trlname_sound_raw = prime_tbl(kw.trlname, kw.s_raw)
-    trlname_sound_agg = prime_tbl(kw.trlname, "s_agg")
-    trlname_sound_vld = prime_tbl(kw.trlname, kw.s_vld)
-    trlcore_sound_raw = prime_tbl(kw.trlcore, kw.s_raw)
-    trlcore_sound_agg = prime_tbl(kw.trlcore, "s_agg")
-    trlcore_sound_vld = prime_tbl(kw.trlcore, kw.s_vld)
+    jrnname_sound_raw = prime_tbl(kw.jrnname, kw.s_raw)
+    jrnname_sound_agg = prime_tbl(kw.jrnname, "s_agg")
+    jrnname_sound_vld = prime_tbl(kw.jrnname, kw.s_vld)
+    jrncore_sound_raw = prime_tbl(kw.jrncore, kw.s_raw)
+    jrncore_sound_agg = prime_tbl(kw.jrncore, "s_agg")
+    jrncore_sound_vld = prime_tbl(kw.jrncore, kw.s_vld)
     momentunit_sound_agg = prime_tbl(kw.momentunit, "s_agg")
     momentunit_sound_raw = prime_tbl(kw.momentunit, kw.s_raw)
     momentunit_sound_vld = prime_tbl(kw.momentunit, kw.s_vld)
@@ -108,18 +108,18 @@ def test_brick_sheets_to_gold_with_cursor_Scenario0_bk001071PopulatesTables(
     assert not db_table_exists(cursor0, kw.sparks_b_agg)
     assert not db_table_exists(cursor0, sparks_b_vld_tablename)
     assert not db_table_exists(cursor0, bk00171_valid)
-    assert not db_table_exists(cursor0, trlname_sound_raw)
-    assert not db_table_exists(cursor0, trlname_sound_agg)
+    assert not db_table_exists(cursor0, jrnname_sound_raw)
+    assert not db_table_exists(cursor0, jrnname_sound_agg)
     assert not db_table_exists(cursor0, momentunit_sound_raw)
     assert not db_table_exists(cursor0, momentunit_sound_agg)
     assert not db_table_exists(cursor0, momentunit_sound_vld)
     assert not db_table_exists(cursor0, prnunit_put_sound_raw)
     assert not db_table_exists(cursor0, prnunit_put_sound_agg)
     assert not db_table_exists(cursor0, prnunit_put_sound_vld)
-    assert not db_table_exists(cursor0, trlcore_sound_raw)
-    assert not db_table_exists(cursor0, trlcore_sound_agg)
-    assert not db_table_exists(cursor0, trlcore_sound_vld)
-    assert not db_table_exists(cursor0, trlname_sound_vld)
+    assert not db_table_exists(cursor0, jrncore_sound_raw)
+    assert not db_table_exists(cursor0, jrncore_sound_agg)
+    assert not db_table_exists(cursor0, jrncore_sound_vld)
+    assert not db_table_exists(cursor0, jrnname_sound_vld)
     assert not db_table_exists(cursor0, momentunit_heard_raw)
     assert not db_table_exists(cursor0, momentunit_heard_agg)
     assert not db_table_exists(cursor0, momentunit_heard_vld)
@@ -150,7 +150,7 @@ def test_brick_sheets_to_gold_with_cursor_Scenario0_bk001071PopulatesTables(
     )
 
     # THEN
-    # select_jargon_core = f"SELECT * FROM {trlcore_sound_vld}"
+    # select_jargon_core = f"SELECT * FROM {jrncore_sound_vld}"
     # select_personunit_put = f"SELECT * FROM {prnunit_put_sound_agg}"
     # select_prncont_put = f"SELECT * FROM {prncont_put_sound_agg}"
     # select_momentunit_put_raw = f"SELECT * FROM {momentunit_sound_raw}"
@@ -166,18 +166,18 @@ def test_brick_sheets_to_gold_with_cursor_Scenario0_bk001071PopulatesTables(
     assert get_row_count(cursor0, kw.sparks_b_agg) == 1
     assert get_row_count(cursor0, sparks_b_vld_tablename) == 1
     assert get_row_count(cursor0, bk00171_valid) == 1
-    assert get_row_count(cursor0, trlname_sound_raw) == 1
+    assert get_row_count(cursor0, jrnname_sound_raw) == 1
     assert get_row_count(cursor0, momentunit_sound_raw) == 1
     assert get_row_count(cursor0, prnunit_put_sound_raw) == 1
     assert get_row_count(cursor0, prncont_put_sound_raw) == 1
-    assert get_row_count(cursor0, trlname_sound_agg) == 1
+    assert get_row_count(cursor0, jrnname_sound_agg) == 1
     assert get_row_count(cursor0, momentunit_sound_agg) == 1
     assert get_row_count(cursor0, prnunit_put_sound_agg) == 1
     assert get_row_count(cursor0, prncont_put_sound_agg) == 1
-    assert get_row_count(cursor0, trlcore_sound_raw) == 1
-    assert get_row_count(cursor0, trlcore_sound_agg) == 1
-    assert get_row_count(cursor0, trlcore_sound_vld) == 1
-    assert get_row_count(cursor0, trlname_sound_vld) == 1
+    assert get_row_count(cursor0, jrncore_sound_raw) == 1
+    assert get_row_count(cursor0, jrncore_sound_agg) == 1
+    assert get_row_count(cursor0, jrncore_sound_vld) == 1
+    assert get_row_count(cursor0, jrnname_sound_vld) == 1
     assert get_row_count(cursor0, momentunit_sound_vld) == 1
     assert get_row_count(cursor0, prnunit_put_sound_vld) == 1
     assert get_row_count(cursor0, prncont_put_sound_vld) == 1
@@ -255,12 +255,12 @@ def test_brick_sheets_to_gold_with_cursor_Scenario1_PopulateBudRows(
     bk00171_agg = f"{bk00171_str}_b_agg"
     bk00171_valid = f"{bk00171_str}_b_vld"
     sparks_b_vld_tablename = kw.sparks_b_vld
-    trlname_sound_raw = prime_tbl(kw.trlname, kw.s_raw)
-    trlname_sound_agg = prime_tbl(kw.trlname, "s_agg")
-    trlname_sound_vld = prime_tbl(kw.trlname, kw.s_vld)
-    trlcore_sound_raw = prime_tbl(kw.trlcore, kw.s_raw)
-    trlcore_sound_agg = prime_tbl(kw.trlcore, "s_agg")
-    trlcore_sound_vld = prime_tbl(kw.trlcore, kw.s_vld)
+    jrnname_sound_raw = prime_tbl(kw.jrnname, kw.s_raw)
+    jrnname_sound_agg = prime_tbl(kw.jrnname, "s_agg")
+    jrnname_sound_vld = prime_tbl(kw.jrnname, kw.s_vld)
+    jrncore_sound_raw = prime_tbl(kw.jrncore, kw.s_raw)
+    jrncore_sound_agg = prime_tbl(kw.jrncore, "s_agg")
+    jrncore_sound_vld = prime_tbl(kw.jrncore, kw.s_vld)
     momentunit_sound_raw = prime_tbl(kw.momentunit, kw.s_raw)
     momentunit_sound_agg = prime_tbl(kw.momentunit, "s_agg")
     prnunit_put_sound_raw = prime_tbl(kw.personunit, kw.s_raw, "put")
@@ -289,16 +289,16 @@ def test_brick_sheets_to_gold_with_cursor_Scenario1_PopulateBudRows(
     assert not db_table_exists(cursor0, kw.sparks_b_agg)
     assert not db_table_exists(cursor0, sparks_b_vld_tablename)
     assert not db_table_exists(cursor0, bk00171_valid)
-    assert not db_table_exists(cursor0, trlname_sound_raw)
-    assert not db_table_exists(cursor0, trlname_sound_agg)
+    assert not db_table_exists(cursor0, jrnname_sound_raw)
+    assert not db_table_exists(cursor0, jrnname_sound_agg)
     assert not db_table_exists(cursor0, momentunit_sound_raw)
     assert not db_table_exists(cursor0, momentunit_sound_agg)
     assert not db_table_exists(cursor0, prnunit_put_sound_raw)
     assert not db_table_exists(cursor0, prnunit_put_sound_agg)
-    assert not db_table_exists(cursor0, trlcore_sound_raw)
-    assert not db_table_exists(cursor0, trlcore_sound_agg)
-    assert not db_table_exists(cursor0, trlcore_sound_vld)
-    assert not db_table_exists(cursor0, trlname_sound_vld)
+    assert not db_table_exists(cursor0, jrncore_sound_raw)
+    assert not db_table_exists(cursor0, jrncore_sound_agg)
+    assert not db_table_exists(cursor0, jrncore_sound_vld)
+    assert not db_table_exists(cursor0, jrnname_sound_vld)
     assert not db_table_exists(cursor0, momentunit_heard_raw)
     assert not db_table_exists(cursor0, momentunit_heard_vld)
     assert not db_table_exists(cursor0, prnunit_put_heard_raw)
@@ -336,18 +336,18 @@ def test_brick_sheets_to_gold_with_cursor_Scenario1_PopulateBudRows(
     assert get_row_count(cursor0, kw.sparks_b_agg) == 2
     assert get_row_count(cursor0, sparks_b_vld_tablename) == 1
     assert get_row_count(cursor0, bk00171_valid) == 1
-    assert get_row_count(cursor0, trlname_sound_raw) == 1
+    assert get_row_count(cursor0, jrnname_sound_raw) == 1
     assert get_row_count(cursor0, momentunit_sound_raw) == 2
     assert get_row_count(cursor0, prnunit_put_sound_raw) == 2
     assert get_row_count(cursor0, prncont_put_sound_raw) == 1
-    assert get_row_count(cursor0, trlname_sound_agg) == 1
+    assert get_row_count(cursor0, jrnname_sound_agg) == 1
     assert get_row_count(cursor0, momentunit_sound_agg) == 1
     assert get_row_count(cursor0, prnunit_put_sound_agg) == 1
     assert get_row_count(cursor0, prncont_put_sound_agg) == 1
-    assert get_row_count(cursor0, trlcore_sound_raw) == 1
-    assert get_row_count(cursor0, trlcore_sound_agg) == 1
-    assert get_row_count(cursor0, trlcore_sound_vld) == 1
-    assert get_row_count(cursor0, trlname_sound_vld) == 1
+    assert get_row_count(cursor0, jrncore_sound_raw) == 1
+    assert get_row_count(cursor0, jrncore_sound_agg) == 1
+    assert get_row_count(cursor0, jrncore_sound_vld) == 1
+    assert get_row_count(cursor0, jrnname_sound_vld) == 1
     assert get_row_count(cursor0, momentunit_heard_raw) == 1
     assert get_row_count(cursor0, prnunit_put_heard_raw) == 1
     assert get_row_count(cursor0, prncont_put_heard_raw) == 1
@@ -724,12 +724,12 @@ def test_brick_sheets_to_gold_mstr_Scenario0_CreatesDatabaseFile(
         bk00171_agg = f"{bk00171_str}_b_agg"
         bk00171_valid = f"{bk00171_str}_b_vld"
         sparks_b_vld_tablename = kw.sparks_b_vld
-        trlname_sound_raw = prime_tbl("trlname", kw.s_raw)
-        trlname_sound_agg = prime_tbl("trlname", "s_agg")
-        trlname_sound_vld = prime_tbl("TRLNAME", kw.s_vld)
-        trlcore_sound_raw = prime_tbl("TRLCORE", kw.s_raw)
-        trlcore_sound_agg = prime_tbl("trlcore", "s_agg")
-        trlcore_sound_vld = prime_tbl("TRLCORE", kw.s_vld)
+        jrnname_sound_raw = prime_tbl("jrnname", kw.s_raw)
+        jrnname_sound_agg = prime_tbl("jrnname", "s_agg")
+        jrnname_sound_vld = prime_tbl("JRNNAME", kw.s_vld)
+        jrncore_sound_raw = prime_tbl("JRNCORE", kw.s_raw)
+        jrncore_sound_agg = prime_tbl("jrncore", "s_agg")
+        jrncore_sound_vld = prime_tbl("JRNCORE", kw.s_vld)
         momentunit_sound_raw = prime_tbl("momentunit", kw.s_raw)
         momentunit_sound_agg = prime_tbl("momentunit", "s_agg")
         prnunit_put_sound_raw = prime_tbl("personunit", kw.s_raw, "put")
@@ -749,18 +749,18 @@ def test_brick_sheets_to_gold_mstr_Scenario0_CreatesDatabaseFile(
         assert get_row_count(cursor, kw.sparks_b_agg) == 2
         assert get_row_count(cursor, sparks_b_vld_tablename) == 1
         assert get_row_count(cursor, bk00171_valid) == 1
-        assert get_row_count(cursor, trlname_sound_raw) == 1
+        assert get_row_count(cursor, jrnname_sound_raw) == 1
         assert get_row_count(cursor, momentunit_sound_raw) == 2
         assert get_row_count(cursor, prnunit_put_sound_raw) == 2
         assert get_row_count(cursor, prncont_put_sound_raw) == 1
-        assert get_row_count(cursor, trlname_sound_agg) == 1
+        assert get_row_count(cursor, jrnname_sound_agg) == 1
         assert get_row_count(cursor, momentunit_sound_agg) == 1
         assert get_row_count(cursor, prnunit_put_sound_agg) == 1
         assert get_row_count(cursor, prncont_put_sound_agg) == 1
-        assert get_row_count(cursor, trlcore_sound_raw) == 1
-        assert get_row_count(cursor, trlcore_sound_agg) == 1
-        assert get_row_count(cursor, trlcore_sound_vld) == 1
-        assert get_row_count(cursor, trlname_sound_vld) == 1
+        assert get_row_count(cursor, jrncore_sound_raw) == 1
+        assert get_row_count(cursor, jrncore_sound_agg) == 1
+        assert get_row_count(cursor, jrncore_sound_vld) == 1
+        assert get_row_count(cursor, jrnname_sound_vld) == 1
         assert get_row_count(cursor, momentunit_heard_raw) == 1
         assert get_row_count(cursor, prnunit_put_heard_raw) == 1
         assert get_row_count(cursor, prncont_put_heard_raw) == 1

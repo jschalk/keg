@@ -56,13 +56,13 @@ def test_get_keyword_definition_questionunits_ReturnsObj():
     # THEN
     keywords_definitions = get_keywords_definitions()
     assert set(keywords_definitions.keys()) == set(keg_questions1.keys())
-    expected_trlcore_questionunit = QuestionUnit(
-        keg_term=kw.trlcore,
-        keyword_definition=keywords_definitions.get(kw.trlcore),
+    expected_jrncore_questionunit = QuestionUnit(
+        keg_term=kw.jrncore,
+        keyword_definition=keywords_definitions.get(kw.jrncore),
         init_ch=22,
         question_tier=0,
     )
-    assert keg_questions1.get(kw.trlcore) == expected_trlcore_questionunit
+    assert keg_questions1.get(kw.jrncore) == expected_jrncore_questionunit
 
 
 def test_set_did_you_read_orders_SetAttrs_Scenario0_EmptyList_WhenNoTermsExist():

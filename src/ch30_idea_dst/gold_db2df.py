@@ -30,28 +30,28 @@ from sqlite3 import Cursor as sqlite3_Cursor, connect as sqlite3_connect
 
 
 def add_to_ii00142_csv(x_csv: str, cursor: sqlite3_Cursor, csv_delimiter: str) -> str:
-    trltitl_s_vld_tablename = prime_tbl("TRLTITL", "s_vld")
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", "s_vld")
+    jrntitl_s_vld_tablename = prime_tbl("JRNTITL", "s_vld")
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", "s_vld")
 
     select_sqlstr = f"""
 SELECT
   "" spark_num
-, trltitl.spark_face
-, trltitl.otx_title
-, trltitl.inx_title
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
-FROM {trltitl_s_vld_tablename} trltitl
-JOIN {trlcore_s_vld_tablename} trlcore ON trlcore.spark_face = trltitl.spark_face
+, jrntitl.spark_face
+, jrntitl.otx_title
+, jrntitl.inx_title
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
+FROM {jrntitl_s_vld_tablename} jrntitl
+JOIN {jrncore_s_vld_tablename} jrncore ON jrncore.spark_face = jrntitl.spark_face
 ORDER BY 
   spark_num
-, trltitl.spark_face
-, trltitl.otx_title
-, trltitl.inx_title
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
+, jrntitl.spark_face
+, jrntitl.otx_title
+, jrntitl.inx_title
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
 ;
 """
     cursor.execute(select_sqlstr)
@@ -62,26 +62,26 @@ ORDER BY
 
 
 def add_to_ii00143_csv(x_csv: str, cursor: sqlite3_Cursor, csv_delimiter: str) -> str:
-    trlname_s_vld_tablename = prime_tbl("TRLNAME", "s_vld")
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", "s_vld")
+    jrnname_s_vld_tablename = prime_tbl("JRNNAME", "s_vld")
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", "s_vld")
     select_sqlstr = f"""
 SELECT
   "" spark_num
-, trlname.spark_face
-, trlname.otx_name
-, trlname.inx_name
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
-FROM {trlname_s_vld_tablename} trlname
-JOIN {trlcore_s_vld_tablename} trlcore ON trlcore.spark_face = trlname.spark_face
+, jrnname.spark_face
+, jrnname.otx_name
+, jrnname.inx_name
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
+FROM {jrnname_s_vld_tablename} jrnname
+JOIN {jrncore_s_vld_tablename} jrncore ON jrncore.spark_face = jrnname.spark_face
 ORDER BY 
-  trlname.spark_face
-, trlname.otx_name
-, trlname.inx_name
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
+  jrnname.spark_face
+, jrnname.otx_name
+, jrnname.inx_name
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
 ;
 """
     cursor.execute(select_sqlstr)
@@ -92,27 +92,27 @@ ORDER BY
 
 
 def add_to_ii00144_csv(x_csv: str, cursor: sqlite3_Cursor, csv_delimiter: str) -> str:
-    trllabe_s_vld_tablename = prime_tbl("TRLLABE", "s_vld")
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", "s_vld")
+    jrnlabe_s_vld_tablename = prime_tbl("JRNLABE", "s_vld")
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", "s_vld")
 
     select_sqlstr = f"""
 SELECT
   "" spark_num
-, trllabe.spark_face
-, trllabe.otx_label
-, trllabe.inx_label
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
-FROM {trllabe_s_vld_tablename} trllabe
-JOIN {trlcore_s_vld_tablename} trlcore ON trlcore.spark_face = trllabe.spark_face
+, jrnlabe.spark_face
+, jrnlabe.otx_label
+, jrnlabe.inx_label
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
+FROM {jrnlabe_s_vld_tablename} jrnlabe
+JOIN {jrncore_s_vld_tablename} jrncore ON jrncore.spark_face = jrnlabe.spark_face
 ORDER BY 
-  trllabe.spark_face
-, trllabe.otx_label
-, trllabe.inx_label
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
+  jrnlabe.spark_face
+, jrnlabe.otx_label
+, jrnlabe.inx_label
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
 ;
 """
     cursor.execute(select_sqlstr)
@@ -123,27 +123,27 @@ ORDER BY
 
 
 def add_to_ii00145_csv(x_csv: str, cursor: sqlite3_Cursor, csv_delimiter: str) -> str:
-    trlrope_s_vld_tablename = prime_tbl("TRLROPE", "s_vld")
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", "s_vld")
+    jrnrope_s_vld_tablename = prime_tbl("JRNROPE", "s_vld")
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", "s_vld")
 
     select_sqlstr = f"""
 SELECT
   "" spark_num
-, trlrope.spark_face
-, trlrope.otx_rope
-, trlrope.inx_rope
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
-FROM {trlrope_s_vld_tablename} trlrope
-JOIN {trlcore_s_vld_tablename} trlcore ON trlcore.spark_face = trlrope.spark_face
+, jrnrope.spark_face
+, jrnrope.otx_rope
+, jrnrope.inx_rope
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
+FROM {jrnrope_s_vld_tablename} jrnrope
+JOIN {jrncore_s_vld_tablename} jrncore ON jrncore.spark_face = jrnrope.spark_face
 ORDER BY 
-  trlrope.spark_face
-, trlrope.otx_rope
-, trlrope.inx_rope
-, trlcore.otx_knot
-, trlcore.inx_knot
-, trlcore.unknown_str
+  jrnrope.spark_face
+, jrnrope.otx_rope
+, jrnrope.inx_rope
+, jrncore.otx_knot
+, jrncore.inx_knot
+, jrncore.unknown_str
 ;
 """
     cursor.execute(select_sqlstr)

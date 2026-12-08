@@ -30,11 +30,11 @@ ALL_DIMEN_ABBV7 = {
     "PRNPLAN",
     "PRNUNIT",
     "TSHTIME",
-    "TRLTITL",
-    "TRLNAME",
-    "TRLROPE",
-    "TRLLABE",
-    "TRLCORE",
+    "JRNTITL",
+    "JRNNAME",
+    "JRNROPE",
+    "JRNLABE",
+    "JRNCORE",
 }
 ALL_DIMEN_ABBV2 = {
     "MP",
@@ -54,12 +54,12 @@ ALL_DIMEN_ABBV2 = {
     "PL",
     "PP",
     "PU",
-    "ST",
     "TT",
-    "TN",
-    "TR",
-    "TL",
-    "TC",
+    "JT",
+    "JN",
+    "JR",
+    "JL",
+    "JC",
 }
 
 
@@ -83,11 +83,11 @@ def get_dimen_abbv7(dimen: str) -> str:
         "person_planunit": "PRNPLAN",
         "personunit": "PRNUNIT",
         "tash_timenum": "TSHTIME",
-        "jargon_title": "TRLTITL",
-        "jargon_name": "TRLNAME",
-        "jargon_rope": "TRLROPE",
-        "jargon_label": "TRLLABE",
-        "jargon_core": "TRLCORE",
+        "jargon_title": "JRNTITL",
+        "jargon_name": "JRNNAME",
+        "jargon_rope": "JRNROPE",
+        "jargon_label": "JRNLABE",
+        "jargon_core": "JRNCORE",
     }.get(dimen)
 
 
@@ -110,12 +110,12 @@ def get_dimen_abbv2(dimen: str) -> str:
         "person_plan_laborunit": "PL",
         "person_planunit": "PP",
         "personunit": "PU",
-        "tash_timenum": "ST",
-        "jargon_title": "TT",
-        "jargon_name": "TN",
-        "jargon_rope": "TR",
-        "jargon_label": "TL",
-        "jargon_core": "TC",
+        "tash_timenum": "TT",
+        "jargon_title": "JT",
+        "jargon_name": "JN",
+        "jargon_rope": "JR",
+        "jargon_label": "JL",
+        "jargon_core": "JC",
     }.get(dimen)
 
 
@@ -153,11 +153,11 @@ def create_prime_tablename(
         "prnplan": "person_planunit",
         "prnunit": "personunit",
         "tshtime": "tash_timenum",
-        "trltitl": "jargon_title",
-        "trlname": "jargon_name",
-        "trlrope": "jargon_rope",
-        "trllabe": "jargon_label",
-        "trlcore": "jargon_core",
+        "jrntitl": "jargon_title",
+        "jrnname": "jargon_name",
+        "jrnrope": "jargon_rope",
+        "jrnlabe": "jargon_label",
+        "jrncore": "jargon_core",
     }
     tablename = brick_dimen_or_abbv7
     if abbv_references.get(brick_dimen_or_abbv7.lower()):

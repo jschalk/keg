@@ -24,10 +24,10 @@ from ch22_etl_config.etl_sqlstr import (
     create_sound_agg_insert_sqlstrs,
     create_sound_raw_update_inconsist_error_message_sqlstr,
     create_update_jargon_sound_agg_inconsist_sqlstr,
-    create_update_trllabe_sound_agg_knot_error_sqlstr,
-    create_update_trlname_sound_agg_knot_error_sqlstr,
-    create_update_trlrope_sound_agg_knot_error_sqlstr,
-    create_update_trltitl_sound_agg_knot_error_sqlstr,
+    create_update_jrnlabe_sound_agg_knot_error_sqlstr,
+    create_update_jrnname_sound_agg_knot_error_sqlstr,
+    create_update_jrnrope_sound_agg_knot_error_sqlstr,
+    create_update_jrntitl_sound_agg_knot_error_sqlstr,
     get_insert_into_heard_raw_sqlstrs,
     get_insert_into_sound_vld_sqlstrs,
     get_moment_person_sound_agg_tablenames,
@@ -65,7 +65,7 @@ def etl_sound_raw_tables_to_sound_agg_tables(cursor: sqlite3_Cursor):
 def insert_jargon_sound_agg_into_jargon_core_raw_table(cursor: sqlite3_Cursor):
     for dimen in get_jargon_column_ref():
         cursor.execute(create_insert_into_jargon_core_raw_sqlstr(dimen))
-    delete_all_duplicate_rows(cursor, create_prime_tablename("trlcore", "s_raw"))
+    delete_all_duplicate_rows(cursor, create_prime_tablename("jrncore", "s_raw"))
 
 
 def insert_jargon_core_agg_to_jargon_core_vld_table(cursor: sqlite3_Cursor):
@@ -73,11 +73,11 @@ def insert_jargon_core_agg_to_jargon_core_vld_table(cursor: sqlite3_Cursor):
     unknown = default_unknown_str_if_None()
     insert_sqlstr = create_insert_jargon_core_agg_into_vld_sqlstr(knot, unknown)
     cursor.execute(insert_sqlstr)
-    delete_all_duplicate_rows(cursor, create_prime_tablename("trlcore", "s_vld"))
+    delete_all_duplicate_rows(cursor, create_prime_tablename("jrncore", "s_vld"))
 
 
 def update_inconsistency_jargon_core_raw_table(cursor: sqlite3_Cursor):
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", "s_raw")
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", "s_raw")
     sqlstr = create_update_inconsistency_error_query(
         cursor,
         x_tablename=jargon_core_s_raw_tablename,
@@ -91,8 +91,8 @@ def update_inconsistency_jargon_core_raw_table(cursor: sqlite3_Cursor):
 
 
 def insert_jargon_core_raw_to_jargon_core_agg_table(cursor: sqlite3_Cursor):
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", "s_raw")
-    jargon_core_s_agg_tablename = create_prime_tablename("trlcore", "s_agg")
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", "s_raw")
+    jargon_core_s_agg_tablename = create_prime_tablename("jrncore", "s_agg")
     sqlstr = f"""
 INSERT INTO {jargon_core_s_agg_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT spark_face, MAX(otx_knot), MAX(inx_knot), MAX(unknown_str)
@@ -110,10 +110,10 @@ def update_jargon_sound_agg_inconsist_errors(cursor: sqlite3_Cursor):
 
 
 def update_jargon_sound_agg_knot_errors(cursor: sqlite3_Cursor):
-    cursor.execute(create_update_trllabe_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_trlrope_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_trlname_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_trltitl_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_jrnlabe_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_jrnrope_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_jrnname_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_jrntitl_sound_agg_knot_error_sqlstr())
 
 
 def insert_jargon_sound_agg_tables_to_jargon_sound_vld_table(

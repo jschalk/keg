@@ -801,6 +801,11 @@ Did you read that the keyword_definition of 'i_src' is '5 character abbreviation
 Did you read that the keyword_definition of 'idea' is 'A collection of bricks (currently only in brick format) with a spark_face but no spark_num. Conceptually ideas are things that represent direct promises to the soul. People are made of ideas and share them.'.
 "Did you read that the keyword_definition of 'ideax_dst' is 'stage_type_order=14 Idea (Brick formats without SparkNum) Destination. Filtered Job, Moment data.'."
 Did you read that the keyword_definition of 'ideax_src' is 'stage_type_order=1 Idea Source files. Brick formats without SparkNum.'.
+Did you read that the keyword_definition of 'jrncore' is 'abbv for jargon_core'.
+Did you read that the keyword_definition of 'jrnlabe' is 'abbv for jargon_label'.
+Did you read that the keyword_definition of 'jrnname' is 'abbv for jargon_name'.
+Did you read that the keyword_definition of 'jrnrope' is 'abbv for jargon_rope'.
+Did you read that the keyword_definition of 'jrntitl' is 'abbv for jargon_title'.
 Did you read that the keyword_definition of 'k_vld' is '5 character abbreviation of brick_vld. stage_type_order=6 Brick Valid: The Brick Agg tables filtered to correct datatypes. '.
 Did you read that the keyword_definition of 'mmtbudd' is 'abbv for moment_budunit'.
 Did you read that the keyword_definition of 'mmtceck' is 'abbv for moment_ceckbook'.
@@ -816,11 +821,6 @@ Did you read that the keyword_definition of 's_vld' is '5 character abbreviation
 Did you read that the keyword_definition of 'sound_agg' is 'stage_type_order=8 Populated by aggregated Sound Raw dimen data (elimanate duplicates). Jargon Core data is validated then used to jargon non-Jargon dimen data'.
 Did you read that the keyword_definition of 'sound_raw' is 'stage_type_order=7 The Brick Valid data is seperated by column into dimen data such as person_planunit and moment_budunit'.
 Did you read that the keyword_definition of 'sound_vld' is 'stage_type_order=9 The Translated Sound Agg data is aggregated to elimanate duplicates into Sound Valid'.
-Did you read that the keyword_definition of 'trlcore' is 'abbv for jargon_core'.
-Did you read that the keyword_definition of 'trllabe' is 'abbv for jargon_label'.
-Did you read that the keyword_definition of 'trlname' is 'abbv for jargon_name'.
-Did you read that the keyword_definition of 'trlrope' is 'abbv for jargon_rope'.
-Did you read that the keyword_definition of 'trltitl' is 'abbv for jargon_title'.
 Did you read that the keyword_definition of 'tsh' is 'Short for Tash'.
 Did you read that the keyword_definition of 'tshtime' is 'abbv for tash_timenum'.
 Did you read that the keyword_definition of 'fission' is 'Any complicated step changing idea_type to brick_type. Each fission_step makes a single type of change. Can be simple (set value to X) or complicated (add missing rows with relative values). Only referenced in ch23'.
