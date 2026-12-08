@@ -54,12 +54,15 @@ def get_default_sorted_list(
 def get_brick_sqlite_types() -> dict[str, str]:
     """Returns dictionary of sqlite_type for all brick elements (reference source: get_keg_elements_sort_order)"""
 
+    # TODO add amount_otx, amount_inx, quota_otx, quota_inx
     return {
         "active_requisite": "INTEGER",
         "addin": "REAL",
         "all_contact_cred": "INTEGER",
         "all_contact_debt": "INTEGER",
         "amount": "REAL",
+        "amount_inx": "REAL",
+        "amount_otx": "REAL",
         "aux_knot": "TEXT",
         "aux_label": "TEXT",
         "aux_name": "TEXT",
@@ -265,6 +268,8 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "poynt": "INTEGER",
         "problem_bool": "INTEGER",
         "quota": "REAL",
+        "quota_inx": "REAL",
+        "quota_otx": "REAL",
         "range_evaluated": "INTEGER",
         "rational": "INTEGER",
         "reason_active": "INTEGER",

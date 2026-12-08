@@ -822,6 +822,7 @@ Did you read that the keyword_definition of 'sound_agg' is 'stage_type_order=8 P
 Did you read that the keyword_definition of 'sound_raw' is 'stage_type_order=7 The Brick Valid data is seperated by column into dimen data such as person_planunit and moment_budunit'.
 Did you read that the keyword_definition of 'sound_vld' is 'stage_type_order=9 The Translated Sound Agg data is aggregated to elimanate duplicates into Sound Valid'.
 Did you read that the keyword_definition of 'tsh' is 'Short for Tash'.
+Did you read that the keyword_definition of 'tshfund' is 'abbv for tash_fundnum'.
 Did you read that the keyword_definition of 'tshtime' is 'abbv for tash_timenum'.
 Did you read that the keyword_definition of 'fission' is 'Any complicated step changing idea_type to brick_type. Each fission_step makes a single type of change. Can be simple (set value to X) or complicated (add missing rows with relative values). Only referenced in ch23'.
 Did you read that the keyword_definition of 'idea_type' is 'Definition needed.'.

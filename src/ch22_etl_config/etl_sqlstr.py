@@ -23,13 +23,13 @@ CREATE_JRNROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vl
 CREATE_JRNTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
 CREATE_JRNTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
 CREATE_JRNTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
-CREATE_MMTBUDD_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time_otx INTEGER, bud_time_inx INTEGER, quota_otx TEXT, quota_inx TEXT, knot TEXT, celldepth INTEGER)"""
+CREATE_MMTBUDD_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time_otx INTEGER, bud_time_inx INTEGER, quota_otx REAL, quota_inx REAL, knot TEXT, celldepth INTEGER)"""
 CREATE_MMTBUDD_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_vld (moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
 CREATE_MMTBUDD_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
-CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount_otx TEXT, amount_inx TEXT, knot TEXT)"""
+CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount_otx REAL, amount_inx REAL, knot TEXT)"""
 CREATE_MMTCECK_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
 CREATE_MMTCECK_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_vld (moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
 CREATE_MMTCECK_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
@@ -1141,6 +1141,46 @@ WHERE enriched.spark_num = dst_table.spark_num
 """
 
 
+def get_update_heard_agg_fundnum_sqlstr(dst_tablename: str, focus_column: str) -> str:
+    """Given: destionation table and focus column (Must be "amount" or "quota")
+    Return Update statement that will set the fundnum inx column
+    reference key: qxhap0"""
+
+    return f"""
+WITH mmtunit AS (
+    SELECT moment_rope, c400_number
+    FROM momentunit_h_agg
+    GROUP BY moment_rope, c400_number
+),
+enriched AS (
+    SELECT
+        dst2_table.spark_num,
+        dst2_table.moment_rope,
+        tshfund.otx_fund - tshfund.inx_fund AS inx_fund_diff,
+        mmtunit.c400_number
+    FROM {dst_tablename} as dst2_table
+    LEFT JOIN tash_fundnum_h_agg as tshfund
+        ON tshfund.spark_num = (
+            SELECT MAX(n2.spark_num)
+            FROM tash_fundnum_h_agg as n2
+            WHERE n2.spark_num <= dst2_table.spark_num
+                AND dst2_table.moment_rope LIKE n2.moment_rope || '%'
+        )
+    LEFT JOIN mmtunit
+        ON mmtunit.moment_rope = tshfund.moment_rope
+)
+UPDATE {dst_tablename} as dst_table
+SET {focus_column}_inx = mod(
+    dst_table.{focus_column}_otx + IFNULL(enriched.inx_fund_diff, 0)
+    , IFNULL(enriched.c400_number * 210379680, 1472657760)
+    )
+FROM enriched
+WHERE enriched.spark_num = dst_table.spark_num
+    AND enriched.moment_rope = dst_table.moment_rope
+;
+"""
+
+
 def get_update_heard_agg_moment_timenum_sqlstrs() -> dict[str]:
     mmtoffi_tbl = create_prime_tablename("moment_timeoffi", "h_agg")
     mmtoffi_key = ("moment_timeoffi", "offi_time")
@@ -1153,6 +1193,18 @@ def get_update_heard_agg_moment_timenum_sqlstrs() -> dict[str]:
         mmtoffi_key: get_update_heard_agg_timenum_sqlstr(mmtoffi_tbl, "offi_time"),
         mmtbudd_key: get_update_heard_agg_timenum_sqlstr(mmtbudd_tbl, "bud_time"),
     }
+
+
+def get_update_heard_agg_moment_fundnum_sqlstrs() -> dict[str]:
+    # mmtbudd_tbl = create_prime_tablename("moment_budunit", "h_agg")
+    # mmtbudd_key = ("moment_budunit", "amount")
+    # mmtceck_tbl = create_prime_tablename("moment_ceckbook", "h_agg")
+    # mmtceck_key = ("moment_ceckbook", "quota")
+    # return {
+    #     mmtceck_key: get_update_heard_agg_timenum_sqlstr(mmtceck_tbl, "quota"),
+    #     mmtbudd_key: get_update_heard_agg_timenum_sqlstr(mmtbudd_tbl, "amount"),
+    # }
+    return {}
 
 
 def get_update_prncase_inx_epoch_diff_sqlstr() -> str:

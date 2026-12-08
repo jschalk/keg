@@ -492,9 +492,20 @@ def test_get_brick_sqlite_types_ReturnsObj():
     sqlite_types = get_brick_sqlite_types()
 
     # THEN
-    # for arg in sorted(get_keg_elements_sort_order()):
-    #     sqlite_type = sqlite_types.get(arg)
-    #     print(f""" "{arg}": "{sqlite_type}", """)
+    tash_args = get_tash_args()
+    tashable_args = get_tashable_args()
+    tashable_otx_cols = {f"{tash_arg}_otx": "INTEGER" for tash_arg in tashable_args}
+    tashable_inx_cols = {f"{tash_arg}_inx": "INTEGER" for tash_arg in tashable_args}
+    # maybe change the test to include data_type
+    for tashable_otx_col, expected_otx_data_type in tashable_otx_cols.items():
+        otx_data_type = sqlite_types.get(tashable_otx_col)
+        assert otx_data_type, tashable_otx_col
+    for tashable_inx_col, expected_inx_data_type in tashable_inx_cols.items():
+        inx_data_type = sqlite_types.get(tashable_inx_col)
+        assert inx_data_type, tashable_inx_col
+
+    # nabu args
+    # nabu_args = get_nabu_args()
 
     for arg, sqlite_type in sqlite_types.items():
         print(f"""assert sqlite_types.get(kw.{arg}) == "{sqlite_type}" """)
