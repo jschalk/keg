@@ -28,7 +28,7 @@ from ch22_etl_config.etl_sqlstr import (
     get_insert_into_heard_raw_sqlstrs,
     get_moment_heard_select1_sqlstrs,
     get_person_heard_vld_tablenames,
-    update_heard_agg_timenum_columns,
+    update_heard_agg_tashable_columns,
 )
 from copy import copy as copy_copy
 from sqlite3 import Connection as sqlite3_Connection, Cursor as sqlite3_Cursor
@@ -89,9 +89,7 @@ def etl_heard_raw_tables_to_heard_agg_tables(cursor: sqlite3_Cursor):
     for h_agg_tablename, insert_h_agg_sqlstr in get_insert_heard_agg_sqlstrs().items():
         cursor.execute(insert_h_agg_sqlstr)
         delete_all_duplicate_rows(cursor, h_agg_tablename, exclude_postfix="_inx")
-    update_heard_agg_timenum_columns(cursor)
-    # TODO change to update_heard_agg_tashable_columns that includes update_heard_agg_timenum_columns
-    # update_heard_agg_tashable_columns(cursor)
+    update_heard_agg_tashable_columns(cursor)
 
 
 def etl_heard_agg_tables_to_heard_vld_tables(cursor: sqlite3_Cursor):

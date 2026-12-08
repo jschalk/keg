@@ -2971,6 +2971,7 @@ class Ch25Keywords(str, Enum):
 
 
 class Ch26Keywords(str, Enum):
+    FundNum = "FundNum"
     INSERT = "INSERT"
     Keyword = "Keyword"
     LabelTerm = "LabelTerm"

@@ -1344,6 +1344,11 @@ def update_heard_agg_timenum_columns(cursor: sqlite3_Connection):
     update_factunit_heard_agg_timenum_columns(cursor)
 
 
+def update_heard_agg_tashable_columns(cursor: sqlite3_Connection):
+    update_heard_agg_timenum_columns(cursor)
+    # TODO add update_heard_agg_fundnum_columns
+
+
 MMTBUDD_HEARD_VLD_INSERT_SQLSTR = """
 INSERT INTO moment_budunit_h_vld (moment_rope, person_name, bud_time, knot, quota, celldepth)
 SELECT moment_rope, person_name, bud_time_inx, quota_inx, knot, celldepth
