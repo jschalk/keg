@@ -1458,6 +1458,7 @@ class Ch16Keywords(str, Enum):
     spark_num = "spark_num"
     src = "src"
     tash = "tash"
+    tash_fundnum = "tash_fundnum"
     tash_timenum = "tash_timenum"
     time = "time"
     timetash = "timetash"

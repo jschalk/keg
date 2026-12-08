@@ -11,6 +11,14 @@ add to tash_config.json
     "jvalues": {"inx_fund": {}}
   }, 
 
+Change 
+    assert len(tash_config) == 2
+
+Change to 
+def get_tash_dimens() -> set:
+    return {"tash_timenum", "tash_fundnum"}
+
+
 add to sorter list
         'aux_knot',
         "iux_time",
