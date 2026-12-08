@@ -132,12 +132,18 @@ def test_get_idea_args_ReturnsObj():
                 all_jkeys.add(attr_key)
             else:
                 all_jvalues.add(attr_key)
-    assert len(all_jkeys) == 35
-    assert len(all_jvalues) == 52
+    assert len(all_jkeys) == 36
+    assert len(all_jvalues) == 53
     assert not all_jvalues.intersection(all_jkeys)
     expected_idea_args = {kw.jkeys: all_jkeys, kw.jvalues: all_jvalues}
-    # for x_key, x_val in expected_idea_args.items():
-    #     print(f""""{x_key}": """)
-    #     for x_arg in sorted(x_val):
-    #         print(f""" "{x_arg}",""")
+    for idea_arg, x_val in expected_idea_args.items():
+        if idea_arg not in idea_args.keys():
+            print(f"{idea_arg} not in idea_args")
+        idea_val = idea_args.get(idea_arg)
+        if x_val != idea_val:
+            print(f"{idea_arg=} {x_val.difference(idea_val)=}")
+
+        # print(f""""{x_key}": """)
+        # for x_arg in sorted(x_val):
+        #     print(f""" "{x_arg}",""")
     assert idea_args == expected_idea_args

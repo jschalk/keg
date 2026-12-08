@@ -389,6 +389,7 @@ class BrickFormatsEnum(str, Enum):
     bk00172_group_map1_v0_0_0 = "bk00172_group_map1_v0_0_0"
     bk00173_label_map1_v0_0_0 = "bk00173_label_map1_v0_0_0"
     bk00174_rope_map1_v0_0_0 = "bk00174_rope_map1_v0_0_0"
+    bk00180_tash_fund_v0_0_0 = "bk00180_tash_fund_v0_0_0"
 
     def __str__(self):
         return self.value
@@ -440,6 +441,7 @@ def get_brick_format_filenames() -> set[str]:
         ifx.bk00172_group_map1_v0_0_0,
         ifx.bk00173_label_map1_v0_0_0,
         ifx.bk00174_rope_map1_v0_0_0,
+        ifx.bk00180_tash_fund_v0_0_0,
     }
 
 
@@ -488,6 +490,7 @@ def get_brick_types() -> set[str]:
         "bk00172",
         "bk00173",
         "bk00174",
+        "bk00180",
     }
 
 
@@ -544,6 +547,7 @@ def get_brick_format_headers() -> dict[str, list[str]]:
         "moment_rope,person_name,contact_name,otx_title,inx_title": ifx.bk00172_group_map1_v0_0_0,
         "moment_rope,person_name,contact_name,otx_label,inx_label": ifx.bk00173_label_map1_v0_0_0,
         "moment_rope,person_name,contact_name,otx_rope,inx_rope": ifx.bk00174_rope_map1_v0_0_0,
+        "moment_rope,otx_fund,inx_fund": ifx.bk00180_tash_fund_v0_0_0,
     }
 
 
@@ -597,8 +601,10 @@ def get_brick_dimen_ref() -> dict[str, set[str]]:
             "bk00172",
             "bk00173",
             "bk00174",
+            "bk00180",
         },
         "tash_timenum": {"bk00170"},
+        "tash_fundnum": {"bk00180"},
         "person_contact_membership": {"bk00112", "bk00120", "bk00150"},
         "person_contactunit": {
             "bk00001",
@@ -695,6 +701,7 @@ def get_dimen_minimum_put_brick_names() -> dict[str, str]:
         "moment_ceckbook": ifx.bk00102_moment_ceckbook_v0_0_0,
         "moment_timeoffi": ifx.bk00106_moment_timeoffi_v0_0_0,
         "momentunit": ifx.bk00100_momentunit_v0_0_0,
+        "tash_fundnum": ifx.bk00180_tash_fund_v0_0_0,
         "tash_timenum": ifx.bk00170_tash_time_v0_0_0,
         "person_contact_membership": ifx.bk00120_person_contact_membership_v0_0_0,
         "person_contactunit": ifx.bk00121_person_contactunit_v0_0_0,

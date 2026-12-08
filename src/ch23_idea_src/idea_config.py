@@ -55,6 +55,7 @@ def get_idea_types() -> set:
         "ii00172",
         "ii00173",
         "ii00174",
+        "ii00180",
         "ii00502",
     }
 
@@ -87,6 +88,7 @@ def get_idea_args() -> dict[str, set[str]]:
             "labor_title_ERASE",
             "moment_rope",
             "offi_time",
+            "otx_fund",
             "otx_label",
             "otx_name",
             "otx_rope",
@@ -130,6 +132,7 @@ def get_idea_args() -> dict[str, set[str]]:
             "group_cred_mass",
             "group_debt_mass",
             "hour_label",
+            "inx_fund",
             "inx_knot",
             "inx_label",
             "inx_name",

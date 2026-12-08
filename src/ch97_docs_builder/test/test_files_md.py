@@ -59,7 +59,7 @@ def test_save_brick_mds_CreatesFiles(temp3_fs):
     save_brick_mds(temp_dir)
 
     # THEN
-    assert count_dirs_files(temp_dir) == 44
+    assert count_dirs_files(temp_dir) == 45
 
 
 def test_save_brick_formats_CreatesFile(temp3_fs):

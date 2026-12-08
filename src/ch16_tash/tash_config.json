@@ -1,4 +1,9 @@
 {
+  "tash_fundnum": {
+    "affected_semantic_types": { "FundNum": { "tashable_values": {"amount": {}, "quota": {}} } }, 
+    "jkeys": {"moment_rope": {}, "otx_fund": {}}, 
+    "jvalues": {"inx_fund": {}}
+  }, 
   "tash_timenum": {
     "affected_semantic_types": {
       "FactNum": {

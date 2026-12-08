@@ -23,13 +23,13 @@ CREATE_JRNROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vl
 CREATE_JRNTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
 CREATE_JRNTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
 CREATE_JRNTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
-CREATE_MMTBUDD_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time_otx INTEGER, bud_time_inx INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
+CREATE_MMTBUDD_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time_otx INTEGER, bud_time_inx INTEGER, quota_otx TEXT, quota_inx TEXT, knot TEXT, celldepth INTEGER)"""
 CREATE_MMTBUDD_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_vld (moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
 CREATE_MMTBUDD_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
-CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount REAL, knot TEXT)"""
+CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount_otx TEXT, amount_inx TEXT, knot TEXT)"""
 CREATE_MMTCECK_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
 CREATE_MMTCECK_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_vld (moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
 CREATE_MMTCECK_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
@@ -185,6 +185,11 @@ CREATE_PRNUNIT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_p
 CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
+CREATE_TSHFUND_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_fundnum_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_fund TEXT, inx_fund TEXT)"""
+CREATE_TSHFUND_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_fundnum_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, otx_fund TEXT, inx_fund TEXT, error_message TEXT)"""
+CREATE_TSHFUND_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_fundnum_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_fund TEXT, inx_fund TEXT, error_message TEXT)"""
+CREATE_TSHFUND_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_fundnum_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_fund TEXT, inx_fund TEXT, error_message TEXT)"""
+CREATE_TSHFUND_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_fundnum_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_fund TEXT, inx_fund TEXT)"""
 CREATE_TSHTIME_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER)"""
 CREATE_TSHTIME_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
 CREATE_TSHTIME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
@@ -371,6 +376,11 @@ def get_prime_create_table_sqlstrs() -> dict[str, str]:
         "personunit_put_s_agg": CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR,
         "personunit_put_s_raw": CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR,
         "personunit_put_s_vld": CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR,
+        "tash_fundnum_h_agg": CREATE_TSHFUND_HEARD_AGG_SQLSTR,
+        "tash_fundnum_h_raw": CREATE_TSHFUND_HEARD_RAW_SQLSTR,
+        "tash_fundnum_s_agg": CREATE_TSHFUND_SOUND_AGG_SQLSTR,
+        "tash_fundnum_s_raw": CREATE_TSHFUND_SOUND_RAW_SQLSTR,
+        "tash_fundnum_s_vld": CREATE_TSHFUND_SOUND_VLD_SQLSTR,
         "tash_timenum_h_agg": CREATE_TSHTIME_HEARD_AGG_SQLSTR,
         "tash_timenum_h_raw": CREATE_TSHTIME_HEARD_RAW_SQLSTR,
         "tash_timenum_s_agg": CREATE_TSHTIME_SOUND_AGG_SQLSTR,
@@ -408,6 +418,7 @@ def get_moment_person_sound_agg_tablenames():
         "moment_epoch_weekday_s_agg",
         "moment_timeoffi_s_agg",
         "momentunit_s_agg",
+        "tash_fundnum_s_agg",
         "tash_timenum_s_agg",
     }
 
@@ -725,6 +736,7 @@ INSERT_MMTCECK_SOUND_VLD_SQLSTR = "INSERT INTO moment_ceckbook_s_vld (spark_num,
 INSERT_MMTOFFI_SOUND_VLD_SQLSTR = "INSERT INTO moment_timeoffi_s_vld (spark_num, spark_face, moment_rope, offi_time, knot) SELECT spark_num, spark_face, moment_rope, offi_time, knot FROM moment_timeoffi_s_agg WHERE error_message IS NULL"
 INSERT_MMTUNIT_SOUND_VLD_SQLSTR = "INSERT INTO momentunit_s_vld (spark_num, spark_face, moment_rope, epoch_label, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations) SELECT spark_num, spark_face, moment_rope, epoch_label, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations FROM momentunit_s_agg WHERE error_message IS NULL"
 
+INSERT_TSHFUND_SOUND_VLD_SQLSTR = "INSERT INTO tash_fundnum_s_vld (spark_num, spark_face, moment_rope, otx_fund, inx_fund) SELECT spark_num, spark_face, moment_rope, otx_fund, inx_fund FROM tash_fundnum_s_agg WHERE error_message IS NULL"
 INSERT_TSHTIME_SOUND_VLD_SQLSTR = "INSERT INTO tash_timenum_s_vld (spark_num, spark_face, moment_rope, otx_time, inx_time) SELECT spark_num, spark_face, moment_rope, otx_time, inx_time FROM tash_timenum_s_agg WHERE error_message IS NULL"
 
 
@@ -757,6 +769,7 @@ def get_insert_into_sound_vld_sqlstrs() -> dict[str, str]:
         "moment_epoch_weekday_s_vld": INSERT_MMTWEEK_SOUND_VLD_SQLSTR,
         "moment_timeoffi_s_vld": INSERT_MMTOFFI_SOUND_VLD_SQLSTR,
         "momentunit_s_vld": INSERT_MMTUNIT_SOUND_VLD_SQLSTR,
+        "tash_fundnum_s_vld": INSERT_TSHFUND_SOUND_VLD_SQLSTR,
         "tash_timenum_s_vld": INSERT_TSHTIME_SOUND_VLD_SQLSTR,
     }
 
@@ -768,6 +781,7 @@ INSERT_MMTWEEK_HEARD_RAW_SQLSTR = "INSERT INTO moment_epoch_weekday_h_raw (spark
 INSERT_MMTCECK_HEARD_RAW_SQLSTR = "INSERT INTO moment_ceckbook_h_raw (spark_num, spark_face_otx, moment_rope_otx, person_name_otx, contact_name_otx, tran_time, amount, knot) SELECT spark_num, spark_face, moment_rope, person_name, contact_name, tran_time, amount, knot FROM moment_ceckbook_s_vld "
 INSERT_MMTOFFI_HEARD_RAW_SQLSTR = "INSERT INTO moment_timeoffi_h_raw (spark_num, spark_face_otx, moment_rope_otx, offi_time, knot) SELECT spark_num, spark_face, moment_rope, offi_time, knot FROM moment_timeoffi_s_vld "
 INSERT_MMTUNIT_HEARD_RAW_SQLSTR = "INSERT INTO momentunit_h_raw (spark_num, spark_face_otx, moment_rope_otx, epoch_label_otx, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations) SELECT spark_num, spark_face, moment_rope, epoch_label, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations FROM momentunit_s_vld "
+INSERT_TSHFUND_HEARD_RAW_SQLSTR = "INSERT INTO tash_fundnum_h_raw (spark_num, spark_face_otx, moment_rope_otx, otx_fund, inx_fund) SELECT spark_num, spark_face, moment_rope, otx_fund, inx_fund FROM tash_fundnum_s_vld "
 INSERT_TSHTIME_HEARD_RAW_SQLSTR = "INSERT INTO tash_timenum_h_raw (spark_num, spark_face_otx, moment_rope_otx, otx_time, inx_time) SELECT spark_num, spark_face, moment_rope, otx_time, inx_time FROM tash_timenum_s_vld "
 
 INSERT_PRNMEMB_HEARD_RAW_PUT_SQLSTR = "INSERT INTO person_contact_membership_put_h_raw (spark_num, spark_face_otx, moment_rope_otx, person_name_otx, contact_name_otx, group_title_otx, group_cred_mass, group_debt_mass, knot) SELECT spark_num, spark_face, moment_rope, person_name, contact_name, group_title, group_cred_mass, group_debt_mass, knot FROM person_contact_membership_put_s_vld "
@@ -797,6 +811,7 @@ INSERT_TSHTIME_HEARD_RAW_SQLSTR = "INSERT INTO tash_timenum_h_raw (spark_num, sp
 def get_insert_into_heard_raw_sqlstrs() -> dict[str, str]:
     return {
         "tash_timenum_h_raw": INSERT_TSHTIME_HEARD_RAW_SQLSTR,
+        "tash_fundnum_h_raw": INSERT_TSHFUND_HEARD_RAW_SQLSTR,
         "moment_ceckbook_h_raw": INSERT_MMTCECK_HEARD_RAW_SQLSTR,
         "moment_budunit_h_raw": INSERT_MMTBUDD_HEARD_RAW_SQLSTR,
         "moment_epoch_hour_h_raw": INSERT_MMTHOUR_HEARD_RAW_SQLSTR,
@@ -997,7 +1012,7 @@ FROM personunit_put_h_raw
 GROUP BY spark_num, spark_face_inx, moment_rope_inx, person_name_inx, credor_respect, debtor_respect, fund_pool, max_tree_traverse, fund_grain, mana_grain, respect_grain, knot
 """
 MMTBUDD_HEARD_AGG_INSERT_SQLSTR = """
-INSERT INTO moment_budunit_h_agg (spark_num, spark_face, moment_rope, person_name, bud_time_otx, knot, quota, celldepth)
+INSERT INTO moment_budunit_h_agg (spark_num, spark_face, moment_rope, person_name, bud_time_otx, quota_otx, knot, celldepth)
 SELECT spark_num, spark_face_inx, moment_rope_inx, person_name_inx, bud_time, knot, quota, celldepth
 FROM moment_budunit_h_raw
 GROUP BY spark_num, spark_face_inx, moment_rope_inx, person_name_inx, bud_time, knot, quota, celldepth
@@ -1021,7 +1036,7 @@ FROM moment_epoch_weekday_h_raw
 GROUP BY spark_num, spark_face_inx, moment_rope_inx, weekday_order, weekday_label_inx, knot
 """
 MMTCECK_HEARD_AGG_INSERT_SQLSTR = """
-INSERT INTO moment_ceckbook_h_agg (spark_num, spark_face, moment_rope, person_name, contact_name, tran_time_otx, amount, knot)
+INSERT INTO moment_ceckbook_h_agg (spark_num, spark_face, moment_rope, person_name, contact_name, tran_time_otx, amount_otx, knot)
 SELECT spark_num, spark_face_inx, moment_rope_inx, person_name_inx, contact_name_inx, tran_time, amount, knot
 FROM moment_ceckbook_h_raw
 GROUP BY spark_num, spark_face_inx, moment_rope_inx, person_name_inx, contact_name_inx, tran_time, amount, knot
@@ -1037,6 +1052,12 @@ INSERT INTO momentunit_h_agg (spark_num, spark_face, moment_rope, epoch_label, c
 SELECT spark_num, spark_face_inx, moment_rope_inx, epoch_label_inx, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations
 FROM momentunit_h_raw
 GROUP BY spark_num, spark_face_inx, moment_rope_inx, epoch_label_inx, c400_number, yr1_jan1_offset, monthday_index, fund_grain, mana_grain, respect_grain, knot, job_listen_rotations
+"""
+TSHFUND_HEARD_AGG_INSERT_SQLSTR = """
+INSERT INTO tash_fundnum_h_agg (spark_num, spark_face, moment_rope, otx_fund, inx_fund)
+SELECT spark_num, spark_face_inx, moment_rope_inx, otx_fund, inx_fund
+FROM tash_fundnum_h_raw
+GROUP BY spark_num, spark_face_inx, moment_rope_inx, otx_fund, inx_fund
 """
 TSHTIME_HEARD_AGG_INSERT_SQLSTR = """
 INSERT INTO tash_timenum_h_agg (spark_num, spark_face, moment_rope, otx_time, inx_time)
@@ -1075,6 +1096,7 @@ def get_insert_heard_agg_sqlstrs() -> dict[str, str]:
         "moment_ceckbook_h_agg": MMTCECK_HEARD_AGG_INSERT_SQLSTR,
         "moment_timeoffi_h_agg": MMTOFFI_HEARD_AGG_INSERT_SQLSTR,
         "momentunit_h_agg": MMTUNIT_HEARD_AGG_INSERT_SQLSTR,
+        "tash_fundnum_h_agg": TSHFUND_HEARD_AGG_INSERT_SQLSTR,
         "tash_timenum_h_agg": TSHTIME_HEARD_AGG_INSERT_SQLSTR,
     }
 
@@ -1324,9 +1346,9 @@ def update_heard_agg_timenum_columns(cursor: sqlite3_Connection):
 
 MMTBUDD_HEARD_VLD_INSERT_SQLSTR = """
 INSERT INTO moment_budunit_h_vld (moment_rope, person_name, bud_time, knot, quota, celldepth)
-SELECT moment_rope, person_name, bud_time_inx, knot, quota, celldepth
+SELECT moment_rope, person_name, bud_time_inx, quota_inx, knot, celldepth
 FROM moment_budunit_h_agg
-GROUP BY moment_rope, person_name, bud_time_inx, knot, quota, celldepth
+GROUP BY moment_rope, person_name, bud_time_inx, quota_inx, knot, celldepth
 """
 MMTHOUR_HEARD_VLD_INSERT_SQLSTR = """
 INSERT INTO moment_epoch_hour_h_vld (moment_rope, cumulative_minute, hour_label, knot)
@@ -1348,9 +1370,9 @@ GROUP BY moment_rope, weekday_order, weekday_label, knot
 """
 MMTCECK_HEARD_VLD_INSERT_SQLSTR = """
 INSERT INTO moment_ceckbook_h_vld (moment_rope, person_name, contact_name, tran_time, amount, knot)
-SELECT moment_rope, person_name, contact_name, tran_time_inx, amount, knot
+SELECT moment_rope, person_name, contact_name, tran_time_inx, amount_inx, knot
 FROM moment_ceckbook_h_agg
-GROUP BY moment_rope, person_name, contact_name, tran_time_inx, amount, knot
+GROUP BY moment_rope, person_name, contact_name, tran_time_inx, amount_inx, knot
 """
 MMTOFFI_HEARD_VLD_INSERT_SQLSTR = """
 INSERT INTO moment_timeoffi_h_vld (moment_rope, offi_time, knot)

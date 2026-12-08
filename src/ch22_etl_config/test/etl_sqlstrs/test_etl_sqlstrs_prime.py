@@ -81,17 +81,10 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj_HasAllsqlstrs():
             expected_sqlstrs_dict=expected_sqlstrs_dict,
         )
     # print("################################################################")
-    # for expected_var_ref in sorted(expected_var_refs):
-    #     print(f"{expected_var_ref}")
-    for x_key in sorted(expected_sql_refs):
-        print(f"{x_key}")
-    # for sql_x, table_sql in expected_sqlstrs_dict.items():
-    #     print(f"{sql_x=}")
-    # print(f'{global_variable_ref}= """{table_sql}"""')
-
-    # print(f""""{tablename}": {global_variable_ref},""")
-    # # print("")
-    # # print()
+    for expected_var_ref in sorted(expected_var_refs):
+        print(f"{expected_var_ref}")
+    # for x_key in sorted(expected_sql_refs):
+    #     print(f"{x_key}")
 
     assert prime_tablenames == expected_tablenames
     for expected_sql_ref in sorted(expected_sqlstrs_dict.keys()):
@@ -261,7 +254,7 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     assert db_table_exists(cursor0, jrncore_s_raw_table)
     assert db_table_exists(cursor0, jrncore_s_agg_table)
     assert db_table_exists(cursor0, jrncore_s_vld_table)
-    assert len(get_db_tables(cursor0)) == 182
+    assert len(get_db_tables(cursor0)) == 187
 
 
 def test_create_prime_db_table_CreatesSingleTable(cursor0: Cursor):

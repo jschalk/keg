@@ -50,10 +50,7 @@ Did you read that the keyword_definition of 'Trooper' is 'A professional member 
 "Did you read that the keyword_definition of 'Vertical' is 'The height of a Pillar, Ladder, Stilt, or Scaffold. Is it enough to reach?'."
 Did you read that the keyword_definition of 'Winner' is 'A FamilyUnit getting more Prestige.'.
 Did you read that the keyword_definition of 'Yard' is 'Definition needed.'.
-Did you read that the keyword_definition of 'amount_inx' is 'The 'amount' value after Jargon.'.
-Did you read that the keyword_definition of 'amount_otx' is 'The 'amount' value after Jargon.'.
 Did you read that the keyword_definition of 'apex' is 'The top of the Pyramid. From the perspective of the FamilyUnits in Power it is the Face of the Pyramid.'.
-"Did you read that the keyword_definition of 'aux_fund' is 'Nabu module. Definition needed., tash arg'."
 Did you read that the keyword_definition of 'axle' is 'The part of the Wheel that load-bears the most. Only Pillars.'.
 Did you read that the keyword_definition of 'booster' is 'A Rider for a good person.'.
 Did you read that the keyword_definition of 'closer' is 'Do not use this term so there is no confusion with 'loser'.'.
@@ -64,20 +61,15 @@ Did you read that the keyword_definition of 'fealty' is 'Definition needed.'.
 Did you read that the keyword_definition of 'flare' is 'Defintion needed.'.
 "Did you read that the keyword_definition of 'floor' is 'A FamilyUnit in a Tower is supported by a Floor, all the familyunits that supprt that FamilyUnit.'."
 Did you read that the keyword_definition of 'herd' is 'Definition needed.'.
-"Did you read that the keyword_definition of 'inx_fund' is 'Definition needed, tash arg'."
-Did you read that the keyword_definition of 'iux_fund' is 'Nabu module. Definition needed.'.
 Did you read that the keyword_definition of 'juggle' is 'To change moments from one Palm to another.'.
 Did you read that the keyword_definition of 'juggling' is 'To change moments from one Palm to another.'.
 "Did you read that the keyword_definition of 'keg_wheel' is 'A instance of KegWheel, within a single MomentUnit. Not used in codebase.'."
 Did you read that the keyword_definition of 'kegbox' is 'Anything that holds Keg worlds. Usually a computer thought it's possible to work with paper.'.
 Did you read that the keyword_definition of 'lumen' is 'To be defined later'.
-"Did you read that the keyword_definition of 'otx_fund' is 'Definition needed, tash arg'."
 "Did you read that the keyword_definition of 'palm' is 'A way of holding Moment in your mind. If you can only see the world one way, one palm. If you have see the world 5 ways, 5 palms.'."
 Did you read that the keyword_definition of 'pandas_DataFrame' is 'Not used in codebase. Added as keyword it is confirmed never to appear.'.
 Did you read that the keyword_definition of 'purpil' is 'Fable term: the medium where moments are shared'.
 Did you read that the keyword_definition of 'pyramid' is 'The load bearing support for any FamilyUnit in Power'.
-Did you read that the keyword_definition of 'quota_inx' is 'The 'quota' value after Jargon.'.
-Did you read that the keyword_definition of 'quota_otx' is 'The 'quota' value after Jargon.'.
 "Did you read that the keyword_definition of 'rider' is 'Synonmous with Vassal as a neutral term. Someone who recognizes authority, leadership. 'I ride with that person.''."
 Did you read that the keyword_definition of 'scaffold' is 'The only way to get to a wheel if not welcomed.'.
 Did you read that the keyword_definition of 'stilt' is 'A ladder load-bearing support of a Wheel.'.
@@ -432,7 +424,7 @@ Did you read that the keyword_definition of 'offi_time_max' is 'Definition neede
 "Did you read that the keyword_definition of 'person_contacts_net' is 'calculated from loaded TranUnits data. It holds the calculated net output for each PersonName, ContactName tuple.'."
 "Did you read that the keyword_definition of 'personadjust' is ', used with Budget Cells'."
 "Did you read that the keyword_definition of 'personspark_facts' is ', used with Budget Cells'."
-"Did you read that the keyword_definition of 'quota' is 'The importance of a BudUnit. The currency given to the BudUnit to be distributed to Contacts. The magnitude number will always be less then quote because its the sum of how much of the quota is distributed, bud arg, used with Budget Cells'."
+"Did you read that the keyword_definition of 'quota' is 'The importance of a BudUnit. The currency given to the BudUnit to be distributed to Contacts. The magnitude number will always be less then quote because its the sum of how much of the quota is distributed, bud arg, used with Budget Cells, Tashable arg'."
 Did you read that the keyword_definition of 'time' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'tran_time' is ', ceckbook arg, Tashable arg'."
 Did you read that the keyword_definition of 'ManaNum' is 'float first used in ch13. ManaNum inherits from float class'.
@@ -558,9 +550,11 @@ Did you read that the keyword_definition of 'personbudhistorys' is 'Definition n
 Did you read that the keyword_definition of 'Tash' is 'Short for Tashmetum of an ancient religion. Partner of Nabu the god of scribes and writers. God of listening. In Kegelogy tash concepts address the need to compute outside numbers into inside numbers.'.
 Did you read that the keyword_definition of 'TashTime' is 'Definition needed.'.
 Did you read that the keyword_definition of 'inx_epoch_diff' is 'Definition needed.'.
+"Did you read that the keyword_definition of 'inx_fund' is 'Definition needed, tash arg'."
 "Did you read that the keyword_definition of 'inx_time' is ', tash arg'."
 Did you read that the keyword_definition of 'otx2inx' is 'Definition needed.'.
 Did you read that the keyword_definition of 'otx_epoch_length' is 'Definition needed.'.
+"Did you read that the keyword_definition of 'otx_fund' is 'Definition needed, tash arg'."
 "Did you read that the keyword_definition of 'otx_time' is ', tash arg'."
 Did you read that the keyword_definition of 'tash' is 'Short for Tashmetum of an ancient religion. Partner of Nabu the god of scribes and writers. God of listening. In Kegelogy tash concepts address the need to compute outside numbers into inside numbers.'.
 Did you read that the keyword_definition of 'tash_fundnum' is 'definition needed.'.
@@ -569,8 +563,10 @@ Did you read that the keyword_definition of 'timetash' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Nabu' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'audie' is 'Short for audience. TitleTerm, can be NameTerm or GroupTitle.'."
 "Did you read that the keyword_definition of 'aux' is 'In Speech context: iux is the internal concept, aux is the audience's concept'."
+"Did you read that the keyword_definition of 'aux_fund' is 'Nabu module. Definition needed., tash arg'."
 Did you read that the keyword_definition of 'aux_time' is 'Time as understand externally for the audience of that moment'.
 "Did you read that the keyword_definition of 'iux' is 'In Speech context: iux is the internal concept, aux is the audience's concept'."
+Did you read that the keyword_definition of 'iux_fund' is 'Nabu module. Definition needed.'.
 Did you read that the keyword_definition of 'iux_time' is 'Time as understood internally for the moment'.
 Did you read that the keyword_definition of 'nabu' is 'Definition needed.'.
 Did you read that the keyword_definition of 'nabu_timenum' is 'Definition needed.'.
@@ -633,6 +629,8 @@ Did you read that the keyword_definition of 'Border' is 'Defines line of influen
 Did you read that the keyword_definition of 'Excel' is 'A spreadsheet format.'.
 Did you read that the keyword_definition of 'SheetName' is 'A string used as SheetName for SpreadSheet files. str first used in ch21'.
 Did you read that the keyword_definition of 'allowed_crud' is 'Each brick config dimen has an allowed_crud that describes whether the data may be updated/deleted/inserted more than one.'.
+Did you read that the keyword_definition of 'amount_inx' is 'The 'amount' value after Jargon.'.
+Did you read that the keyword_definition of 'amount_otx' is 'The 'amount' value after Jargon.'.
 Did you read that the keyword_definition of 'attributes' is 'General term used to describe things about another thing'.
 Did you read that the keyword_definition of 'awardee_title_ERASE_aux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'awardee_title_ERASE_inx' is 'The 'awardee_title_ERASE' value after Jargon.'.
@@ -705,7 +703,7 @@ Did you read that the keyword_definition of 'hour_label_inx' is 'The 'hour_label
 Did you read that the keyword_definition of 'hour_label_iux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'hour_label_otx' is 'The 'hour_label' value after Jargon.'.
 "Did you read that the keyword_definition of 'insert_multiple' is 'Associated dimens: moment_budunit, moment_ceckbook, moment_timeoffi'."
-"Did you read that the keyword_definition of 'insert_one_time' is 'Associated dimens: jargon_label, jargon_name, jargon_rope, jargon_title, moment_epoch_hour, moment_epoch_month, moment_epoch_weekday, momentunit, tash_timenum, speech_label, speech_name, speech_rope, speech_title' in 'Associated dimens: jargon_label, jargon_name, jargon_rope, jargon_title, moment_epoch_hour, moment_epoch_month, moment_epoch_weekday, momentunit, tash_timenum'."
+"Did you read that the keyword_definition of 'insert_one_time' is 'Associated dimens: jargon_label, jargon_name, jargon_rope, jargon_title, moment_epoch_hour, moment_epoch_month, moment_epoch_weekday, momentunit, tash_timenum, speech_label, speech_name, speech_rope, speech_title' in 'Associated dimens: jargon_label, jargon_name, jargon_rope, jargon_title, moment_epoch_hour, moment_epoch_month, moment_epoch_weekday, momentunit, tash_fundnum, tash_timenum'."
 Did you read that the keyword_definition of 'insert_update' is 'Definition needed.'.
 Did you read that the keyword_definition of 'jargon_spark_num' is 'Definition needed.'.
 Did you read that the keyword_definition of 'labor_title_ERASE_aux' is 'Definition needed.'.
@@ -745,6 +743,8 @@ Did you read that the keyword_definition of 'plan_rope_inx' is 'The 'plan_rope' 
 Did you read that the keyword_definition of 'plan_rope_iux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'plan_rope_otx' is 'The 'plan_rope' value after Jargon.'.
 Did you read that the keyword_definition of 'pledges_count' is 'Definition needed.'.
+Did you read that the keyword_definition of 'quota_inx' is 'The 'quota' value after Jargon.'.
+Did you read that the keyword_definition of 'quota_otx' is 'The 'quota' value after Jargon.'.
 Did you read that the keyword_definition of 'reason_context_ERASE_aux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'reason_context_ERASE_inx' is 'The 'reason_context_ERASE' value after Jargon.'.
 Did you read that the keyword_definition of 'reason_context_ERASE_iux' is 'Definition needed.'.

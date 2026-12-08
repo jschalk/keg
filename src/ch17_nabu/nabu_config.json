@@ -1,4 +1,9 @@
 {
+  "nabu_fundnum": {
+    "affected_semantic_types": { "FundNum": { "nabuable_values": {"amount": {}, "quota": {}} } }, 
+    "jkeys": {"iux_fund": {}, "moment_rope": {}, "song_audie": {}}, 
+    "jvalues": {"aux_fund": {}}
+  }, 
   "nabu_timenum": {
     "affected_semantic_types": {
       "FactNum": {

@@ -46,10 +46,7 @@ Tsar,10,
 Vertical,10,
 Winner,10,
 Yard,10,
-amount_inx,10,
-amount_otx,10,
 apex,10,
-aux_fund,10,
 axle,10,
 booster,10,
 closer,10,
@@ -60,20 +57,15 @@ fealty,10,
 flare,10,
 floor,10,
 herd,10,
-inx_fund,10,
-iux_fund,10,
 juggle,10,
 juggling,10,
 keg_wheel,10,
 kegbox,10,
 lumen,10,
-otx_fund,10,
 palm,10,
 pandas_DataFrame,10,
 purpil,10,
 pyramid,10,
-quota_inx,10,
-quota_otx,10,
 rider,10,
 scaffold,10,
 stilt,10,
@@ -100,7 +92,7 @@ ch13,6,"13, 14, 15"
 ch14,6,"14, 15, 16, 20, 21, 23, 26, 27, 31, 32, 63, 90, 97"
 ch15,6,"15, 16, 18, 19, 21, 22, 23, 26, 27, 30, 31, 32, 90, 97"
 ch16,6,"16, 17, 18, 21, 22, 26, 97"
-ch17,6,17
+ch17,6,"17, 21"
 ch18,6,"18, 19, 21, 22, 25, 26, 97"
 ch19,6,"19, 21"
 ch20,6,"20, 21, 22, 24, 25, 26, 27, 31, 32, 98"
@@ -206,7 +198,7 @@ BossMass,0,"3, 8, 9, 97"
 BreakTerm,0,"3, 5, 97"
 ContactName,0,"3, 4, 5, 7, 8, 9, 10, 12, 13, 15, 19, 21, 27, 97"
 FundGrain,0,"3, 7, 8, 15, 97"
-FundNum,0,"3, 5, 7, 8, 9, 12, 13, 15, 16, 18, 19, 31, 97"
+FundNum,0,"3, 5, 7, 8, 9, 12, 13, 15, 16, 17, 18, 19, 31, 32, 97"
 GroupMark,0,"3, 5, 97"
 GroupTitle,0,"3, 4, 5, 7, 8, 27, 31, 32, 97"
 HealerName,0,"3, 8, 97"
@@ -412,7 +404,7 @@ listener,0,11
 speaker,0,11
 SparkInt,0,"12, 13, 15, 16, 18, 19, 21, 24, 27, 33, 97"
 TimeNum,0,"12, 13, 14, 15, 16, 17, 18, 19, 26, 31, 63, 97"
-amount,0,"12, 13, 15, 18, 19, 21, 22, 23, 26, 27, 31, 32, 33, 63"
+amount,0,"12, 13, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 31, 32, 33, 63"
 boss,0,"12, 15, 44, 45, 54"
 boss_facts,0,"12, 15"
 bud_contact_nets,0,"12, 15, 27"
@@ -426,7 +418,7 @@ offi_time_max,0,"12, 15, 21, 23"
 person_contacts_net,0,12
 personadjust,0,"12, 15"
 personspark_facts,0,"12, 15"
-quota,0,"12, 15, 18, 19, 21, 22, 23, 26, 27, 32, 33"
+quota,0,"12, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 32, 33"
 time,0,"12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 30, 31, 32, 33, 41, 42, 43, 44, 45, 46, 54, 63, 90, 97, 98"
 tran_time,0,"12, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 31, 32, 33"
 ManaNum,0,"13, 14, 97"
@@ -552,21 +544,25 @@ weekday_order,0,"15, 18, 19, 21, 22, 23, 24, 26, 33"
 Tash,0,"16, 22, 26, 97, 98"
 TashTime,0,"16, 26"
 inx_epoch_diff,0,"16, 21, 22, 26, 98"
+inx_fund,0,"16, 21, 22, 23, 33"
 inx_time,0,"16, 21, 22, 23, 26, 32, 33"
 otx2inx,0,"16, 18, 21, 98"
 otx_epoch_length,0,16
+otx_fund,0,"16, 21, 22, 23, 33"
 otx_time,0,"16, 21, 22, 23, 26, 32, 33"
 tash,0,"16, 17, 18, 21, 22, 23, 26, 42, 97"
-tash_fundnum,0,16
+tash_fundnum,0,"16, 21, 22"
 tash_timenum,0,"16, 21, 22, 26"
 timetash,0,16
 Nabu,0,17
 audie,0,"17, 19, 21, 27, 30, 33, 41, 42, 44, 45"
 aux,0,"17, 19, 21, 98"
-aux_time,0,17
+aux_fund,0,"17, 21"
+aux_time,0,"17, 21"
 iux,0,"17, 19, 21, 98"
-iux_time,0,17
-nabu,0,17
+iux_fund,0,"17, 21"
+iux_time,0,"17, 21"
+nabu,0,"17, 21"
 nabu_timenum,0,17
 song,0,"17, 19, 21"
 song_audie,0,"17, 19, 21"
@@ -627,6 +623,8 @@ Border,0,"21, 41"
 Excel,0,"21, 22, 23, 24, 30, 32, 41, 46, 90, 97"
 SheetName,0,"21, 22, 23, 24, 97"
 allowed_crud,0,"21, 33, 97"
+amount_inx,0,"21, 22"
+amount_otx,0,"21, 22"
 attributes,0,"21, 23, 24, 26, 33, 41, 42, 97"
 awardee_title_ERASE_aux,0,21
 awardee_title_ERASE_inx,0,"21, 22"
@@ -739,6 +737,8 @@ plan_rope_inx,0,"21, 22"
 plan_rope_iux,0,21
 plan_rope_otx,0,"21, 22"
 pledges_count,0,"21, 31"
+quota_inx,0,"21, 22"
+quota_otx,0,"21, 22"
 reason_context_ERASE_aux,0,21
 reason_context_ERASE_inx,0,"21, 22"
 reason_context_ERASE_iux,0,21

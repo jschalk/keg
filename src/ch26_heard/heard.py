@@ -90,6 +90,8 @@ def etl_heard_raw_tables_to_heard_agg_tables(cursor: sqlite3_Cursor):
         cursor.execute(insert_h_agg_sqlstr)
         delete_all_duplicate_rows(cursor, h_agg_tablename, exclude_postfix="_inx")
     update_heard_agg_timenum_columns(cursor)
+    # TODO change to update_heard_agg_tashable_columns that includes update_heard_agg_timenum_columns
+    # update_heard_agg_tashable_columns(cursor)
 
 
 def etl_heard_agg_tables_to_heard_vld_tables(cursor: sqlite3_Cursor):

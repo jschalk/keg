@@ -12,16 +12,18 @@ def get_tash_config_dict():
 
 
 def get_tash_dimens() -> set:
-    return {"tash_timenum"}
+    return {"tash_timenum", "tash_fundnum"}
 
 
 def get_tash_args() -> set:
-    return {"otx_time", "inx_time", "moment_rope"}
+    return {"otx_time", "inx_fund", "moment_rope", "inx_time", "otx_fund"}
 
 
 def get_tashable_args() -> set:
     return {
         "bud_time",
+        "amount",
+        "quota",
         "fact_lower",
         "fact_upper",
         "offi_time",
