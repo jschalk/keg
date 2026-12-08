@@ -41,7 +41,7 @@ from ch99_glossary.ch_keyword import Ch22Keywords as kw
 from sqlite3 import Cursor
 
 
-def test_get_prime_create_table_sqlstrs_ReturnsObj_Has():
+def test_get_prime_create_table_sqlstrs_ReturnsObj_HasAllsqlstrs():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH / WHEN
     create_table_sqlstrs = get_prime_create_table_sqlstrs()
@@ -81,11 +81,17 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj_Has():
             expected_sqlstrs_dict=expected_sqlstrs_dict,
         )
     # print("################################################################")
-    # for expected_sql_ref in sorted(expected_sql_refs):
-    #     print(expected_sql_ref)
-    # print("")
-    for expected_var_ref in sorted(expected_var_refs):
-        print(f"{expected_var_ref=}")
+    # for expected_var_ref in sorted(expected_var_refs):
+    #     print(f"{expected_var_ref}")
+    for x_key in sorted(expected_sql_refs):
+        print(f"{x_key}")
+    # for sql_x, table_sql in expected_sqlstrs_dict.items():
+    #     print(f"{sql_x=}")
+    # print(f'{global_variable_ref}= """{table_sql}"""')
+
+    # print(f""""{tablename}": {global_variable_ref},""")
+    # # print("")
+    # # print()
 
     assert prime_tablenames == expected_tablenames
     for expected_sql_ref in sorted(expected_sqlstrs_dict.keys()):
@@ -97,17 +103,6 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj_Has():
         # print(f"{expected_sql_ref=}")
         assert gen_sqlstr == expected_sqlstr
     assert create_table_sqlstrs == expected_sqlstrs_dict
-
-    # jargon_dimens_config = get_brick_config_dict({kw.jargon})
-    # for x_dimen in jargon_dimens_config:
-    #     s_vld_tablename = prime_tbl(abbv7(x_dimen), kw.s_vld)
-    #     expected_s_vld_sqlstr = create_prime_table_sqlstr(x_dimen, kw.s_vld)
-
-    #     abbv7 = abbv7(x_dimen)
-    #     print(f'CREATE_{abbv7.upper()}_SOUND_VLD_SQLSTR= """{expected_s_vld_sqlstr}"""')
-
-    #     # print(f'"{s_raw_tablename}": CREATE_{abbv7.upper()}_SOUND_RAW_SQLSTR,')
-    #     assert expected_s_raw_sqlstr == create_table_sqlstrs.get(s_raw_tablename)
 
 
 def add_dimen_to_agg_variables(
@@ -124,13 +119,12 @@ def add_dimen_to_agg_variables(
     table_sql = create_prime_table_sqlstr(x_dimen, stage_type, x_put_del)
     stage_types_config = get_etl_stage_types_config_dict()
 
-    if x_put_del:
-        abbv5_stages = set(stage_types_config.keys())
-        for abbv5_stage in abbv5_stages:
-            if stage_type.startswith(abbv5_stage):
-                abbv5_dict = stage_types_config.get(abbv5_stage)
-                abbv9_stage = abbv5_dict.get("abbv9")
-                stage_type = stage_type.replace(abbv5_stage, abbv9_stage)
+    abbv5_stages = set(stage_types_config.keys())
+    for abbv5_stage in abbv5_stages:
+        if stage_type.startswith(abbv5_stage):
+            abbv5_dict = stage_types_config.get(abbv5_stage)
+            abbv9_stage = abbv5_dict.get("abbv9")
+            stage_type = stage_type.replace(abbv5_stage, abbv9_stage)
 
     if x_put_del == "put":
         global_variable_ref = f"CREATE_{abbv7.upper()}_PUT_{stage_type.upper()}_SQLSTR"
@@ -138,10 +132,6 @@ def add_dimen_to_agg_variables(
         global_variable_ref = f"CREATE_{abbv7.upper()}_DEL_{stage_type.upper()}_SQLSTR"
     else:
         global_variable_ref = f"CREATE_{abbv7.upper()}_{stage_type.upper()}_SQLSTR"
-    # # print(f""""{tablename}": {global_variable_ref},""")
-    # print("")
-    # print()
-    # print(f'{global_variable_ref}= """{table_sql}"""')
     expected_tablenames.add(tablename)
     expected_var_refs.add(f""""{tablename}": {global_variable_ref},""")
     expected_sql_refs.add(f'{global_variable_ref} = """{table_sql}"""')

@@ -8,12 +8,33 @@ from ch22_etl_config._ref.ch22_semantic_types import KnotTerm
 from ch22_etl_config.etl_config import create_prime_tablename
 from sqlite3 import Connection as sqlite3_Connection
 
+CREATE_JRNCORE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_agg (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
+CREATE_JRNCORE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_raw (source_dimen TEXT, spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNCORE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_vld (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
+CREATE_JRNLABE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_agg (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNLABE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNLABE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_vld (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT)"""
+CREATE_JRNNAME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_agg (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNNAME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNNAME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_vld (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT)"""
+CREATE_JRNROPE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_agg (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNROPE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vld (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT)"""
+CREATE_JRNTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
+CREATE_JRNTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
 CREATE_MMTBUDD_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time_otx INTEGER, bud_time_inx INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
 CREATE_MMTBUDD_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_h_vld (moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
 CREATE_MMTBUDD_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER, error_message TEXT)"""
 CREATE_MMTBUDD_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_budunit_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, bud_time INTEGER, knot TEXT, quota REAL, celldepth INTEGER)"""
+CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount REAL, knot TEXT)"""
+CREATE_MMTCECK_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
+CREATE_MMTCECK_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_vld (moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
+CREATE_MMTCECK_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
+CREATE_MMTCECK_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
+CREATE_MMTCECK_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
 CREATE_MMTHOUR_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_hour_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, cumulative_minute INTEGER, hour_label TEXT, knot TEXT)"""
 CREATE_MMTHOUR_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_hour_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, cumulative_minute INTEGER, hour_label_otx TEXT, hour_label_inx TEXT, knot TEXT, error_message TEXT)"""
 CREATE_MMTHOUR_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_hour_h_vld (moment_rope TEXT, cumulative_minute INTEGER, hour_label TEXT, knot TEXT)"""
@@ -32,12 +53,6 @@ CREATE_MMTOFFI_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_timeoffi_
 CREATE_MMTOFFI_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_timeoffi_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, offi_time INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_MMTOFFI_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_timeoffi_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, offi_time INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_MMTOFFI_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_timeoffi_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, offi_time INTEGER, knot TEXT)"""
-CREATE_MMTCECK_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time_otx INTEGER, tran_time_inx INTEGER, amount REAL, knot TEXT)"""
-CREATE_MMTCECK_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
-CREATE_MMTCECK_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_h_vld (moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
-CREATE_MMTCECK_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
-CREATE_MMTCECK_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT, error_message TEXT)"""
-CREATE_MMTCECK_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_ceckbook_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, tran_time INTEGER, amount REAL, knot TEXT)"""
 CREATE_MMTUNIT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS momentunit_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, epoch_label TEXT, c400_number INTEGER, yr1_jan1_offset INTEGER, monthday_index INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, job_listen_rotations INTEGER)"""
 CREATE_MMTUNIT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS momentunit_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, epoch_label_otx TEXT, epoch_label_inx TEXT, c400_number INTEGER, yr1_jan1_offset INTEGER, monthday_index INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, job_listen_rotations INTEGER, error_message TEXT)"""
 CREATE_MMTUNIT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS momentunit_h_vld (moment_rope TEXT, epoch_label TEXT, c400_number INTEGER, yr1_jan1_offset INTEGER, monthday_index INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, job_listen_rotations INTEGER)"""
@@ -50,276 +65,162 @@ CREATE_MMTWEEK_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_wee
 CREATE_MMTWEEK_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_weekday_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, weekday_order INTEGER, weekday_label TEXT, knot TEXT, error_message TEXT)"""
 CREATE_MMTWEEK_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_weekday_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, weekday_order INTEGER, weekday_label TEXT, knot TEXT, error_message TEXT)"""
 CREATE_MMTWEEK_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS moment_epoch_weekday_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, weekday_order INTEGER, weekday_label TEXT, knot TEXT)"""
-CREATE_TSHTIME_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER)"""
-CREATE_TSHTIME_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
-CREATE_TSHTIME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
-CREATE_TSHTIME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
-CREATE_TSHTIME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER)"""
 CREATE_PRNAWAR_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title_ERASE TEXT)"""
 CREATE_PRNAWAR_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, awardee_title_ERASE_otx TEXT, awardee_title_ERASE_inx TEXT)"""
 CREATE_PRNAWAR_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title_ERASE TEXT)"""
-CREATE_PRNAWAR_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT)"""
-CREATE_PRNAWAR_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, awardee_title_otx TEXT, awardee_title_inx TEXT, give_force REAL, take_force REAL, knot TEXT)"""
-CREATE_PRNAWAR_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT)"""
 CREATE_PRNAWAR_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNAWAR_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title_ERASE TEXT)"""
 CREATE_PRNAWAR_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title_ERASE TEXT)"""
+CREATE_PRNAWAR_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT)"""
+CREATE_PRNAWAR_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, awardee_title_otx TEXT, awardee_title_inx TEXT, give_force REAL, take_force REAL, knot TEXT)"""
+CREATE_PRNAWAR_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT)"""
 CREATE_PRNAWAR_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNAWAR_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNAWAR_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_awardunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, awardee_title TEXT, give_force REAL, take_force REAL, knot TEXT)"""
 CREATE_PRNCASE_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state_ERASE TEXT)"""
 CREATE_PRNCASE_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_otx TEXT, reason_context_inx TEXT, reason_state_ERASE_otx TEXT, reason_state_ERASE_inx TEXT)"""
 CREATE_PRNCASE_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state_ERASE TEXT)"""
-CREATE_PRNCASE_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower_otx REAL, reason_lower_inx REAL, reason_upper_otx REAL, reason_upper_inx REAL, reason_divisor INTEGER, knot TEXT, context_plan_close REAL, context_plan_denom REAL, context_plan_morph REAL, inx_epoch_diff INTEGER)"""
-CREATE_PRNCASE_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_otx TEXT, reason_context_inx TEXT, reason_state_otx TEXT, reason_state_inx TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT)"""
-CREATE_PRNCASE_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT)"""
 CREATE_PRNCASE_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNCASE_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state_ERASE TEXT)"""
 CREATE_PRNCASE_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state_ERASE TEXT)"""
+CREATE_PRNCASE_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower_otx REAL, reason_lower_inx REAL, reason_upper_otx REAL, reason_upper_inx REAL, reason_divisor INTEGER, knot TEXT, context_plan_close REAL, context_plan_denom REAL, context_plan_morph REAL, inx_epoch_diff INTEGER)"""
+CREATE_PRNCASE_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_otx TEXT, reason_context_inx TEXT, reason_state_otx TEXT, reason_state_inx TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT)"""
+CREATE_PRNCASE_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT)"""
 CREATE_PRNCASE_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNCASE_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNCASE_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reason_caseunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, reason_state TEXT, reason_lower REAL, reason_upper REAL, reason_divisor INTEGER, knot TEXT)"""
+CREATE_PRNCONT_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
+CREATE_PRNCONT_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_ERASE_otx TEXT, contact_name_ERASE_inx TEXT)"""
+CREATE_PRNCONT_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
+CREATE_PRNCONT_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT, error_message TEXT)"""
+CREATE_PRNCONT_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
+CREATE_PRNCONT_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
+CREATE_PRNCONT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
+CREATE_PRNCONT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
+CREATE_PRNCONT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
+CREATE_PRNCONT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT, error_message TEXT)"""
+CREATE_PRNCONT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT, error_message TEXT)"""
+CREATE_PRNCONT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
 CREATE_PRNFACT_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context_ERASE TEXT)"""
 CREATE_PRNFACT_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, fact_context_ERASE_otx TEXT, fact_context_ERASE_inx TEXT)"""
 CREATE_PRNFACT_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context_ERASE TEXT)"""
-CREATE_PRNFACT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower_otx REAL, fact_lower_inx REAL, fact_upper_otx REAL, fact_upper_inx REAL, knot TEXT, context_plan_close REAL, context_plan_denom REAL, context_plan_morph REAL, inx_epoch_diff INTEGER)"""
-CREATE_PRNFACT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, fact_context_otx TEXT, fact_context_inx TEXT, fact_state_otx TEXT, fact_state_inx TEXT, fact_lower REAL, fact_upper REAL, knot TEXT)"""
-CREATE_PRNFACT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower REAL, fact_upper REAL, knot TEXT)"""
 CREATE_PRNFACT_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNFACT_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context_ERASE TEXT)"""
 CREATE_PRNFACT_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context_ERASE TEXT)"""
+CREATE_PRNFACT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower_otx REAL, fact_lower_inx REAL, fact_upper_otx REAL, fact_upper_inx REAL, knot TEXT, context_plan_close REAL, context_plan_denom REAL, context_plan_morph REAL, inx_epoch_diff INTEGER)"""
+CREATE_PRNFACT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, fact_context_otx TEXT, fact_context_inx TEXT, fact_state_otx TEXT, fact_state_inx TEXT, fact_lower REAL, fact_upper REAL, knot TEXT)"""
+CREATE_PRNFACT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower REAL, fact_upper REAL, knot TEXT)"""
 CREATE_PRNFACT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower REAL, fact_upper REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNFACT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower REAL, fact_upper REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNFACT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_factunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, fact_context TEXT, fact_state TEXT, fact_lower REAL, fact_upper REAL, knot TEXT)"""
 CREATE_PRNHEAL_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name_ERASE TEXT)"""
 CREATE_PRNHEAL_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, healer_name_ERASE_otx TEXT, healer_name_ERASE_inx TEXT)"""
 CREATE_PRNHEAL_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name_ERASE TEXT)"""
-CREATE_PRNHEAL_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT)"""
-CREATE_PRNHEAL_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, healer_name_otx TEXT, healer_name_inx TEXT, knot TEXT)"""
-CREATE_PRNHEAL_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT)"""
 CREATE_PRNHEAL_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNHEAL_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name_ERASE TEXT)"""
 CREATE_PRNHEAL_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name_ERASE TEXT)"""
+CREATE_PRNHEAL_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT)"""
+CREATE_PRNHEAL_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, healer_name_otx TEXT, healer_name_inx TEXT, knot TEXT)"""
+CREATE_PRNHEAL_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT)"""
 CREATE_PRNHEAL_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT, error_message TEXT)"""
 CREATE_PRNHEAL_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT, error_message TEXT)"""
 CREATE_PRNHEAL_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_healerunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, healer_name TEXT, knot TEXT)"""
 CREATE_PRNLABO_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title_ERASE TEXT)"""
 CREATE_PRNLABO_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, labor_title_ERASE_otx TEXT, labor_title_ERASE_inx TEXT)"""
 CREATE_PRNLABO_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title_ERASE TEXT)"""
-CREATE_PRNLABO_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT)"""
-CREATE_PRNLABO_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, labor_title_otx TEXT, labor_title_inx TEXT, solo INTEGER, knot TEXT)"""
-CREATE_PRNLABO_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT)"""
 CREATE_PRNLABO_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNLABO_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title_ERASE TEXT)"""
 CREATE_PRNLABO_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title_ERASE TEXT)"""
+CREATE_PRNLABO_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT)"""
+CREATE_PRNLABO_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, labor_title_otx TEXT, labor_title_inx TEXT, solo INTEGER, knot TEXT)"""
+CREATE_PRNLABO_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT)"""
 CREATE_PRNLABO_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNLABO_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNLABO_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_laborunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, labor_title TEXT, solo INTEGER, knot TEXT)"""
 CREATE_PRNMEMB_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title_ERASE TEXT)"""
 CREATE_PRNMEMB_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, group_title_ERASE_otx TEXT, group_title_ERASE_inx TEXT)"""
 CREATE_PRNMEMB_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title_ERASE TEXT)"""
-CREATE_PRNMEMB_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
-CREATE_PRNMEMB_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, group_title_otx TEXT, group_title_inx TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
-CREATE_PRNMEMB_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
 CREATE_PRNMEMB_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNMEMB_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title_ERASE TEXT)"""
 CREATE_PRNMEMB_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_del_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title_ERASE TEXT)"""
+CREATE_PRNMEMB_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
+CREATE_PRNMEMB_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, group_title_otx TEXT, group_title_inx TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
+CREATE_PRNMEMB_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
 CREATE_PRNMEMB_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNMEMB_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNMEMB_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contact_membership_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, group_title TEXT, group_cred_mass REAL, group_debt_mass REAL, knot TEXT)"""
 CREATE_PRNPLAN_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope_ERASE TEXT)"""
 CREATE_PRNPLAN_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_ERASE_otx TEXT, plan_rope_ERASE_inx TEXT)"""
 CREATE_PRNPLAN_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope_ERASE TEXT)"""
-CREATE_PRNPLAN_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
-CREATE_PRNPLAN_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
-CREATE_PRNPLAN_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
 CREATE_PRNPLAN_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNPLAN_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope_ERASE TEXT)"""
 CREATE_PRNPLAN_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope_ERASE TEXT)"""
+CREATE_PRNPLAN_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
+CREATE_PRNPLAN_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
+CREATE_PRNPLAN_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
 CREATE_PRNPLAN_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNPLAN_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNPLAN_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_planunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, begin REAL, close REAL, addin REAL, numor INTEGER, denom INTEGER, morph INTEGER, gogo_want REAL, stop_want REAL, poynt INTEGER, pledge INTEGER, problem_bool INTEGER, knot TEXT)"""
-CREATE_PRNCONT_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
-CREATE_PRNCONT_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_ERASE_otx TEXT, contact_name_ERASE_inx TEXT)"""
-CREATE_PRNCONT_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
-CREATE_PRNCONT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
-CREATE_PRNCONT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, contact_name_otx TEXT, contact_name_inx TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
-CREATE_PRNCONT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
-CREATE_PRNCONT_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT, error_message TEXT)"""
-CREATE_PRNCONT_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
-CREATE_PRNCONT_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_del_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name_ERASE TEXT)"""
-CREATE_PRNCONT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT, error_message TEXT)"""
-CREATE_PRNCONT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT, error_message TEXT)"""
-CREATE_PRNCONT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_contactunit_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, contact_name TEXT, contact_cred_mass REAL, contact_debt_mass REAL, knot TEXT)"""
 CREATE_PRNREAS_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context_ERASE TEXT)"""
 CREATE_PRNREAS_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_ERASE_otx TEXT, reason_context_ERASE_inx TEXT)"""
 CREATE_PRNREAS_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context_ERASE TEXT)"""
-CREATE_PRNREAS_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT)"""
-CREATE_PRNREAS_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_otx TEXT, reason_context_inx TEXT, active_requisite INTEGER, knot TEXT)"""
-CREATE_PRNREAS_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT)"""
 CREATE_PRNREAS_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNREAS_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context_ERASE TEXT)"""
 CREATE_PRNREAS_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_del_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context_ERASE TEXT)"""
+CREATE_PRNREAS_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT)"""
+CREATE_PRNREAS_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, plan_rope_otx TEXT, plan_rope_inx TEXT, reason_context_otx TEXT, reason_context_inx TEXT, active_requisite INTEGER, knot TEXT)"""
+CREATE_PRNREAS_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_h_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT)"""
 CREATE_PRNREAS_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_s_agg (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNREAS_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT, error_message TEXT)"""
 CREATE_PRNREAS_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS person_plan_reasonunit_put_s_vld (spark_num INTEGER, spark_face TEXT, person_name TEXT, plan_rope TEXT, reason_context TEXT, active_requisite INTEGER, knot TEXT)"""
 CREATE_PRNUNIT_DEL_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name_ERASE TEXT)"""
 CREATE_PRNUNIT_DEL_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_ERASE_otx TEXT, person_name_ERASE_inx TEXT)"""
 CREATE_PRNUNIT_DEL_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name_ERASE TEXT)"""
-CREATE_PRNUNIT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
-CREATE_PRNUNIT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
-CREATE_PRNUNIT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
 CREATE_PRNUNIT_DEL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name_ERASE TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_DEL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name_ERASE TEXT)"""
 CREATE_PRNUNIT_DEL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_del_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name_ERASE TEXT)"""
+CREATE_PRNUNIT_PUT_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
+CREATE_PRNUNIT_PUT_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_raw (jargon_spark_num INTEGER, spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, person_name_otx TEXT, person_name_inx TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
+CREATE_PRNUNIT_PUT_HEARD_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_h_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT, error_message TEXT)"""
 CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS personunit_put_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, person_name TEXT, credor_respect REAL, debtor_respect REAL, fund_pool REAL, max_tree_traverse INTEGER, fund_grain REAL, mana_grain REAL, respect_grain REAL, knot TEXT)"""
-CREATE_JRNCORE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_agg (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
-CREATE_JRNCORE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_raw (source_dimen TEXT, spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNCORE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_core_s_vld (spark_face TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT)"""
-CREATE_JRNLABE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_agg (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNLABE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNLABE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_label_s_vld (spark_num INTEGER, spark_face TEXT, otx_label TEXT, inx_label TEXT)"""
-CREATE_JRNNAME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_agg (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNNAME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNNAME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_name_s_vld (spark_num INTEGER, spark_face TEXT, otx_name TEXT, inx_name TEXT)"""
-CREATE_JRNROPE_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_agg (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNROPE_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNROPE_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_rope_s_vld (spark_num INTEGER, spark_face TEXT, otx_rope TEXT, inx_rope TEXT)"""
-CREATE_JRNTITL_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_agg (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNTITL_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT, otx_knot TEXT, inx_knot TEXT, unknown_str TEXT, error_message TEXT)"""
-CREATE_JRNTITL_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS jargon_title_s_vld (spark_num INTEGER, spark_face TEXT, otx_title TEXT, inx_title TEXT)"""
+CREATE_TSHTIME_HEARD_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER)"""
+CREATE_TSHTIME_HEARD_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_h_raw (spark_num INTEGER, spark_face_otx TEXT, spark_face_inx TEXT, moment_rope_otx TEXT, moment_rope_inx TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
+CREATE_TSHTIME_SOUND_AGG_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_agg (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
+CREATE_TSHTIME_SOUND_RAW_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_raw (brick_type TEXT, spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER, error_message TEXT)"""
+CREATE_TSHTIME_SOUND_VLD_SQLSTR = """CREATE TABLE IF NOT EXISTS tash_timenum_s_vld (spark_num INTEGER, spark_face TEXT, moment_rope TEXT, otx_time INTEGER, inx_time INTEGER)"""
 
 
 def get_prime_create_table_sqlstrs() -> dict[str, str]:
     return {
-        "person_plan_awardunit_del_h_agg": CREATE_PRNAWAR_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_awardunit_del_h_raw": CREATE_PRNAWAR_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_awardunit_del_h_vld": CREATE_PRNAWAR_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_awardunit_put_h_agg": CREATE_PRNAWAR_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_awardunit_put_h_raw": CREATE_PRNAWAR_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_awardunit_put_h_vld": CREATE_PRNAWAR_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_awardunit_del_s_agg": CREATE_PRNAWAR_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_awardunit_del_s_raw": CREATE_PRNAWAR_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_awardunit_del_s_vld": CREATE_PRNAWAR_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_awardunit_put_s_agg": CREATE_PRNAWAR_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_awardunit_put_s_raw": CREATE_PRNAWAR_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_awardunit_put_s_vld": CREATE_PRNAWAR_PUT_SOUND_VLD_SQLSTR,
-        "person_plan_factunit_del_h_agg": CREATE_PRNFACT_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_factunit_del_h_raw": CREATE_PRNFACT_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_factunit_del_h_vld": CREATE_PRNFACT_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_factunit_put_h_agg": CREATE_PRNFACT_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_factunit_put_h_raw": CREATE_PRNFACT_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_factunit_put_h_vld": CREATE_PRNFACT_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_factunit_del_s_agg": CREATE_PRNFACT_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_factunit_del_s_raw": CREATE_PRNFACT_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_factunit_del_s_vld": CREATE_PRNFACT_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_factunit_put_s_agg": CREATE_PRNFACT_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_factunit_put_s_raw": CREATE_PRNFACT_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_factunit_put_s_vld": CREATE_PRNFACT_PUT_SOUND_VLD_SQLSTR,
-        "person_plan_healerunit_del_h_agg": CREATE_PRNHEAL_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_healerunit_del_h_raw": CREATE_PRNHEAL_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_healerunit_del_h_vld": CREATE_PRNHEAL_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_healerunit_put_h_agg": CREATE_PRNHEAL_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_healerunit_put_h_raw": CREATE_PRNHEAL_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_healerunit_put_h_vld": CREATE_PRNHEAL_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_healerunit_del_s_agg": CREATE_PRNHEAL_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_healerunit_del_s_raw": CREATE_PRNHEAL_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_healerunit_del_s_vld": CREATE_PRNHEAL_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_healerunit_put_s_agg": CREATE_PRNHEAL_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_healerunit_put_s_raw": CREATE_PRNHEAL_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_healerunit_put_s_vld": CREATE_PRNHEAL_PUT_SOUND_VLD_SQLSTR,
-        "person_plan_laborunit_del_h_agg": CREATE_PRNLABO_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_laborunit_del_h_raw": CREATE_PRNLABO_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_laborunit_del_h_vld": CREATE_PRNLABO_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_laborunit_put_h_agg": CREATE_PRNLABO_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_laborunit_put_h_raw": CREATE_PRNLABO_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_laborunit_put_h_vld": CREATE_PRNLABO_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_laborunit_del_s_agg": CREATE_PRNLABO_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_laborunit_del_s_raw": CREATE_PRNLABO_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_laborunit_del_s_vld": CREATE_PRNLABO_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_laborunit_put_s_agg": CREATE_PRNLABO_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_laborunit_put_s_raw": CREATE_PRNLABO_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_laborunit_put_s_vld": CREATE_PRNLABO_PUT_SOUND_VLD_SQLSTR,
-        "person_plan_reason_caseunit_del_h_agg": CREATE_PRNCASE_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_reason_caseunit_del_h_raw": CREATE_PRNCASE_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_reason_caseunit_del_h_vld": CREATE_PRNCASE_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_reason_caseunit_put_h_agg": CREATE_PRNCASE_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_reason_caseunit_put_h_raw": CREATE_PRNCASE_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_reason_caseunit_put_h_vld": CREATE_PRNCASE_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_reason_caseunit_del_s_agg": CREATE_PRNCASE_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_reason_caseunit_del_s_raw": CREATE_PRNCASE_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_reason_caseunit_del_s_vld": CREATE_PRNCASE_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_reason_caseunit_put_s_agg": CREATE_PRNCASE_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_reason_caseunit_put_s_raw": CREATE_PRNCASE_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_reason_caseunit_put_s_vld": CREATE_PRNCASE_PUT_SOUND_VLD_SQLSTR,
-        "person_plan_reasonunit_del_h_agg": CREATE_PRNREAS_DEL_HEARD_AGG_SQLSTR,
-        "person_plan_reasonunit_del_h_raw": CREATE_PRNREAS_DEL_HEARD_RAW_SQLSTR,
-        "person_plan_reasonunit_del_h_vld": CREATE_PRNREAS_DEL_HEARD_VLD_SQLSTR,
-        "person_plan_reasonunit_put_h_agg": CREATE_PRNREAS_PUT_HEARD_AGG_SQLSTR,
-        "person_plan_reasonunit_put_h_raw": CREATE_PRNREAS_PUT_HEARD_RAW_SQLSTR,
-        "person_plan_reasonunit_put_h_vld": CREATE_PRNREAS_PUT_HEARD_VLD_SQLSTR,
-        "person_plan_reasonunit_del_s_agg": CREATE_PRNREAS_DEL_SOUND_AGG_SQLSTR,
-        "person_plan_reasonunit_del_s_raw": CREATE_PRNREAS_DEL_SOUND_RAW_SQLSTR,
-        "person_plan_reasonunit_del_s_vld": CREATE_PRNREAS_DEL_SOUND_VLD_SQLSTR,
-        "person_plan_reasonunit_put_s_agg": CREATE_PRNREAS_PUT_SOUND_AGG_SQLSTR,
-        "person_plan_reasonunit_put_s_raw": CREATE_PRNREAS_PUT_SOUND_RAW_SQLSTR,
-        "person_plan_reasonunit_put_s_vld": CREATE_PRNREAS_PUT_SOUND_VLD_SQLSTR,
-        "person_planunit_del_h_agg": CREATE_PRNPLAN_DEL_HEARD_AGG_SQLSTR,
-        "person_planunit_del_h_raw": CREATE_PRNPLAN_DEL_HEARD_RAW_SQLSTR,
-        "person_planunit_del_h_vld": CREATE_PRNPLAN_DEL_HEARD_VLD_SQLSTR,
-        "person_planunit_put_h_agg": CREATE_PRNPLAN_PUT_HEARD_AGG_SQLSTR,
-        "person_planunit_put_h_raw": CREATE_PRNPLAN_PUT_HEARD_RAW_SQLSTR,
-        "person_planunit_put_h_vld": CREATE_PRNPLAN_PUT_HEARD_VLD_SQLSTR,
-        "person_planunit_del_s_agg": CREATE_PRNPLAN_DEL_SOUND_AGG_SQLSTR,
-        "person_planunit_del_s_raw": CREATE_PRNPLAN_DEL_SOUND_RAW_SQLSTR,
-        "person_planunit_del_s_vld": CREATE_PRNPLAN_DEL_SOUND_VLD_SQLSTR,
-        "person_planunit_put_s_agg": CREATE_PRNPLAN_PUT_SOUND_AGG_SQLSTR,
-        "person_planunit_put_s_raw": CREATE_PRNPLAN_PUT_SOUND_RAW_SQLSTR,
-        "person_planunit_put_s_vld": CREATE_PRNPLAN_PUT_SOUND_VLD_SQLSTR,
-        "person_contact_membership_del_h_agg": CREATE_PRNMEMB_DEL_HEARD_AGG_SQLSTR,
-        "person_contact_membership_del_h_raw": CREATE_PRNMEMB_DEL_HEARD_RAW_SQLSTR,
-        "person_contact_membership_del_h_vld": CREATE_PRNMEMB_DEL_HEARD_VLD_SQLSTR,
-        "person_contact_membership_put_h_agg": CREATE_PRNMEMB_PUT_HEARD_AGG_SQLSTR,
-        "person_contact_membership_put_h_raw": CREATE_PRNMEMB_PUT_HEARD_RAW_SQLSTR,
-        "person_contact_membership_put_h_vld": CREATE_PRNMEMB_PUT_HEARD_VLD_SQLSTR,
-        "person_contact_membership_del_s_agg": CREATE_PRNMEMB_DEL_SOUND_AGG_SQLSTR,
-        "person_contact_membership_del_s_raw": CREATE_PRNMEMB_DEL_SOUND_RAW_SQLSTR,
-        "person_contact_membership_del_s_vld": CREATE_PRNMEMB_DEL_SOUND_VLD_SQLSTR,
-        "person_contact_membership_put_s_agg": CREATE_PRNMEMB_PUT_SOUND_AGG_SQLSTR,
-        "person_contact_membership_put_s_raw": CREATE_PRNMEMB_PUT_SOUND_RAW_SQLSTR,
-        "person_contact_membership_put_s_vld": CREATE_PRNMEMB_PUT_SOUND_VLD_SQLSTR,
-        "person_contactunit_del_h_agg": CREATE_PRNCONT_DEL_HEARD_AGG_SQLSTR,
-        "person_contactunit_del_h_raw": CREATE_PRNCONT_DEL_HEARD_RAW_SQLSTR,
-        "person_contactunit_del_h_vld": CREATE_PRNCONT_DEL_HEARD_VLD_SQLSTR,
-        "person_contactunit_put_h_agg": CREATE_PRNCONT_PUT_HEARD_AGG_SQLSTR,
-        "person_contactunit_put_h_raw": CREATE_PRNCONT_PUT_HEARD_RAW_SQLSTR,
-        "person_contactunit_put_h_vld": CREATE_PRNCONT_PUT_HEARD_VLD_SQLSTR,
-        "person_contactunit_del_s_agg": CREATE_PRNCONT_DEL_SOUND_AGG_SQLSTR,
-        "person_contactunit_del_s_raw": CREATE_PRNCONT_DEL_SOUND_RAW_SQLSTR,
-        "person_contactunit_del_s_vld": CREATE_PRNCONT_DEL_SOUND_VLD_SQLSTR,
-        "person_contactunit_put_s_agg": CREATE_PRNCONT_PUT_SOUND_AGG_SQLSTR,
-        "person_contactunit_put_s_raw": CREATE_PRNCONT_PUT_SOUND_RAW_SQLSTR,
-        "person_contactunit_put_s_vld": CREATE_PRNCONT_PUT_SOUND_VLD_SQLSTR,
-        "personunit_del_h_agg": CREATE_PRNUNIT_DEL_HEARD_AGG_SQLSTR,
-        "personunit_del_h_raw": CREATE_PRNUNIT_DEL_HEARD_RAW_SQLSTR,
-        "personunit_del_h_vld": CREATE_PRNUNIT_DEL_HEARD_VLD_SQLSTR,
-        "personunit_put_h_agg": CREATE_PRNUNIT_PUT_HEARD_AGG_SQLSTR,
-        "personunit_put_h_raw": CREATE_PRNUNIT_PUT_HEARD_RAW_SQLSTR,
-        "personunit_put_h_vld": CREATE_PRNUNIT_PUT_HEARD_VLD_SQLSTR,
-        "personunit_del_s_agg": CREATE_PRNUNIT_DEL_SOUND_AGG_SQLSTR,
-        "personunit_del_s_raw": CREATE_PRNUNIT_DEL_SOUND_RAW_SQLSTR,
-        "personunit_del_s_vld": CREATE_PRNUNIT_DEL_SOUND_VLD_SQLSTR,
-        "personunit_put_s_agg": CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR,
-        "personunit_put_s_raw": CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR,
-        "personunit_put_s_vld": CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR,
+        "jargon_core_s_agg": CREATE_JRNCORE_SOUND_AGG_SQLSTR,
+        "jargon_core_s_raw": CREATE_JRNCORE_SOUND_RAW_SQLSTR,
+        "jargon_core_s_vld": CREATE_JRNCORE_SOUND_VLD_SQLSTR,
+        "jargon_label_s_agg": CREATE_JRNLABE_SOUND_AGG_SQLSTR,
+        "jargon_label_s_raw": CREATE_JRNLABE_SOUND_RAW_SQLSTR,
+        "jargon_label_s_vld": CREATE_JRNLABE_SOUND_VLD_SQLSTR,
+        "jargon_name_s_agg": CREATE_JRNNAME_SOUND_AGG_SQLSTR,
+        "jargon_name_s_raw": CREATE_JRNNAME_SOUND_RAW_SQLSTR,
+        "jargon_name_s_vld": CREATE_JRNNAME_SOUND_VLD_SQLSTR,
+        "jargon_rope_s_agg": CREATE_JRNROPE_SOUND_AGG_SQLSTR,
+        "jargon_rope_s_raw": CREATE_JRNROPE_SOUND_RAW_SQLSTR,
+        "jargon_rope_s_vld": CREATE_JRNROPE_SOUND_VLD_SQLSTR,
+        "jargon_title_s_agg": CREATE_JRNTITL_SOUND_AGG_SQLSTR,
+        "jargon_title_s_raw": CREATE_JRNTITL_SOUND_RAW_SQLSTR,
+        "jargon_title_s_vld": CREATE_JRNTITL_SOUND_VLD_SQLSTR,
         "moment_budunit_h_agg": CREATE_MMTBUDD_HEARD_AGG_SQLSTR,
         "moment_budunit_h_raw": CREATE_MMTBUDD_HEARD_RAW_SQLSTR,
         "moment_budunit_h_vld": CREATE_MMTBUDD_HEARD_VLD_SQLSTR,
         "moment_budunit_s_agg": CREATE_MMTBUDD_SOUND_AGG_SQLSTR,
         "moment_budunit_s_raw": CREATE_MMTBUDD_SOUND_RAW_SQLSTR,
         "moment_budunit_s_vld": CREATE_MMTBUDD_SOUND_VLD_SQLSTR,
+        "moment_ceckbook_h_agg": CREATE_MMTCECK_HEARD_AGG_SQLSTR,
+        "moment_ceckbook_h_raw": CREATE_MMTCECK_HEARD_RAW_SQLSTR,
+        "moment_ceckbook_h_vld": CREATE_MMTCECK_HEARD_VLD_SQLSTR,
+        "moment_ceckbook_s_agg": CREATE_MMTCECK_SOUND_AGG_SQLSTR,
+        "moment_ceckbook_s_raw": CREATE_MMTCECK_SOUND_RAW_SQLSTR,
+        "moment_ceckbook_s_vld": CREATE_MMTCECK_SOUND_VLD_SQLSTR,
         "moment_epoch_hour_h_agg": CREATE_MMTHOUR_HEARD_AGG_SQLSTR,
         "moment_epoch_hour_h_raw": CREATE_MMTHOUR_HEARD_RAW_SQLSTR,
         "moment_epoch_hour_h_vld": CREATE_MMTHOUR_HEARD_VLD_SQLSTR,
@@ -338,12 +239,6 @@ def get_prime_create_table_sqlstrs() -> dict[str, str]:
         "moment_epoch_weekday_s_agg": CREATE_MMTWEEK_SOUND_AGG_SQLSTR,
         "moment_epoch_weekday_s_raw": CREATE_MMTWEEK_SOUND_RAW_SQLSTR,
         "moment_epoch_weekday_s_vld": CREATE_MMTWEEK_SOUND_VLD_SQLSTR,
-        "moment_ceckbook_h_agg": CREATE_MMTCECK_HEARD_AGG_SQLSTR,
-        "moment_ceckbook_h_raw": CREATE_MMTCECK_HEARD_RAW_SQLSTR,
-        "moment_ceckbook_h_vld": CREATE_MMTCECK_HEARD_VLD_SQLSTR,
-        "moment_ceckbook_s_agg": CREATE_MMTCECK_SOUND_AGG_SQLSTR,
-        "moment_ceckbook_s_raw": CREATE_MMTCECK_SOUND_RAW_SQLSTR,
-        "moment_ceckbook_s_vld": CREATE_MMTCECK_SOUND_VLD_SQLSTR,
         "moment_timeoffi_h_agg": CREATE_MMTOFFI_HEARD_AGG_SQLSTR,
         "moment_timeoffi_h_raw": CREATE_MMTOFFI_HEARD_RAW_SQLSTR,
         "moment_timeoffi_h_vld": CREATE_MMTOFFI_HEARD_VLD_SQLSTR,
@@ -356,26 +251,131 @@ def get_prime_create_table_sqlstrs() -> dict[str, str]:
         "momentunit_s_agg": CREATE_MMTUNIT_SOUND_AGG_SQLSTR,
         "momentunit_s_raw": CREATE_MMTUNIT_SOUND_RAW_SQLSTR,
         "momentunit_s_vld": CREATE_MMTUNIT_SOUND_VLD_SQLSTR,
+        "person_contact_membership_del_h_agg": CREATE_PRNMEMB_DEL_HEARD_AGG_SQLSTR,
+        "person_contact_membership_del_h_raw": CREATE_PRNMEMB_DEL_HEARD_RAW_SQLSTR,
+        "person_contact_membership_del_h_vld": CREATE_PRNMEMB_DEL_HEARD_VLD_SQLSTR,
+        "person_contact_membership_del_s_agg": CREATE_PRNMEMB_DEL_SOUND_AGG_SQLSTR,
+        "person_contact_membership_del_s_raw": CREATE_PRNMEMB_DEL_SOUND_RAW_SQLSTR,
+        "person_contact_membership_del_s_vld": CREATE_PRNMEMB_DEL_SOUND_VLD_SQLSTR,
+        "person_contact_membership_put_h_agg": CREATE_PRNMEMB_PUT_HEARD_AGG_SQLSTR,
+        "person_contact_membership_put_h_raw": CREATE_PRNMEMB_PUT_HEARD_RAW_SQLSTR,
+        "person_contact_membership_put_h_vld": CREATE_PRNMEMB_PUT_HEARD_VLD_SQLSTR,
+        "person_contact_membership_put_s_agg": CREATE_PRNMEMB_PUT_SOUND_AGG_SQLSTR,
+        "person_contact_membership_put_s_raw": CREATE_PRNMEMB_PUT_SOUND_RAW_SQLSTR,
+        "person_contact_membership_put_s_vld": CREATE_PRNMEMB_PUT_SOUND_VLD_SQLSTR,
+        "person_contactunit_del_h_agg": CREATE_PRNCONT_DEL_HEARD_AGG_SQLSTR,
+        "person_contactunit_del_h_raw": CREATE_PRNCONT_DEL_HEARD_RAW_SQLSTR,
+        "person_contactunit_del_h_vld": CREATE_PRNCONT_DEL_HEARD_VLD_SQLSTR,
+        "person_contactunit_del_s_agg": CREATE_PRNCONT_DEL_SOUND_AGG_SQLSTR,
+        "person_contactunit_del_s_raw": CREATE_PRNCONT_DEL_SOUND_RAW_SQLSTR,
+        "person_contactunit_del_s_vld": CREATE_PRNCONT_DEL_SOUND_VLD_SQLSTR,
+        "person_contactunit_put_h_agg": CREATE_PRNCONT_PUT_HEARD_AGG_SQLSTR,
+        "person_contactunit_put_h_raw": CREATE_PRNCONT_PUT_HEARD_RAW_SQLSTR,
+        "person_contactunit_put_h_vld": CREATE_PRNCONT_PUT_HEARD_VLD_SQLSTR,
+        "person_contactunit_put_s_agg": CREATE_PRNCONT_PUT_SOUND_AGG_SQLSTR,
+        "person_contactunit_put_s_raw": CREATE_PRNCONT_PUT_SOUND_RAW_SQLSTR,
+        "person_contactunit_put_s_vld": CREATE_PRNCONT_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_awardunit_del_h_agg": CREATE_PRNAWAR_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_awardunit_del_h_raw": CREATE_PRNAWAR_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_awardunit_del_h_vld": CREATE_PRNAWAR_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_awardunit_del_s_agg": CREATE_PRNAWAR_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_awardunit_del_s_raw": CREATE_PRNAWAR_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_awardunit_del_s_vld": CREATE_PRNAWAR_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_awardunit_put_h_agg": CREATE_PRNAWAR_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_awardunit_put_h_raw": CREATE_PRNAWAR_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_awardunit_put_h_vld": CREATE_PRNAWAR_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_awardunit_put_s_agg": CREATE_PRNAWAR_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_awardunit_put_s_raw": CREATE_PRNAWAR_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_awardunit_put_s_vld": CREATE_PRNAWAR_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_factunit_del_h_agg": CREATE_PRNFACT_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_factunit_del_h_raw": CREATE_PRNFACT_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_factunit_del_h_vld": CREATE_PRNFACT_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_factunit_del_s_agg": CREATE_PRNFACT_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_factunit_del_s_raw": CREATE_PRNFACT_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_factunit_del_s_vld": CREATE_PRNFACT_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_factunit_put_h_agg": CREATE_PRNFACT_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_factunit_put_h_raw": CREATE_PRNFACT_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_factunit_put_h_vld": CREATE_PRNFACT_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_factunit_put_s_agg": CREATE_PRNFACT_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_factunit_put_s_raw": CREATE_PRNFACT_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_factunit_put_s_vld": CREATE_PRNFACT_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_healerunit_del_h_agg": CREATE_PRNHEAL_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_healerunit_del_h_raw": CREATE_PRNHEAL_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_healerunit_del_h_vld": CREATE_PRNHEAL_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_healerunit_del_s_agg": CREATE_PRNHEAL_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_healerunit_del_s_raw": CREATE_PRNHEAL_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_healerunit_del_s_vld": CREATE_PRNHEAL_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_healerunit_put_h_agg": CREATE_PRNHEAL_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_healerunit_put_h_raw": CREATE_PRNHEAL_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_healerunit_put_h_vld": CREATE_PRNHEAL_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_healerunit_put_s_agg": CREATE_PRNHEAL_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_healerunit_put_s_raw": CREATE_PRNHEAL_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_healerunit_put_s_vld": CREATE_PRNHEAL_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_laborunit_del_h_agg": CREATE_PRNLABO_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_laborunit_del_h_raw": CREATE_PRNLABO_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_laborunit_del_h_vld": CREATE_PRNLABO_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_laborunit_del_s_agg": CREATE_PRNLABO_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_laborunit_del_s_raw": CREATE_PRNLABO_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_laborunit_del_s_vld": CREATE_PRNLABO_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_laborunit_put_h_agg": CREATE_PRNLABO_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_laborunit_put_h_raw": CREATE_PRNLABO_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_laborunit_put_h_vld": CREATE_PRNLABO_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_laborunit_put_s_agg": CREATE_PRNLABO_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_laborunit_put_s_raw": CREATE_PRNLABO_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_laborunit_put_s_vld": CREATE_PRNLABO_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_reason_caseunit_del_h_agg": CREATE_PRNCASE_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_reason_caseunit_del_h_raw": CREATE_PRNCASE_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_reason_caseunit_del_h_vld": CREATE_PRNCASE_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_reason_caseunit_del_s_agg": CREATE_PRNCASE_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_reason_caseunit_del_s_raw": CREATE_PRNCASE_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_reason_caseunit_del_s_vld": CREATE_PRNCASE_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_reason_caseunit_put_h_agg": CREATE_PRNCASE_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_reason_caseunit_put_h_raw": CREATE_PRNCASE_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_reason_caseunit_put_h_vld": CREATE_PRNCASE_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_reason_caseunit_put_s_agg": CREATE_PRNCASE_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_reason_caseunit_put_s_raw": CREATE_PRNCASE_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_reason_caseunit_put_s_vld": CREATE_PRNCASE_PUT_SOUND_VLD_SQLSTR,
+        "person_plan_reasonunit_del_h_agg": CREATE_PRNREAS_DEL_HEARD_AGG_SQLSTR,
+        "person_plan_reasonunit_del_h_raw": CREATE_PRNREAS_DEL_HEARD_RAW_SQLSTR,
+        "person_plan_reasonunit_del_h_vld": CREATE_PRNREAS_DEL_HEARD_VLD_SQLSTR,
+        "person_plan_reasonunit_del_s_agg": CREATE_PRNREAS_DEL_SOUND_AGG_SQLSTR,
+        "person_plan_reasonunit_del_s_raw": CREATE_PRNREAS_DEL_SOUND_RAW_SQLSTR,
+        "person_plan_reasonunit_del_s_vld": CREATE_PRNREAS_DEL_SOUND_VLD_SQLSTR,
+        "person_plan_reasonunit_put_h_agg": CREATE_PRNREAS_PUT_HEARD_AGG_SQLSTR,
+        "person_plan_reasonunit_put_h_raw": CREATE_PRNREAS_PUT_HEARD_RAW_SQLSTR,
+        "person_plan_reasonunit_put_h_vld": CREATE_PRNREAS_PUT_HEARD_VLD_SQLSTR,
+        "person_plan_reasonunit_put_s_agg": CREATE_PRNREAS_PUT_SOUND_AGG_SQLSTR,
+        "person_plan_reasonunit_put_s_raw": CREATE_PRNREAS_PUT_SOUND_RAW_SQLSTR,
+        "person_plan_reasonunit_put_s_vld": CREATE_PRNREAS_PUT_SOUND_VLD_SQLSTR,
+        "person_planunit_del_h_agg": CREATE_PRNPLAN_DEL_HEARD_AGG_SQLSTR,
+        "person_planunit_del_h_raw": CREATE_PRNPLAN_DEL_HEARD_RAW_SQLSTR,
+        "person_planunit_del_h_vld": CREATE_PRNPLAN_DEL_HEARD_VLD_SQLSTR,
+        "person_planunit_del_s_agg": CREATE_PRNPLAN_DEL_SOUND_AGG_SQLSTR,
+        "person_planunit_del_s_raw": CREATE_PRNPLAN_DEL_SOUND_RAW_SQLSTR,
+        "person_planunit_del_s_vld": CREATE_PRNPLAN_DEL_SOUND_VLD_SQLSTR,
+        "person_planunit_put_h_agg": CREATE_PRNPLAN_PUT_HEARD_AGG_SQLSTR,
+        "person_planunit_put_h_raw": CREATE_PRNPLAN_PUT_HEARD_RAW_SQLSTR,
+        "person_planunit_put_h_vld": CREATE_PRNPLAN_PUT_HEARD_VLD_SQLSTR,
+        "person_planunit_put_s_agg": CREATE_PRNPLAN_PUT_SOUND_AGG_SQLSTR,
+        "person_planunit_put_s_raw": CREATE_PRNPLAN_PUT_SOUND_RAW_SQLSTR,
+        "person_planunit_put_s_vld": CREATE_PRNPLAN_PUT_SOUND_VLD_SQLSTR,
+        "personunit_del_h_agg": CREATE_PRNUNIT_DEL_HEARD_AGG_SQLSTR,
+        "personunit_del_h_raw": CREATE_PRNUNIT_DEL_HEARD_RAW_SQLSTR,
+        "personunit_del_h_vld": CREATE_PRNUNIT_DEL_HEARD_VLD_SQLSTR,
+        "personunit_del_s_agg": CREATE_PRNUNIT_DEL_SOUND_AGG_SQLSTR,
+        "personunit_del_s_raw": CREATE_PRNUNIT_DEL_SOUND_RAW_SQLSTR,
+        "personunit_del_s_vld": CREATE_PRNUNIT_DEL_SOUND_VLD_SQLSTR,
+        "personunit_put_h_agg": CREATE_PRNUNIT_PUT_HEARD_AGG_SQLSTR,
+        "personunit_put_h_raw": CREATE_PRNUNIT_PUT_HEARD_RAW_SQLSTR,
+        "personunit_put_h_vld": CREATE_PRNUNIT_PUT_HEARD_VLD_SQLSTR,
+        "personunit_put_s_agg": CREATE_PRNUNIT_PUT_SOUND_AGG_SQLSTR,
+        "personunit_put_s_raw": CREATE_PRNUNIT_PUT_SOUND_RAW_SQLSTR,
+        "personunit_put_s_vld": CREATE_PRNUNIT_PUT_SOUND_VLD_SQLSTR,
         "tash_timenum_h_agg": CREATE_TSHTIME_HEARD_AGG_SQLSTR,
         "tash_timenum_h_raw": CREATE_TSHTIME_HEARD_RAW_SQLSTR,
         "tash_timenum_s_agg": CREATE_TSHTIME_SOUND_AGG_SQLSTR,
         "tash_timenum_s_raw": CREATE_TSHTIME_SOUND_RAW_SQLSTR,
         "tash_timenum_s_vld": CREATE_TSHTIME_SOUND_VLD_SQLSTR,
-        "jargon_core_s_agg": CREATE_JRNCORE_SOUND_AGG_SQLSTR,
-        "jargon_core_s_raw": CREATE_JRNCORE_SOUND_RAW_SQLSTR,
-        "jargon_core_s_vld": CREATE_JRNCORE_SOUND_VLD_SQLSTR,
-        "jargon_label_s_agg": CREATE_JRNLABE_SOUND_AGG_SQLSTR,
-        "jargon_label_s_raw": CREATE_JRNLABE_SOUND_RAW_SQLSTR,
-        "jargon_label_s_vld": CREATE_JRNLABE_SOUND_VLD_SQLSTR,
-        "jargon_name_s_agg": CREATE_JRNNAME_SOUND_AGG_SQLSTR,
-        "jargon_name_s_raw": CREATE_JRNNAME_SOUND_RAW_SQLSTR,
-        "jargon_name_s_vld": CREATE_JRNNAME_SOUND_VLD_SQLSTR,
-        "jargon_rope_s_agg": CREATE_JRNROPE_SOUND_AGG_SQLSTR,
-        "jargon_rope_s_raw": CREATE_JRNROPE_SOUND_RAW_SQLSTR,
-        "jargon_rope_s_vld": CREATE_JRNROPE_SOUND_VLD_SQLSTR,
-        "jargon_title_s_agg": CREATE_JRNTITL_SOUND_AGG_SQLSTR,
-        "jargon_title_s_raw": CREATE_JRNTITL_SOUND_RAW_SQLSTR,
-        "jargon_title_s_vld": CREATE_JRNTITL_SOUND_VLD_SQLSTR,
     }
 
 
