@@ -1,3 +1,10 @@
+## [0.86.19](https://github.com/jschalk/keg/compare/v0.86.18...v0.86.19) (2026-12-09)
+
+
+### Bug Fixes
+
+* [#1302](https://github.com/jschalk/keg/issues/1302) ([0aa693c](https://github.com/jschalk/keg/commit/0aa693c11d83b9c5508fdd2cb5cea48e4cb74ffd))
+
 ## [0.86.18](https://github.com/jschalk/keg/compare/v0.86.17...v0.86.18) (2026-11-21)
 
 
