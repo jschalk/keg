@@ -4196,6 +4196,7 @@ class Ch45Keywords(str, Enum):
     dimen = "dimen"
     dimens = "dimens"
     drag = "drag"
+    duration = "duration"
     fall = "fall"
     filename = "filename"
     glossary = "glossary"
