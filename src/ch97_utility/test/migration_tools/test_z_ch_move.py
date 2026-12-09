@@ -1,4 +1,4 @@
-from ch98_linter.ch_move_single_script import (
+from ch97_utility.ch_move_single_script import (
     change_ai_summary_md,
     create_ai_summary_path,
     replace_string_in_csv,

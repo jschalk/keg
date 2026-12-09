@@ -48,5 +48,6 @@
 - ch90_puncher_app: Puncher, Team, ch90, puncher, team
 - ch94_exam: ch94
 - ch95_docs_builder: ch95
-- ch98_linter: ch98
+- ch97_utility: ch97, ch98
+- ch98_linter: 
 - ch99_glossary: 

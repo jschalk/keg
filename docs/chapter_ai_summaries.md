@@ -1784,6 +1784,7 @@ Ontology note:
 
 The positioning at chapter 97 is deliberate: by being near the end of the inductive chain, ch95 has access to the complete keyword set and all chapter descriptions — making it the only chapter with a full view of the entire codebase's vocabulary and structure.
 
+
 # ch98_linter — Chapter Summary
 
 *This summary is authored by AI 5-26-2026.*

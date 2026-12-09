@@ -1,7 +1,7 @@
 # HOW TO USE:
 # Open up CMD, change directory to repo
 # $env:PYTHONPATH = "src"
-# python -m ch98_linter.line_counter_script
+# python -m ch97_utility.line_counter_script
 
 
 from os import walk as os_walk

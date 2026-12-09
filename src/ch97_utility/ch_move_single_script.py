@@ -1,7 +1,7 @@
 # HOW TO USE:
 # Open up CMD, change directory to repo
 # $env:PYTHONPATH = "src"
-# python -m ch98_linter.create_notebook_script
+# python -m ch97_utility.create_notebook_script
 # TODO create linter test that all files ending in "script.py" have a how use text
 # TODO maybe consider making new chapter with only helper file scripts
 
@@ -12,7 +12,7 @@ from ch01_keyword.keyword_class_builder import (
 )
 from ch95_docs_builder._ref.ch95_path import create_ai_summary_path
 from ch95_docs_builder.glossary_ranking import create_keg_exam_questions_path
-from ch98_linter.ch_move_tool import (
+from ch97_utility.ch_move_tool import (
     delete_if_empty_or_pycache_only,
     first_level_dirs_with_prefix,
     rename_files_and_dirs_4times,

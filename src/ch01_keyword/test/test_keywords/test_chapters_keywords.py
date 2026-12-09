@@ -346,9 +346,10 @@ def test_SpecialTestThatBuildsKeywordEnumClasses(rebuild_docs):
     # delete any chapters that are empty
     first_level_dirs_without_files = get_first_level_dirs_without_files("src")
     if rebuild_docs:
-        print(
-            f"Delete empty dirs {first_level_dirs_without_files}, fail test. Rerun test."
-        )
+        if first_level_dirs_without_files:
+            print(
+                f"Delete empty dirs {first_level_dirs_without_files}, fail test. Rerun test."
+            )
         for first_level_dirs_without_file in first_level_dirs_without_files:
             shutil_rmtree(first_level_dirs_without_file)
     assert not first_level_dirs_without_files, "Pass --rebuild_docs to delete."
