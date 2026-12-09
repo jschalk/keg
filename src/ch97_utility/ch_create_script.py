@@ -1,3 +1,8 @@
+# HOW TO USE:
+# Open up CMD, change directory to repo
+# $env:PYTHONPATH = "src"
+# python -m ch97_utility.ch_create_script
+
 from ch00_py.file_toolbox import open_file, save_file, save_json
 from ch01_keyword._ref.ch01_path import create_keywords_classes_file_path
 from ch01_keyword.keyword_class_builder import (

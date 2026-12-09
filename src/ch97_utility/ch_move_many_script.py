@@ -1,9 +1,10 @@
-from ch97_utility.ch_move_single_script import move_chapters_given_ints
-from time import sleep as time_sleep
-
 # HOW TO USE:
 # Open up CMD, change directory to repo
-# Enter this: python -m src.linter.chapter_move_main
+# $env:PYTHONPATH = "src"
+# python -m ch97_utility.ch_move_many_script
+
+from ch97_utility.ch_move_single_script import move_chapters_given_ints
+from time import sleep as time_sleep
 
 
 def ch_many_move_main():

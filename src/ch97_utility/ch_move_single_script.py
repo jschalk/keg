@@ -1,9 +1,7 @@
 # HOW TO USE:
 # Open up CMD, change directory to repo
 # $env:PYTHONPATH = "src"
-# python -m ch97_utility.create_notebook_script
-# TODO create linter test that all files ending in "script.py" have a how use text
-# TODO maybe consider making new chapter with only helper file scripts
+# python -m ch97_utility.ch_move_single_script
 
 from ch00_py.file_toolbox import open_file, open_json, save_file, save_json
 from ch01_keyword.keyword_class_builder import (
@@ -20,13 +18,8 @@ from ch97_utility.ch_move_tool import (
     string_exists_in_directory,
     string_exists_in_filepaths,
 )
-from os import getcwd as os_getcwd
 from os.path import isdir as os_path_isdir, join as os_path_join
 from pathlib import Path
-
-# HOW TO USE:
-# Open up CMD, change directory to repo
-# Enter this: python -m src.linter.chapter_move_main
 
 
 def ch_move_main():

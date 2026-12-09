@@ -76,6 +76,25 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
                     assert not print_str_in_py_file_bool, assertion_fail_str
 
 
+def test_Chapters_ScriptPythonFilesHaveInstructions():
+    # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
+    # ESTABLISH / WHEN / THEN
+    for chapter_desc, chapter_dir in get_chapter_descs().items():
+        py_files = [f for f in os_listdir(chapter_dir) if f.endswith("_script.py")]
+        for py_filename in py_files:
+            py_file_path = create_path(chapter_dir, py_filename)
+            py_file_str = open(py_file_path, encoding="utf-8").read()
+            expected_str = f"""# HOW TO USE:
+# Open up CMD, change directory to repo
+# $env:PYTHONPATH = "src"
+# python -m ch97_utility.{py_filename.replace(".py", "")}
+"""
+            print(f"{py_file_path=}")
+            assert expected_str in py_file_str, f"missing from {py_file_path}"
+            # assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has {not_allowed_str=}"
+            # assert not print_str_in_py_file_bool, assertion_fail_str
+
+
 def test_Chapters_NonTestFilesDoNotHaveStringFunctionsImports():
     """Check all non-test python files do not import str functions"""
 
