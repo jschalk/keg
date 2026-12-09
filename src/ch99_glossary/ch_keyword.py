@@ -1511,6 +1511,7 @@ class Ch17Keywords(str, Enum):
     moment = "moment"
     moment_rope = "moment_rope"
     nabu = "nabu"
+    nabu_fundnum = "nabu_fundnum"
     nabu_timenum = "nabu_timenum"
     normal_specs = "normal_specs"
     offi_time = "offi_time"

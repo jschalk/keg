@@ -563,6 +563,7 @@ iux,0,"17, 19, 21, 98"
 iux_fund,0,"17, 21"
 iux_time,0,"17, 21"
 nabu,0,"17, 21"
+nabu_fundnum,0,17
 nabu_timenum,0,17
 song,0,"17, 19, 21"
 song_audie,0,"17, 19, 21"
