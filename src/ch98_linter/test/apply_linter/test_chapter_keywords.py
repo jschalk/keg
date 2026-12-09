@@ -10,7 +10,10 @@ from ch01_keyword.keyword_class_builder import (
     get_keywords_by_chapter,
     get_keywords_src_config,
 )
-from ch97_docs_builder.doc_builder import get_chapter_desc_prefix, get_chapter_descs
+from ch95_docs_builder.doc_builder import get_chapter_desc_prefix, get_chapter_descs
+from ch95_docs_builder.glossary_definition import (
+    update_keywords_src_config_from_keyword_definitions,
+)
 from ch98_linter.style import (
     check_custom_exception_classes_style,
     find_matching_tests,
@@ -255,6 +258,7 @@ def test_SpecialBuild_get_keywords_src_config(rebuild_keyword_src):
     # sourcery skip: extract-method, no-conditionals-in-tests
     if not rebuild_keyword_src:
         return
+    update_keywords_src_config_from_keyword_definitions()
     old_keywords_dict = get_keywords_src_config()
     expected_ch_config = get_expected_ch_config()
     expected_valid_chs = sum(
@@ -276,12 +280,12 @@ def test_SpecialBuild_get_keywords_src_config(rebuild_keyword_src):
         print(f"no valid_chs change {expected_valid_chs} v {old_valid_chs}")
     # for keyword_str, keyword_chs in expected_ch_config.items():
     #     print(f"{keyword_str}: '{keyword_chs}'")
-    src_keywords_src_path = create_src_keywords_src_path("src")
     prev_and_curr_keyword_file_are_same = old_keywords_dict == expected_ch_config
     if not prev_and_curr_keyword_file_are_same:
         print(
             "Create and save keyword_src_config file, fail test if there are any changes so changes can apply to next test run. "
         )
+        src_keywords_src_path = create_src_keywords_src_path("src")
         save_json(src_keywords_src_path, None, expected_ch_config)
         keywords_classes_file_path = create_keywords_classes_file_path("src")
         enum_classes_str = create_all_enum_keyword_classes_str()

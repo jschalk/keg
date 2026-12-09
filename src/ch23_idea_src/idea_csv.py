@@ -39,6 +39,7 @@ def get_dimen_minimum_idea_types() -> list:
         "ii00158",
         "ii00159",
         "ii00170",
+        "ii00180",
     ]
 
 

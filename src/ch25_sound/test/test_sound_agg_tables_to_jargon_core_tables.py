@@ -4,22 +4,22 @@ from ch18_jargon.jargon_main import (
 )
 from ch20_db_tool.db_toolbox import get_row_count
 from ch22_etl_config.etl_sqlstr import (
-    CREATE_TRLCORE_SOUND_AGG_SQLSTR,
-    CREATE_TRLCORE_SOUND_RAW_SQLSTR,
-    CREATE_TRLCORE_SOUND_VLD_SQLSTR,
-    CREATE_TRLLABE_SOUND_AGG_SQLSTR,
-    CREATE_TRLNAME_SOUND_AGG_SQLSTR,
-    CREATE_TRLROPE_SOUND_AGG_SQLSTR,
-    CREATE_TRLTITL_SOUND_AGG_SQLSTR,
+    CREATE_JRNCORE_SOUND_AGG_SQLSTR,
+    CREATE_JRNCORE_SOUND_RAW_SQLSTR,
+    CREATE_JRNCORE_SOUND_VLD_SQLSTR,
+    CREATE_JRNLABE_SOUND_AGG_SQLSTR,
+    CREATE_JRNNAME_SOUND_AGG_SQLSTR,
+    CREATE_JRNROPE_SOUND_AGG_SQLSTR,
+    CREATE_JRNTITL_SOUND_AGG_SQLSTR,
     create_insert_into_jargon_core_raw_sqlstr,
     create_insert_jargon_sound_vld_table_sqlstr,
     create_prime_tablename,
     create_sound_and_heard_tables,
     create_update_jargon_sound_agg_inconsist_sqlstr,
-    create_update_trllabe_sound_agg_knot_error_sqlstr,
-    create_update_trlname_sound_agg_knot_error_sqlstr,
-    create_update_trlrope_sound_agg_knot_error_sqlstr,
-    create_update_trltitl_sound_agg_knot_error_sqlstr,
+    create_update_jrnlabe_sound_agg_knot_error_sqlstr,
+    create_update_jrnname_sound_agg_knot_error_sqlstr,
+    create_update_jrnrope_sound_agg_knot_error_sqlstr,
+    create_update_jrntitl_sound_agg_knot_error_sqlstr,
 )
 from ch25_sound.sound import (
     etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables,
@@ -49,9 +49,9 @@ def test_create_insert_into_jargon_core_raw_sqlstr_ReturnsObj_PopulatesTable_Sce
     spark5 = 5
     spark7 = 7
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -72,12 +72,12 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_RAW_SQLSTR)
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", kw.s_raw)
+    cursor0.execute(CREATE_JRNCORE_SOUND_RAW_SQLSTR)
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", kw.s_raw)
     assert get_row_count(cursor0, jargon_core_s_raw_tablename) == 0
 
     # WHEN
-    sqlstr = create_insert_into_jargon_core_raw_sqlstr(trlrope_dimen)
+    sqlstr = create_insert_into_jargon_core_raw_sqlstr(jrnrope_dimen)
     print(f"{sqlstr=}")
     cursor0.execute(sqlstr)
 
@@ -105,9 +105,9 @@ def test_insert_jargon_sound_agg_into_jargon_core_raw_table_PopulatesTable_Scena
     spark5 = 5
     spark7 = 7
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -126,9 +126,9 @@ VALUES
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
 
-    cursor0.execute(CREATE_TRLNAME_SOUND_AGG_SQLSTR)
-    trlname_dimen = kw.jargon_name
-    jargon_name_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNNAME_SOUND_AGG_SQLSTR)
+    jrnname_dimen = kw.jargon_name
+    jargon_name_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_name_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -147,7 +147,7 @@ VALUES
     cursor0.execute(f"{insert_into_clause} {values_clause}")
 
     create_sound_and_heard_tables(cursor0)
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", kw.s_raw)
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", kw.s_raw)
     assert get_row_count(cursor0, jargon_rope_s_agg_tablename) == 3
     assert get_row_count(cursor0, jargon_name_s_agg_tablename) == 2
     assert get_row_count(cursor0, jargon_core_s_raw_tablename) == 0
@@ -180,9 +180,9 @@ def test_insert_jargon_sound_agg_into_jargon_core_raw_table_PopulatesTable_Scena
     spark1 = 1
     spark7 = 7
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -201,7 +201,7 @@ VALUES
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
     create_sound_and_heard_tables(cursor0)
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", kw.s_raw)
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", kw.s_raw)
     assert get_row_count(cursor0, jargon_core_s_raw_tablename) == 0
     insert_jargon_sound_agg_into_jargon_core_raw_table(cursor0)
     assert get_row_count(cursor0, jargon_core_s_raw_tablename) == 2
@@ -231,13 +231,13 @@ def test_update_inconsistency_jargon_core_raw_table_UpdatesTable_Scenario0(
     other_knot = "/"
     ukx = "Unknown"
 
-    cursor0.execute(CREATE_TRLCORE_SOUND_RAW_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
-    trlname_dimen = kw.jargon_name
-    jargon_name_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
-    trlcore_dimen = kw.jargon_core
-    jargon_core_s_raw_tablename = create_prime_tablename(trlcore_dimen, kw.s_raw)
+    cursor0.execute(CREATE_JRNCORE_SOUND_RAW_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
+    jrnname_dimen = kw.jargon_name
+    jargon_name_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
+    jrncore_dimen = kw.jargon_core
+    jargon_core_s_raw_tablename = create_prime_tablename(jrncore_dimen, kw.s_raw)
     insert_into_clause = f"""INSERT INTO {jargon_core_s_raw_tablename} (
   source_dimen
 , {kw.spark_face}
@@ -287,13 +287,13 @@ def test_insert_jargon_core_raw_to_jargon_core_agg_table_PopulatesTable_Scenario
     ukx = "Unknown"
     error_data_str = "Inconsistent data"
 
-    cursor0.execute(CREATE_TRLCORE_SOUND_RAW_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
-    trlname_dimen = kw.jargon_name
-    jargon_name_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
-    trlcore_dimen = kw.jargon_core
-    jargon_core_s_raw_tablename = create_prime_tablename(trlcore_dimen, kw.s_raw)
+    cursor0.execute(CREATE_JRNCORE_SOUND_RAW_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
+    jrnname_dimen = kw.jargon_name
+    jargon_name_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
+    jrncore_dimen = kw.jargon_core
+    jargon_core_s_raw_tablename = create_prime_tablename(jrncore_dimen, kw.s_raw)
     insert_into_clause = f"""INSERT INTO {jargon_core_s_raw_tablename} (
   source_dimen
 , {kw.spark_face}
@@ -313,7 +313,7 @@ VALUES
     cursor0.execute(f"{insert_into_clause} {values_clause}")
 
     create_sound_and_heard_tables(cursor0)
-    jargon_core_s_agg_tablename = create_prime_tablename(trlcore_dimen, "s_agg")
+    jargon_core_s_agg_tablename = create_prime_tablename(jrncore_dimen, "s_agg")
     assert get_row_count(cursor0, jargon_core_s_agg_tablename) == 0
 
     # WHEN
@@ -337,13 +337,13 @@ def test_insert_jargon_core_raw_to_jargon_core_agg_table_PopulatesTable_Scenario
     ukx = "Unknown"
     error_data_str = "Inconsistent data"
 
-    cursor0.execute(CREATE_TRLCORE_SOUND_RAW_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
-    trlname_dimen = kw.jargon_name
-    jargon_name_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
-    trlcore_dimen = kw.jargon_core
-    jargon_core_s_raw_tablename = create_prime_tablename(trlcore_dimen, kw.s_raw)
+    cursor0.execute(CREATE_JRNCORE_SOUND_RAW_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
+    jrnname_dimen = kw.jargon_name
+    jargon_name_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
+    jrncore_dimen = kw.jargon_core
+    jargon_core_s_raw_tablename = create_prime_tablename(jrncore_dimen, kw.s_raw)
     insert_into_clause = f"""INSERT INTO {jargon_core_s_raw_tablename} (
   source_dimen
 , {kw.spark_face}
@@ -363,7 +363,7 @@ VALUES
     cursor0.execute(f"{insert_into_clause} {values_clause}")
 
     create_sound_and_heard_tables(cursor0)
-    jargon_core_s_agg_tablename = create_prime_tablename(trlcore_dimen, "s_agg")
+    jargon_core_s_agg_tablename = create_prime_tablename(jrncore_dimen, "s_agg")
     assert get_row_count(cursor0, jargon_core_s_agg_tablename) == 0
     insert_jargon_core_raw_to_jargon_core_agg_table(cursor0)
     assert get_row_count(cursor0, jargon_core_s_agg_tablename) == 2
@@ -392,9 +392,9 @@ def test_insert_jargon_core_agg_to_jargon_core_vld_table_PopulatesTable_Scenario
     default_knot = default_knot_if_None()
     default_unknown = default_unknown_str_if_None()
 
-    cursor0.execute(CREATE_TRLCORE_SOUND_AGG_SQLSTR)
-    trlcore_dimen = kw.jargon_core
-    jargon_core_s_agg_tablename = create_prime_tablename(trlcore_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNCORE_SOUND_AGG_SQLSTR)
+    jrncore_dimen = kw.jargon_core
+    jargon_core_s_agg_tablename = create_prime_tablename(jrncore_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_core_s_agg_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -410,8 +410,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename(trlcore_dimen, kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename(jrncore_dimen, kw.s_vld)
     assert get_row_count(cursor0, jargon_core_s_vld_tablename) == 0
 
     # WHEN
@@ -443,9 +443,9 @@ def test_insert_jargon_core_agg_to_jargon_core_vld_table_PopulatesTable_Scenario
     default_knot = default_knot_if_None()
     default_unknown = default_unknown_str_if_None()
 
-    cursor0.execute(CREATE_TRLCORE_SOUND_AGG_SQLSTR)
-    trlcore_dimen = kw.jargon_core
-    jargon_core_s_agg_tablename = create_prime_tablename(trlcore_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNCORE_SOUND_AGG_SQLSTR)
+    jrncore_dimen = kw.jargon_core
+    jargon_core_s_agg_tablename = create_prime_tablename(jrncore_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_core_s_agg_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -461,8 +461,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename(trlcore_dimen, kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename(jrncore_dimen, kw.s_vld)
     assert get_row_count(cursor0, jargon_core_s_vld_tablename) == 0
     insert_jargon_core_agg_to_jargon_core_vld_table(cursor0)
     assert get_row_count(cursor0, jargon_core_s_vld_tablename) == 4
@@ -487,9 +487,9 @@ def test_create_update_jargon_sound_agg_inconsist_sqlstr_PopulatesTable_Scenario
     spark7 = 7
     error_jargon_str = "Inconsistent jargon core data"
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -510,9 +510,9 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    print(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    print(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_into_clause = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -529,7 +529,7 @@ VALUES
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
-    sqlstr = create_update_jargon_sound_agg_inconsist_sqlstr(trlrope_dimen)
+    sqlstr = create_update_jargon_sound_agg_inconsist_sqlstr(jrnrope_dimen)
     print(f"{sqlstr=}")
     cursor0.execute(sqlstr)
 
@@ -565,8 +565,8 @@ def test_update_jargon_sound_agg_inconsist_errors_PopulatesTable_Scenario1(
     error_jargon_str = "Inconsistent jargon core data"
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -587,7 +587,7 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_into_clause = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -622,7 +622,7 @@ VALUES
     ]
 
 
-def test_create_update_trllabe_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
+def test_create_update_jrnlabe_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
     cursor0: Cursor,
 ):
     # ESTABLISH
@@ -641,10 +641,10 @@ def test_create_update_trllabe_sound_agg_knot_error_sqlstr_PopulatesTable_Scenar
     spark9 = 9
     error_label_str = "Knot cannot exist in LabelTerm"
 
-    cursor0.execute(CREATE_TRLLABE_SOUND_AGG_SQLSTR)
-    trllabe_dimen = kw.jargon_label
-    trllabe_s_agg_tablename = create_prime_tablename(trllabe_dimen, "s_agg")
-    insert_into_clause = f"""INSERT INTO {trllabe_s_agg_tablename} (
+    cursor0.execute(CREATE_JRNLABE_SOUND_AGG_SQLSTR)
+    jrnlabe_dimen = kw.jargon_label
+    jrnlabe_s_agg_tablename = create_prime_tablename(jrnlabe_dimen, "s_agg")
+    insert_into_clause = f"""INSERT INTO {jrnlabe_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
 , {kw.otx_label}
@@ -660,8 +660,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -674,7 +674,7 @@ VALUES
 ;
 """
     cursor0.execute(insert_sqlstr)
-    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {trllabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnlabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
 
     testing_select_sqlstr = """
   SELECT label_agg.rowid, label_agg.otx_label, label_agg.inx_label, *
@@ -688,13 +688,13 @@ VALUES
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
-    sqlstr = create_update_trllabe_sound_agg_knot_error_sqlstr()
+    sqlstr = create_update_jrnlabe_sound_agg_knot_error_sqlstr()
     print(sqlstr)
     cursor0.execute(sqlstr)
 
     # THEN
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 3
-    select_core_raw_sqlstr = f"SELECT * FROM {trllabe_s_agg_tablename}"
+    select_core_raw_sqlstr = f"SELECT * FROM {jrnlabe_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     print(rows)
@@ -712,7 +712,7 @@ VALUES
     assert rows == [exp_row0, exp_row1, exp_row2, exp_row3, exp_row4]
 
 
-def test_create_update_trlrope_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
+def test_create_update_jrnrope_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
     cursor0: Cursor,
 ):
     # ESTABLISH
@@ -731,10 +731,10 @@ def test_create_update_trlrope_sound_agg_knot_error_sqlstr_PopulatesTable_Scenar
     spark9 = 9
     error_rope_str = "Knot must exist in RopeTerm"
 
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    trlrope_dimen = kw.jargon_rope
-    trlrope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
-    insert_into_clause = f"""INSERT INTO {trlrope_s_agg_tablename} (
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    jrnrope_dimen = kw.jargon_rope
+    jrnrope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
+    insert_into_clause = f"""INSERT INTO {jrnrope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
 , {kw.otx_rope}
@@ -750,8 +750,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -764,7 +764,7 @@ VALUES
 ;
 """
     cursor0.execute(insert_sqlstr)
-    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
 
     testing_select_sqlstr = """
   SELECT rope_agg.rowid, rope_agg.otx_rope, rope_agg.inx_rope
@@ -779,13 +779,13 @@ VALUES
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
-    sqlstr = create_update_trlrope_sound_agg_knot_error_sqlstr()
+    sqlstr = create_update_jrnrope_sound_agg_knot_error_sqlstr()
     print(sqlstr)
     cursor0.execute(sqlstr)
 
     # THEN
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 4
-    select_core_raw_sqlstr = f"SELECT * FROM {trlrope_s_agg_tablename}"
+    select_core_raw_sqlstr = f"SELECT * FROM {jrnrope_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     print(rows)
@@ -803,7 +803,7 @@ VALUES
     assert rows == [exp_row0, exp_row1, exp_row2, exp_row3, exp_row4]
 
 
-def test_create_update_trlname_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
+def test_create_update_jrnname_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
     cursor0: Cursor,
 ):
     # ESTABLISH
@@ -823,10 +823,10 @@ def test_create_update_trlname_sound_agg_knot_error_sqlstr_PopulatesTable_Scenar
     spark9 = 9
     error_name_str = "Knot cannot exist in NameTerm"
 
-    cursor0.execute(CREATE_TRLNAME_SOUND_AGG_SQLSTR)
-    trlname_dimen = kw.jargon_name
-    trlname_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
-    insert_into_clause = f"""INSERT INTO {trlname_s_agg_tablename} (
+    cursor0.execute(CREATE_JRNNAME_SOUND_AGG_SQLSTR)
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
+    insert_into_clause = f"""INSERT INTO {jrnname_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
 , {kw.otx_name}
@@ -842,8 +842,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -856,7 +856,7 @@ VALUES
 ;
 """
     cursor0.execute(insert_sqlstr)
-    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
 
     testing_select_sqlstr = """
   SELECT name_agg.rowid, name_agg.otx_name, name_agg.inx_name
@@ -871,13 +871,13 @@ VALUES
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
-    sqlstr = create_update_trlname_sound_agg_knot_error_sqlstr()
+    sqlstr = create_update_jrnname_sound_agg_knot_error_sqlstr()
     print(sqlstr)
     cursor0.execute(sqlstr)
 
     # THEN
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 4
-    select_core_raw_sqlstr = f"SELECT * FROM {trlname_s_agg_tablename}"
+    select_core_raw_sqlstr = f"SELECT * FROM {jrnname_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     print(rows)
@@ -895,7 +895,7 @@ VALUES
     assert rows == [exp_row0, exp_row1, exp_row2, exp_row3, exp_row4]
 
 
-def test_create_update_trltitl_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
+def test_create_update_jrntitl_sound_agg_knot_error_sqlstr_PopulatesTable_Scenario0(
     cursor0: Cursor,
 ):
     # ESTABLISH
@@ -916,10 +916,10 @@ def test_create_update_trltitl_sound_agg_knot_error_sqlstr_PopulatesTable_Scenar
     spark9 = 9
     error_title_str = "Otx and inx titles must match knot."
 
-    cursor0.execute(CREATE_TRLTITL_SOUND_AGG_SQLSTR)
-    trltitl_dimen = kw.jargon_title
-    trltitl_s_agg_tablename = create_prime_tablename(trltitl_dimen, "s_agg")
-    insert_into_clause = f"""INSERT INTO {trltitl_s_agg_tablename} (
+    cursor0.execute(CREATE_JRNTITL_SOUND_AGG_SQLSTR)
+    jrntitl_dimen = kw.jargon_title
+    jrntitl_s_agg_tablename = create_prime_tablename(jrntitl_dimen, "s_agg")
+    insert_into_clause = f"""INSERT INTO {jrntitl_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
 , {kw.otx_title}
@@ -935,8 +935,8 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    jargon_core_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    jargon_core_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
     insert_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (
   {kw.spark_face}
 , {kw.otx_knot}
@@ -949,7 +949,7 @@ VALUES
 ;
 """
     cursor0.execute(insert_sqlstr)
-    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {trltitl_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    select_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrntitl_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
 
     testing_select_sqlstr = """
   SELECT title_agg.rowid, title_agg.otx_title, title_agg.inx_title
@@ -969,13 +969,13 @@ VALUES
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
-    sqlstr = create_update_trltitl_sound_agg_knot_error_sqlstr()
+    sqlstr = create_update_jrntitl_sound_agg_knot_error_sqlstr()
     print(sqlstr)
     cursor0.execute(sqlstr)
 
     # THEN
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 3
-    select_core_raw_sqlstr = f"SELECT * FROM {trltitl_s_agg_tablename}"
+    select_core_raw_sqlstr = f"SELECT * FROM {jrntitl_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     print(rows)
@@ -1006,56 +1006,56 @@ def test_update_jargon_sound_agg_knot_errors_UpdatesTables_Scenario0(
     bad_sue_otx = f"{rdx}Suzy"
     spark1 = 1
 
-    cursor0.execute(CREATE_TRLLABE_SOUND_AGG_SQLSTR)
-    cursor0.execute(CREATE_TRLROPE_SOUND_AGG_SQLSTR)
-    cursor0.execute(CREATE_TRLNAME_SOUND_AGG_SQLSTR)
-    cursor0.execute(CREATE_TRLTITL_SOUND_AGG_SQLSTR)
-    trllabe_s_agg_tablename = create_prime_tablename(kw.jargon_label, "s_agg")
-    trlrope_s_agg_tablename = create_prime_tablename(kw.jargon_rope, "s_agg")
-    trlname_s_agg_tablename = create_prime_tablename(kw.jargon_name, "s_agg")
-    trltitl_s_agg_tablename = create_prime_tablename(kw.jargon_title, "s_agg")
-    insert_trllabe_sqlstr = f"""
-INSERT INTO {trllabe_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
+    cursor0.execute(CREATE_JRNLABE_SOUND_AGG_SQLSTR)
+    cursor0.execute(CREATE_JRNROPE_SOUND_AGG_SQLSTR)
+    cursor0.execute(CREATE_JRNNAME_SOUND_AGG_SQLSTR)
+    cursor0.execute(CREATE_JRNTITL_SOUND_AGG_SQLSTR)
+    jrnlabe_s_agg_tablename = create_prime_tablename(kw.jargon_label, "s_agg")
+    jrnrope_s_agg_tablename = create_prime_tablename(kw.jargon_rope, "s_agg")
+    jrnname_s_agg_tablename = create_prime_tablename(kw.jargon_name, "s_agg")
+    jrntitl_s_agg_tablename = create_prime_tablename(kw.jargon_title, "s_agg")
+    insert_jrnlabe_sqlstr = f"""
+INSERT INTO {jrnlabe_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    insert_trlrope_sqlstr = f"""
-INSERT INTO {trlrope_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
+    insert_jrnrope_sqlstr = f"""
+INSERT INTO {jrnrope_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    insert_trlname_sqlstr = f"""
-INSERT INTO {trlname_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
+    insert_jrnname_sqlstr = f"""
+INSERT INTO {jrnname_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    insert_trltitl_sqlstr = f"""
-INSERT INTO {trltitl_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_title}, {kw.inx_title})
+    insert_jrntitl_sqlstr = f"""
+INSERT INTO {jrntitl_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_title}, {kw.inx_title})
 VALUES ({spark1}, '{exx.bob}', '{bad_sue_otx}', '{sue_inx}');"""
-    cursor0.execute(insert_trllabe_sqlstr)
-    cursor0.execute(insert_trlrope_sqlstr)
-    cursor0.execute(insert_trlname_sqlstr)
-    cursor0.execute(insert_trltitl_sqlstr)
+    cursor0.execute(insert_jrnlabe_sqlstr)
+    cursor0.execute(insert_jrnrope_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
+    cursor0.execute(insert_jrntitl_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    cursor0.execute(CREATE_TRLCORE_SOUND_VLD_SQLSTR)
-    insert_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    cursor0.execute(CREATE_JRNCORE_SOUND_VLD_SQLSTR)
+    insert_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
 {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES ('{exx.bob}', '{rdx}', '{rdx}', '{ukx}');"""
     cursor0.execute(insert_sqlstr)
-    trllabe_error_count_sqlstr = f"SELECT COUNT(*) FROM {trllabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    trlrope_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    trlname_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    trltitl_error_count_sqlstr = f"SELECT COUNT(*) FROM {trltitl_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    assert cursor0.execute(trllabe_error_count_sqlstr).fetchone()[0] == 0
-    assert cursor0.execute(trlrope_error_count_sqlstr).fetchone()[0] == 0
-    assert cursor0.execute(trlname_error_count_sqlstr).fetchone()[0] == 0
-    assert cursor0.execute(trltitl_error_count_sqlstr).fetchone()[0] == 0
+    jrnlabe_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnlabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    jrnrope_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    jrnname_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    jrntitl_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrntitl_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    assert cursor0.execute(jrnlabe_error_count_sqlstr).fetchone()[0] == 0
+    assert cursor0.execute(jrnrope_error_count_sqlstr).fetchone()[0] == 0
+    assert cursor0.execute(jrnname_error_count_sqlstr).fetchone()[0] == 0
+    assert cursor0.execute(jrntitl_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
     update_jargon_sound_agg_knot_errors(cursor0)
 
     # THEN
-    assert cursor0.execute(trllabe_error_count_sqlstr).fetchone()[0] == 1
-    assert cursor0.execute(trlrope_error_count_sqlstr).fetchone()[0] == 1
-    assert cursor0.execute(trlname_error_count_sqlstr).fetchone()[0] == 1
-    assert cursor0.execute(trltitl_error_count_sqlstr).fetchone()[0] == 1
-    assert get_row_count(cursor0, trltitl_s_agg_tablename) == 1
-    select_core_raw_sqlstr = f"SELECT {kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label} FROM {trllabe_s_agg_tablename}"
+    assert cursor0.execute(jrnlabe_error_count_sqlstr).fetchone()[0] == 1
+    assert cursor0.execute(jrnrope_error_count_sqlstr).fetchone()[0] == 1
+    assert cursor0.execute(jrnname_error_count_sqlstr).fetchone()[0] == 1
+    assert cursor0.execute(jrntitl_error_count_sqlstr).fetchone()[0] == 1
+    assert get_row_count(cursor0, jrntitl_s_agg_tablename) == 1
+    select_core_raw_sqlstr = f"SELECT {kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label} FROM {jrnlabe_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     exp_row0 = (1, exx.bob, f"{casa_str}{rdx}", casa_str)
@@ -1079,8 +1079,8 @@ def test_create_insert_jargon_sound_vld_table_sqlstr_ReturnsObj_PopulatesTable_S
     error_jargon_str = "Inconsistent jargon core data"
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -1104,12 +1104,12 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    jargon_rope_s_vld_tablename = create_prime_tablename("trlrope", kw.s_vld)
+    jargon_rope_s_vld_tablename = create_prime_tablename("jrnrope", kw.s_vld)
     assert get_row_count(cursor0, jargon_rope_s_agg_tablename) == 8
     assert get_row_count(cursor0, jargon_rope_s_vld_tablename) == 0
 
     # WHEN
-    sqlstr = create_insert_jargon_sound_vld_table_sqlstr(trlrope_dimen)
+    sqlstr = create_insert_jargon_sound_vld_table_sqlstr(jrnrope_dimen)
     print(sqlstr)
     cursor0.execute(sqlstr)
 
@@ -1142,8 +1142,8 @@ def test_insert_jargon_sound_agg_tables_to_jargon_sound_vld_table_PopulatesTable
     error_jargon_str = "Inconsistent jargon core data"
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -1167,7 +1167,7 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    jargon_rope_s_vld_tablename = create_prime_tablename("trlrope", kw.s_vld)
+    jargon_rope_s_vld_tablename = create_prime_tablename("jrnrope", kw.s_vld)
     assert get_row_count(cursor0, jargon_rope_s_agg_tablename) == 8
     assert get_row_count(cursor0, jargon_rope_s_vld_tablename) == 0
 
@@ -1203,8 +1203,8 @@ def test_insert_jargon_sound_agg_tables_to_jargon_sound_vld_table_PopulatesTable
     error_jargon_str = "Inconsistent jargon core data"
 
     create_sound_and_heard_tables(cursor0)
-    trlrope_dimen = kw.jargon_rope
-    jargon_rope_s_agg_tablename = create_prime_tablename(trlrope_dimen, "s_agg")
+    jrnrope_dimen = kw.jargon_rope
+    jargon_rope_s_agg_tablename = create_prime_tablename(jrnrope_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_rope_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -1228,7 +1228,7 @@ VALUES
 ;
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
-    jargon_rope_s_vld_tablename = create_prime_tablename("trlrope", kw.s_vld)
+    jargon_rope_s_vld_tablename = create_prime_tablename("jrnrope", kw.s_vld)
     assert get_row_count(cursor0, jargon_rope_s_agg_tablename) == 8
     assert get_row_count(cursor0, jargon_rope_s_vld_tablename) == 0
     insert_jargon_sound_agg_tables_to_jargon_sound_vld_table(cursor0)
@@ -1254,8 +1254,8 @@ def test_etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables_Scenario0_Popula
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlname_dimen = kw.jargon_name
-    jargon_name_s_agg_tablename = create_prime_tablename(trlname_dimen, "s_agg")
+    jrnname_dimen = kw.jargon_name
+    jargon_name_s_agg_tablename = create_prime_tablename(jrnname_dimen, "s_agg")
     insert_into_clause = f"""INSERT INTO {jargon_name_s_agg_tablename} (
   {kw.spark_num}
 , {kw.spark_face}
@@ -1281,9 +1281,9 @@ VALUES
 """
     cursor0.execute(f"{insert_into_clause} {values_clause}")
     insert_jargon_sound_agg_into_jargon_core_raw_table(cursor0)
-    jargon_core_s_raw_tablename = create_prime_tablename("trlcore", kw.s_raw)
-    jargon_core_s_agg_tablename = create_prime_tablename("trlcore", "s_agg")
-    jargon_name_s_vld_tablename = create_prime_tablename("trlname", kw.s_vld)
+    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", kw.s_raw)
+    jargon_core_s_agg_tablename = create_prime_tablename("jrncore", "s_agg")
+    jargon_name_s_vld_tablename = create_prime_tablename("jrnname", kw.s_vld)
     assert get_row_count(cursor0, jargon_name_s_agg_tablename) == 10
     select_error_count_sqlstr = f"SELECT COUNT(*) FROM {jargon_name_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
     assert cursor0.execute(select_error_count_sqlstr).fetchone()[0] == 0
@@ -1325,42 +1325,42 @@ def test_etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables_Scenario1_Update
     spark1 = 1
 
     create_sound_and_heard_tables(cursor0)
-    trllabe_s_agg_tablename = create_prime_tablename(kw.jargon_label, "s_agg")
-    trlrope_s_agg_tablename = create_prime_tablename(kw.jargon_rope, "s_agg")
-    trlname_s_agg_tablename = create_prime_tablename(kw.jargon_name, "s_agg")
-    insert_trllabe_sqlstr = f"""
-INSERT INTO {trllabe_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
+    jrnlabe_s_agg_tablename = create_prime_tablename(kw.jargon_label, "s_agg")
+    jrnrope_s_agg_tablename = create_prime_tablename(kw.jargon_rope, "s_agg")
+    jrnname_s_agg_tablename = create_prime_tablename(kw.jargon_name, "s_agg")
+    insert_jrnlabe_sqlstr = f"""
+INSERT INTO {jrnlabe_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    insert_trlrope_sqlstr = f"""
-INSERT INTO {trlrope_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
+    insert_jrnrope_sqlstr = f"""
+INSERT INTO {jrnrope_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    insert_trlname_sqlstr = f"""
-INSERT INTO {trlname_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
+    insert_jrnname_sqlstr = f"""
+INSERT INTO {jrnname_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES ({spark1}, '{exx.bob}', '{casa_str}{rdx}', '{casa_str}');"""
-    cursor0.execute(insert_trllabe_sqlstr)
-    cursor0.execute(insert_trlrope_sqlstr)
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnlabe_sqlstr)
+    cursor0.execute(insert_jrnrope_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
 {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES ('{exx.bob}', '{rdx}', '{rdx}', '{ukx}');"""
     cursor0.execute(insert_sqlstr)
-    trllabe_error_count_sqlstr = f"SELECT COUNT(*) FROM {trllabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    trlrope_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    trlname_error_count_sqlstr = f"SELECT COUNT(*) FROM {trlname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
-    assert cursor0.execute(trllabe_error_count_sqlstr).fetchone()[0] == 0
-    assert cursor0.execute(trlrope_error_count_sqlstr).fetchone()[0] == 0
-    assert cursor0.execute(trlname_error_count_sqlstr).fetchone()[0] == 0
+    jrnlabe_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnlabe_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    jrnrope_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnrope_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    jrnname_error_count_sqlstr = f"SELECT COUNT(*) FROM {jrnname_s_agg_tablename} WHERE {kw.error_message} IS NOT NULL;"
+    assert cursor0.execute(jrnlabe_error_count_sqlstr).fetchone()[0] == 0
+    assert cursor0.execute(jrnrope_error_count_sqlstr).fetchone()[0] == 0
+    assert cursor0.execute(jrnname_error_count_sqlstr).fetchone()[0] == 0
 
     # WHEN
     etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables(cursor0)
 
     # THEN
-    assert cursor0.execute(trllabe_error_count_sqlstr).fetchone()[0] == 1
-    assert cursor0.execute(trlrope_error_count_sqlstr).fetchone()[0] == 1
-    assert cursor0.execute(trlname_error_count_sqlstr).fetchone()[0] == 1
-    select_core_raw_sqlstr = f"SELECT {kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label} FROM {trllabe_s_agg_tablename}"
+    assert cursor0.execute(jrnlabe_error_count_sqlstr).fetchone()[0] == 1
+    assert cursor0.execute(jrnrope_error_count_sqlstr).fetchone()[0] == 1
+    assert cursor0.execute(jrnname_error_count_sqlstr).fetchone()[0] == 1
+    select_core_raw_sqlstr = f"SELECT {kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label} FROM {jrnlabe_s_agg_tablename}"
     cursor0.execute(select_core_raw_sqlstr)
     rows = cursor0.fetchall()
     exp_row0 = (1, exx.bob, f"{casa_str}{rdx}", casa_str)
@@ -1385,15 +1385,15 @@ INSERT INTO {prncont_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.pers
 VALUES ({spark1}, '{exx.bob}', '{exx.bob}', '{exx.bob}');"""
     cursor0.execute(insert_prncont_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 0
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 0
 
     # WHEN
     populate_jargon_core_vld_with_missing_spark_faces(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 1
-    select_core_vld_sqlstr = f"SELECT {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str} FROM {trlcore_s_vld_tablename}"
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 1
+    select_core_vld_sqlstr = f"SELECT {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str} FROM {jrncore_s_vld_tablename}"
     cursor0.execute(select_core_vld_sqlstr)
     rows = cursor0.fetchall()
     x_knot = default_knot_if_None()
@@ -1418,19 +1418,19 @@ INSERT INTO {prncont_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.pers
 VALUES ({spark1}, '{exx.bob}', '{exx.bob}', '{exx.bob}'), ({spark1}, '{exx.yao}', '{exx.yao}', '{exx.yao}');"""
     cursor0.execute(insert_prncont_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
 {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES ('{exx.bob}', '{rdx}', '{rdx}', '{ukx}');"""
     cursor0.execute(insert_sqlstr)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 1
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 1
 
     # WHEN
     populate_jargon_core_vld_with_missing_spark_faces(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 2
-    select_core_vld_sqlstr = f"SELECT {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str} FROM {trlcore_s_vld_tablename} ORDER BY {kw.spark_face}"
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 2
+    select_core_vld_sqlstr = f"SELECT {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str} FROM {jrncore_s_vld_tablename} ORDER BY {kw.spark_face}"
     cursor0.execute(select_core_vld_sqlstr)
     rows = cursor0.fetchall()
     default_knot = default_knot_if_None()
@@ -1458,18 +1458,18 @@ INSERT INTO {prncont_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.pers
 VALUES ({spark1}, '{exx.bob}', '{exx.bob}', '{exx.bob}'), ({spark1}, '{exx.yao}', '{exx.yao}', '{exx.yao}');"""
     cursor0.execute(insert_prncont_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
 {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES ('{exx.bob}', '{rdx}', '{rdx}', '{ukx}');"""
     cursor0.execute(insert_sqlstr)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 1
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 1
     populate_jargon_core_vld_with_missing_spark_faces(cursor0)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 2
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 2
     # WHEN
     populate_jargon_core_vld_with_missing_spark_faces(cursor0)
     # THEN
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 2
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 2
 
 
 def test_etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables_Scenario2_Populates1MissingJargonCoreRow(
@@ -1489,15 +1489,15 @@ INSERT INTO {prncont_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.pers
 VALUES ({spark1}, '{exx.bob}', '{exx.bob}', '{exx.bob}');"""
     cursor0.execute(insert_prncont_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 0
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 0
 
     # WHEN
     etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 1
-    select_core_vld_sqlstr = f"SELECT * FROM {trlcore_s_vld_tablename}"
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 1
+    select_core_vld_sqlstr = f"SELECT * FROM {jrncore_s_vld_tablename}"
     cursor0.execute(select_core_vld_sqlstr)
     rows = cursor0.fetchall()
     x_knot = default_knot_if_None()
@@ -1522,19 +1522,19 @@ INSERT INTO {prncont_s_agg_tablename} ({kw.spark_num}, {kw.spark_face}, {kw.pers
 VALUES ({spark1}, '{exx.bob}', '{exx.bob}', '{exx.bob}'), ({spark1}, '{exx.yao}', '{exx.yao}', '{exx.yao}');"""
     cursor0.execute(insert_prncont_sqlstr)
 
-    trlcore_s_vld_tablename = create_prime_tablename("trlcore", kw.s_vld)
-    insert_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename} (
+    jrncore_s_vld_tablename = create_prime_tablename("jrncore", kw.s_vld)
+    insert_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename} (
 {kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES ('{exx.bob}', '{rdx}', '{rdx}', '{ukx}');"""
     cursor0.execute(insert_sqlstr)
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 1
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 1
 
     # WHEN
     etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables(cursor0)
 
     # THEN
-    assert get_row_count(cursor0, trlcore_s_vld_tablename) == 2
-    select_core_vld_sqlstr = f"SELECT * FROM {trlcore_s_vld_tablename}"
+    assert get_row_count(cursor0, jrncore_s_vld_tablename) == 2
+    select_core_vld_sqlstr = f"SELECT * FROM {jrncore_s_vld_tablename}"
     cursor0.execute(select_core_vld_sqlstr)
     rows = cursor0.fetchall()
     default_knot = default_knot_if_None()

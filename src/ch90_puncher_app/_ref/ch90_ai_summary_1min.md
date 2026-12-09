@@ -26,7 +26,7 @@ Ontology note:
 - **ch15_moment**: `momentunit_shop` — moment objects are built for example templates.
 - **ch21_brick**: `csv_dict_to_excel`, `prettify_excel_file`, `remove_empty_sheets`, `prettify_excel_files` — all Excel output formatting is delegated to ch21.
 - **ch23_idea_src**: `add_momentunits_to_idea_csv_strs`, `add_personunit_to_idea_csv_strs`, `create_init_idea_csv_strs` — example idea files are generated using the same CSV machinery as the ETL source layer.
-- **ch30_idea_dst**: `create_lego0002_file` — person-level idea export is triggered from the GUI.
+- **ch30_idea_dst**: `create_gold0002_file` — person-level idea export is triggered from the GUI.
 - **ch32_world**: `worlddir_shop`, `create_today_punchs` — the entire ETL pipeline is invoked via ch32's `WorldDir` entry point.
 
 New semantic type: none. `ch90_semantic_types.py` re-exports through ch22.
@@ -63,5 +63,5 @@ Eight named example generators build `PersonUnit`s and `MomentUnit`s programmati
 - A dark-themed desktop window with labeled entry fields for `world_name`, `worlds_dir`, `me_name`, `you_name`, and `output_dir`.
 - A scrollable option table listing the example generator functions from `get_option_table_options`.
 - A "Run ETL" button that calls `create_today_punchs` (ch32) — the end-to-end pipeline from ideas to Google Calendar day punches — with a live log output pane showing stdout.
-- A "Create Person Ideas" button that calls `create_lego0002_file` (ch30) to produce a person-scoped idea Excel for the named person.
+- A "Create Person Ideas" button that calls `create_gold0002_file` (ch30) to produce a person-scoped idea Excel for the named person.
 - Settings are persisted to a local JSON config file between sessions.

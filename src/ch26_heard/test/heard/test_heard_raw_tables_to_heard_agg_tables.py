@@ -70,7 +70,7 @@ GROUP BY {raw_columns_str}
         variable_name = f"{dimen_abbv7.upper()}_HEARD_AGG_INSERT_SQLSTR"
 
     # print(f'"{agg_tablename}": {variable_name},')
-    # print(f'{variable_name} = """{expected_table2table_agg_insert_sqlstr}"""')
+    print(f'{variable_name} = """{expected_table2table_agg_insert_sqlstr}"""')
     gen_sqlstr = insert_heard_agg_sqlstrs.get(agg_tablename)
     # print(f"{expected_table2table_agg_insert_sqlstr=}")
     # print(f"                            {gen_sqlstr=}")

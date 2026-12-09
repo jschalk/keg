@@ -3,7 +3,7 @@ from ch22_etl_config.etl_sqlstr import (
     create_sound_and_heard_tables,
 )
 from ch23_idea_src.idea_csv import create_init_idea_csv_strs
-from ch30_idea_dst.lego_db2df import (
+from ch30_idea_dst.gold_db2df import (
     add_jargon_rows_to_idea_csv_strs,
     add_to_ii00142_csv,
     add_to_ii00143_csv,
@@ -32,26 +32,26 @@ def test_add_to_ii00142_csv_ReturnsObj(cursor0: Cursor):
 
     # Create database with manually entered jargon data in the validated tables
     create_sound_and_heard_tables(cursor0)
-    trltitl_dimen = kw.jargon_title
-    trltitl_s_vld_tablename = prime_tbl(trltitl_dimen, kw.s_vld)
-    insert_trltitl_sqlstr = f"""INSERT INTO {trltitl_s_vld_tablename}
+    jrntitl_dimen = kw.jargon_title
+    jrntitl_s_vld_tablename = prime_tbl(jrntitl_dimen, kw.s_vld)
+    insert_jrntitl_sqlstr = f"""INSERT INTO {jrntitl_s_vld_tablename}
   ({kw.spark_num}, {kw.spark_face}, {kw.otx_title}, {kw.inx_title})
   VALUES
     ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
   , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
   ;
   """
-    cursor0.execute(insert_trltitl_sqlstr)
+    cursor0.execute(insert_jrntitl_sqlstr)
 
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-    insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename}
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+    insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
   ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
   VALUES
     ('{sue_otx}', '{sue_otx_knot}', '{sue_inx_knot}', '{sue_unknown_str}')
   , ('{bob_otx}', '{bob_otx_knot}', '{bob_inx_knot}', '{bob_unknown_str}')
   ;
   """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
 
     csv_delimiter = ","
     x_bricks = create_init_idea_csv_strs()
@@ -90,28 +90,28 @@ def test_add_to_ii00143_csv_ReturnsObj(cursor0: Cursor):
 
     # Create database with manually entered jargon data in the validated tables
     create_sound_and_heard_tables(cursor0)
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    insert_trlname_sqlstr = f"""
-INSERT INTO {trlname_s_vld_tablename}
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    insert_jrnname_sqlstr = f"""
+INSERT INTO {jrnname_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
   ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-    insert_trlcore_sqlstr = f"""
-INSERT INTO {trlcore_s_vld_tablename}
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+    insert_jrncore_sqlstr = f"""
+INSERT INTO {jrncore_s_vld_tablename}
 ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{sue_otx}', '{sue_otx_knot}', '{sue_inx_knot}', '{sue_unknown_str}')
 , ('{bob_otx}', '{bob_otx_knot}', '{bob_inx_knot}', '{bob_unknown_str}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
 
     csv_delimiter = ","
     x_bricks = create_init_idea_csv_strs()
@@ -150,28 +150,28 @@ def test_add_to_ii00144_csv_ReturnsObj(cursor0: Cursor):
 
     # Create database with manually entered jargon data in the validated tables
     create_sound_and_heard_tables(cursor0)
-    trllabe_dimen = kw.jargon_label
-    trllabe_s_vld_tablename = prime_tbl(trllabe_dimen, kw.s_vld)
-    insert_trllabe_sqlstr = f"""
-INSERT INTO {trllabe_s_vld_tablename}
+    jrnlabe_dimen = kw.jargon_label
+    jrnlabe_s_vld_tablename = prime_tbl(jrnlabe_dimen, kw.s_vld)
+    insert_jrnlabe_sqlstr = f"""
+INSERT INTO {jrnlabe_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
 VALUES
   ({spark1}, '{exx.sue}', '{sue_clean_otx}', '{sue_clean_inx}')
 , ({spark7}, '{exx.bob}', '{bob_clean_otx}', '{bob_clean_inx}')
 ;
 """
-    cursor0.execute(insert_trllabe_sqlstr)
+    cursor0.execute(insert_jrnlabe_sqlstr)
 
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-    insert_trlcore_sqlstr = f"""
-INSERT INTO {trlcore_s_vld_tablename}
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+    insert_jrncore_sqlstr = f"""
+INSERT INTO {jrncore_s_vld_tablename}
 ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{exx.sue}', '{sue_otx_knot}', '{sue_inx_knot}', '{sue_unknown_str}')
 , ('{exx.bob}', '{bob_otx_knot}', '{bob_inx_knot}', '{bob_unknown_str}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
 
     csv_delimiter = ","
     x_bricks = create_init_idea_csv_strs()
@@ -210,28 +210,28 @@ def test_add_to_ii00145_csv_ReturnsObj(cursor0: Cursor):
 
     # Create database with manually entered jargon data in the validated tables
     create_sound_and_heard_tables(cursor0)
-    trlrope_dimen = kw.jargon_rope
-    trlrope_s_vld_tablename = prime_tbl(trlrope_dimen, kw.s_vld)
-    insert_trlrope_sqlstr = f"""
-INSERT INTO {trlrope_s_vld_tablename}
+    jrnrope_dimen = kw.jargon_rope
+    jrnrope_s_vld_tablename = prime_tbl(jrnrope_dimen, kw.s_vld)
+    insert_jrnrope_sqlstr = f"""
+INSERT INTO {jrnrope_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
 VALUES
   ({spark1}, '{exx.sue}', '{sue_clean_otx}', '{sue_clean_inx}')
 , ({spark7}, '{exx.bob}', '{bob_clean_otx}', '{bob_clean_inx}')
 ;
 """
-    cursor0.execute(insert_trlrope_sqlstr)
+    cursor0.execute(insert_jrnrope_sqlstr)
 
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-    insert_trlcore_sqlstr = f"""
-INSERT INTO {trlcore_s_vld_tablename}
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+    insert_jrncore_sqlstr = f"""
+INSERT INTO {jrncore_s_vld_tablename}
 ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
 VALUES
   ('{exx.sue}', '{sue_otx_knot}', '{sue_inx_knot}', '{sue_unknown_str}')
 , ('{exx.bob}', '{bob_otx_knot}', '{bob_inx_knot}', '{bob_unknown_str}')
 ;
 """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
 
     csv_delimiter = ","
     x_bricks = create_init_idea_csv_strs()
@@ -272,74 +272,74 @@ def test_add_jargon_rows_to_idea_csv_strs_ReturnsObj(cursor0: Cursor):
     create_sound_and_heard_tables(cursor0)
 
     # insert jargon_title records
-    trltitl_dimen = kw.jargon_title
-    trltitl_s_vld_tablename = prime_tbl(trltitl_dimen, kw.s_vld)
-    insert_trltitl_sqlstr = f"""INSERT INTO {trltitl_s_vld_tablename}
+    jrntitl_dimen = kw.jargon_title
+    jrntitl_s_vld_tablename = prime_tbl(jrntitl_dimen, kw.s_vld)
+    insert_jrntitl_sqlstr = f"""INSERT INTO {jrntitl_s_vld_tablename}
   ({kw.spark_num}, {kw.spark_face}, {kw.otx_title}, {kw.inx_title})
   VALUES
     ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
   , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
   ;
   """
-    cursor0.execute(insert_trltitl_sqlstr)
+    cursor0.execute(insert_jrntitl_sqlstr)
 
     # insert jargon_name records
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    insert_trlname_sqlstr = f"""
-INSERT INTO {trlname_s_vld_tablename}
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    insert_jrnname_sqlstr = f"""
+INSERT INTO {jrnname_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
   ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
     # insert jargon_label records
     sue_clean_otx = "clean"
     sue_clean_inx = "limpia"
     bob_clean_otx = "very clean"
     bob_clean_inx = "very limpia"
-    trllabe_dimen = kw.jargon_label
-    trllabe_s_vld_tablename = prime_tbl(trllabe_dimen, kw.s_vld)
-    insert_trllabe_sqlstr = f"""
-INSERT INTO {trllabe_s_vld_tablename}
+    jrnlabe_dimen = kw.jargon_label
+    jrnlabe_s_vld_tablename = prime_tbl(jrnlabe_dimen, kw.s_vld)
+    insert_jrnlabe_sqlstr = f"""
+INSERT INTO {jrnlabe_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_label}, {kw.inx_label})
 VALUES
   ({spark1}, '{exx.sue}', '{sue_clean_otx}', '{sue_clean_inx}')
 , ({spark7}, '{exx.bob}', '{bob_clean_otx}', '{bob_clean_inx}')
 ;
 """
-    cursor0.execute(insert_trllabe_sqlstr)
+    cursor0.execute(insert_jrnlabe_sqlstr)
 
     # insert jargon_rope records
     sue_clean_otx = "?casa?clean?"
     sue_clean_inx = ".casa.limpia."
     bob_clean_otx = ";casa;very clean;"
     bob_clean_inx = "/casa/very limpia/"
-    trlrope_dimen = kw.jargon_rope
-    trlrope_s_vld_tablename = prime_tbl(trlrope_dimen, kw.s_vld)
-    insert_trlrope_sqlstr = f"""
-INSERT INTO {trlrope_s_vld_tablename}
+    jrnrope_dimen = kw.jargon_rope
+    jrnrope_s_vld_tablename = prime_tbl(jrnrope_dimen, kw.s_vld)
+    insert_jrnrope_sqlstr = f"""
+INSERT INTO {jrnrope_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_rope}, {kw.inx_rope})
 VALUES
   ({spark1}, '{exx.sue}', '{sue_clean_otx}', '{sue_clean_inx}')
 , ({spark7}, '{exx.bob}', '{bob_clean_otx}', '{bob_clean_inx}')
 ;
 """
-    cursor0.execute(insert_trlrope_sqlstr)
+    cursor0.execute(insert_jrnrope_sqlstr)
 
     # insert jargon_core records
-    trlcore_s_vld_tablename = prime_tbl("TRLCORE", kw.s_vld)
-    insert_trlcore_sqlstr = f"""INSERT INTO {trlcore_s_vld_tablename}
+    jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
+    insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
   ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
   VALUES
     ('{sue_otx}', '{sue_otx_knot}', '{sue_inx_knot}', '{sue_unknown_str}')
   , ('{bob_otx}', '{bob_otx_knot}', '{bob_inx_knot}', '{bob_unknown_str}')
   ;
   """
-    cursor0.execute(insert_trlcore_sqlstr)
+    cursor0.execute(insert_jrncore_sqlstr)
 
     csv_delimiter = ","
     x_bricks = create_init_idea_csv_strs()

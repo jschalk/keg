@@ -30,11 +30,12 @@ ALL_DIMEN_ABBV7 = {
     "PRNPLAN",
     "PRNUNIT",
     "TSHTIME",
-    "TRLTITL",
-    "TRLNAME",
-    "TRLROPE",
-    "TRLLABE",
-    "TRLCORE",
+    "TSHFUND",
+    "JRNTITL",
+    "JRNNAME",
+    "JRNROPE",
+    "JRNLABE",
+    "JRNCORE",
 }
 ALL_DIMEN_ABBV2 = {
     "MP",
@@ -54,16 +55,17 @@ ALL_DIMEN_ABBV2 = {
     "PL",
     "PP",
     "PU",
-    "ST",
     "TT",
-    "TN",
-    "TR",
-    "TL",
-    "TC",
+    "TF",
+    "JT",
+    "JN",
+    "JR",
+    "JL",
+    "JC",
 }
 
 
-def get_dimen_abbv7(dimen: str) -> str:
+def get_dimen_to_abbv7_dict() -> dict[str, str]:
     return {
         "moment_ceckbook": "MMTCECK",
         "moment_budunit": "MMTBUDD",
@@ -83,12 +85,17 @@ def get_dimen_abbv7(dimen: str) -> str:
         "person_planunit": "PRNPLAN",
         "personunit": "PRNUNIT",
         "tash_timenum": "TSHTIME",
-        "jargon_title": "TRLTITL",
-        "jargon_name": "TRLNAME",
-        "jargon_rope": "TRLROPE",
-        "jargon_label": "TRLLABE",
-        "jargon_core": "TRLCORE",
-    }.get(dimen)
+        "tash_fundnum": "TSHFUND",
+        "jargon_title": "JRNTITL",
+        "jargon_name": "JRNNAME",
+        "jargon_rope": "JRNROPE",
+        "jargon_label": "JRNLABE",
+        "jargon_core": "JRNCORE",
+    }
+
+
+def get_dimen_abbv7(dimen: str) -> str:
+    return get_dimen_to_abbv7_dict().get(dimen)
 
 
 def get_dimen_abbv2(dimen: str) -> str:
@@ -110,12 +117,13 @@ def get_dimen_abbv2(dimen: str) -> str:
         "person_plan_laborunit": "PL",
         "person_planunit": "PP",
         "personunit": "PU",
-        "tash_timenum": "ST",
-        "jargon_title": "TT",
-        "jargon_name": "TN",
-        "jargon_rope": "TR",
-        "jargon_label": "TL",
-        "jargon_core": "TC",
+        "tash_timenum": "TT",
+        "tash_fundnum": "TF",
+        "jargon_title": "JT",
+        "jargon_name": "JN",
+        "jargon_rope": "JR",
+        "jargon_label": "JL",
+        "jargon_core": "JC",
     }.get(dimen)
 
 
@@ -134,31 +142,9 @@ def create_prime_tablename(
         raise PrimeTablenameError(f"'{stage_type}' '{put_del}' is not a valid put_del")
 
     abbv_references = {
-        "mmtceck": "moment_ceckbook",
-        "mmtbudd": "moment_budunit",
-        "mmthour": "moment_epoch_hour",
-        "mmtmont": "moment_epoch_month",
-        "mmtweek": "moment_epoch_weekday",
-        "mmtoffi": "moment_timeoffi",
-        "mmtunit": "momentunit",
-        "prnmemb": "person_contact_membership",
-        "prncont": "person_contactunit",
-        "prnawar": "person_plan_awardunit",
-        "prnfact": "person_plan_factunit",
-        "prngrou": "person_groupunit",
-        "prnheal": "person_plan_healerunit",
-        "prncase": "person_plan_reason_caseunit",
-        "prnreas": "person_plan_reasonunit",
-        "prnlabo": "person_plan_laborunit",
-        "prnplan": "person_planunit",
-        "prnunit": "personunit",
-        "tshtime": "tash_timenum",
-        "trltitl": "jargon_title",
-        "trlname": "jargon_name",
-        "trlrope": "jargon_rope",
-        "trllabe": "jargon_label",
-        "trlcore": "jargon_core",
+        abb7.lower(): dimen for dimen, abb7 in get_dimen_to_abbv7_dict().items()
     }
+    abbv_references["prngrou"] = "person_groupunit"
     tablename = brick_dimen_or_abbv7
     if abbv_references.get(brick_dimen_or_abbv7.lower()):
         tablename = abbv_references.get(brick_dimen_or_abbv7.lower())

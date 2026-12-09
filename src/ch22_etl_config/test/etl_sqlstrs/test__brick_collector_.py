@@ -213,9 +213,9 @@ def test_get_all_brickfilerefs_ReturnsObj_Scenario2_TwoSheets(temp3_fs):
 
 
 def test_get_etl_db_sheets_tier2_order_ReturnsObj():
-    # ESTABLISH
+    # ESTABLISH / WHEN
     tier2_postfixs = get_etl_db_sheets_tier2_order()
-    # WHEN / THEN
+    # THEN
     assert tier2_postfixs
     assert tier2_postfixs == [
         "i_src",
@@ -229,9 +229,11 @@ def test_get_etl_db_sheets_tier2_order_ReturnsObj():
         "h_raw",
         "h_agg",
         "h_vld",
-        "lego",
+        "goldx",
         "i_dst",
     ]
+    for tier2_postfix in tier2_postfixs:
+        assert len(tier2_postfix) == 5
 
 
 def create_excel(filepath: Path, sheet_names: list[str]):

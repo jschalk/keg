@@ -40,7 +40,7 @@ def test_get_speech_args_obj_types_ReturnsObj():
     # THEN
     expected_speech_args_obj_types = get_jargon_args_obj_types()
     expected_speech_args_obj_types.pop(kw.spark_face)
-    expected_speech_args_obj_types[kw.song_audie] = kw.TitleTerm
+    expected_speech_args_obj_types[kw.speech_audie] = kw.TitleTerm
     assert speech_args_obj_types == expected_speech_args_obj_types
 
 
@@ -63,7 +63,7 @@ def test_get_speechable_args_ReturnsObj():
         kw.awardee_title,
         kw.person_name,
         kw.epoch_label,
-        kw.song_audie,
+        kw.speech_audie,
         kw.fact_context,
         kw.fact_state,
         kw.group_title,
@@ -178,7 +178,7 @@ def test_get_speech_titleterm_args_ReturnsObj():
 
     # THEN
     assert speech_TitleTerm_args == {
-        kw.song_audie,
+        kw.speech_audie,
         kw.awardee_title,
         kw.group_title,
         kw.labor_title,
@@ -236,8 +236,8 @@ def test_SpeechUnit_Exists():
     x_speechunit = SpeechUnit()
 
     # WHEN / THEN
-    assert not x_speechunit.song_audie
-    assert not x_speechunit.song_num
+    assert not x_speechunit.speech_audie
+    assert not x_speechunit.speech_num
     assert not x_speechunit.titleyap
     assert not x_speechunit.nameyap
     assert not x_speechunit.labelyap
@@ -246,8 +246,8 @@ def test_SpeechUnit_Exists():
     assert not x_speechunit.aux_knot
     print(f"{set(x_speechunit.__dict__.keys())=}")
     assert set(x_speechunit.__dict__.keys()) == {
-        kw.song_audie,
-        kw.song_num,
+        kw.speech_audie,
+        kw.speech_num,
         kw.titleyap,
         kw.nameyap,
         kw.labelyap,
@@ -264,93 +264,93 @@ def test_speechunit_shop_ReturnsObj_Scenario0():
     sue_speechunit = speechunit_shop(exx.sue)
 
     # THEN
-    assert sue_speechunit.song_audie == exx.sue
-    assert sue_speechunit.song_num == 0
+    assert sue_speechunit.speech_audie == exx.sue
+    assert sue_speechunit.speech_num == 0
     assert sue_speechunit.iux_knot == default_knot_if_None()
     assert sue_speechunit.aux_knot == default_knot_if_None()
-    assert sue_speechunit.titleyap == titleyap_shop(song_audie=exx.sue)
-    assert sue_speechunit.nameyap == nameyap_shop(song_audie=exx.sue)
-    assert sue_speechunit.labelyap == labelyap_shop(song_audie=exx.sue)
-    assert sue_speechunit.ropeyap == ropeyap_shop(song_audie=exx.sue)
-    assert sue_speechunit.nameyap.song_num == 0
+    assert sue_speechunit.titleyap == titleyap_shop(speech_audie=exx.sue)
+    assert sue_speechunit.nameyap == nameyap_shop(speech_audie=exx.sue)
+    assert sue_speechunit.labelyap == labelyap_shop(speech_audie=exx.sue)
+    assert sue_speechunit.ropeyap == ropeyap_shop(speech_audie=exx.sue)
+    assert sue_speechunit.nameyap.speech_num == 0
     assert sue_speechunit.nameyap.iux_knot == default_knot_if_None()
     assert sue_speechunit.nameyap.aux_knot == default_knot_if_None()
-    assert sue_speechunit.titleyap.song_num == 0
+    assert sue_speechunit.titleyap.speech_num == 0
     assert sue_speechunit.titleyap.iux_knot == default_knot_if_None()
     assert sue_speechunit.titleyap.aux_knot == default_knot_if_None()
-    assert sue_speechunit.labelyap.song_num == 0
+    assert sue_speechunit.labelyap.speech_num == 0
     assert sue_speechunit.labelyap.iux_knot == default_knot_if_None()
     assert sue_speechunit.labelyap.aux_knot == default_knot_if_None()
-    assert sue_speechunit.ropeyap.song_num == 0
+    assert sue_speechunit.ropeyap.speech_num == 0
     assert sue_speechunit.ropeyap.iux_knot == default_knot_if_None()
     assert sue_speechunit.ropeyap.aux_knot == default_knot_if_None()
 
 
 def test_speechunit_shop_ReturnsObj_Scenario1():
     # ESTABLISH
-    five_song_num = 5
+    five_speech_num = 5
     slash_iux_knot = "/"
     colon_aux_knot = ":"
 
     # WHEN
     sue_speechunit = speechunit_shop(
-        song_audie=exx.sue,
-        song_num=five_song_num,
+        speech_audie=exx.sue,
+        speech_num=five_speech_num,
         iux_knot=slash_iux_knot,
         aux_knot=colon_aux_knot,
     )
 
     # THEN
-    assert sue_speechunit.song_num == five_song_num
+    assert sue_speechunit.speech_num == five_speech_num
     assert sue_speechunit.iux_knot == slash_iux_knot
     assert sue_speechunit.aux_knot == colon_aux_knot
 
     # x_titleyap = titleyap_shop(
-    #     slash_iux_knot, colon_aux_knot, {}, y_uk, exx.sue, five_song_num
+    #     slash_iux_knot, colon_aux_knot, {}, y_uk, exx.sue, five_speech_num
     # )
     # x_nameyap = nameyap_shop(
-    #     slash_iux_knot, colon_aux_knot, {}, y_uk, exx.sue, five_song_num
+    #     slash_iux_knot, colon_aux_knot, {}, y_uk, exx.sue, five_speech_num
     # )
     # x_ropeyap = ropeyap_shop(
-    #     slash_iux_knot, colon_aux_knot, None, {}, y_uk, exx.sue, five_song_num
+    #     slash_iux_knot, colon_aux_knot, None, {}, y_uk, exx.sue, five_speech_num
     # )
     # assert sue_speechunit.titleyap == x_titleyap
     # assert sue_speechunit.nameyap == x_nameyap
     # assert sue_speechunit.ropeyap == x_ropeyap
 
-    assert sue_speechunit.nameyap.song_audie == exx.sue
-    assert sue_speechunit.nameyap.song_num == five_song_num
+    assert sue_speechunit.nameyap.speech_audie == exx.sue
+    assert sue_speechunit.nameyap.speech_num == five_speech_num
     assert sue_speechunit.nameyap.iux_knot == slash_iux_knot
     assert sue_speechunit.nameyap.aux_knot == colon_aux_knot
-    assert sue_speechunit.titleyap.song_audie == exx.sue
-    assert sue_speechunit.titleyap.song_num == five_song_num
+    assert sue_speechunit.titleyap.speech_audie == exx.sue
+    assert sue_speechunit.titleyap.speech_num == five_speech_num
     assert sue_speechunit.titleyap.iux_knot == slash_iux_knot
     assert sue_speechunit.titleyap.aux_knot == colon_aux_knot
-    assert sue_speechunit.labelyap.song_audie == exx.sue
-    assert sue_speechunit.labelyap.song_num == five_song_num
+    assert sue_speechunit.labelyap.speech_audie == exx.sue
+    assert sue_speechunit.labelyap.speech_num == five_speech_num
     assert sue_speechunit.labelyap.iux_knot == slash_iux_knot
     assert sue_speechunit.labelyap.aux_knot == colon_aux_knot
-    assert sue_speechunit.ropeyap.song_audie == exx.sue
-    assert sue_speechunit.ropeyap.song_num == five_song_num
+    assert sue_speechunit.ropeyap.speech_audie == exx.sue
+    assert sue_speechunit.ropeyap.speech_num == five_speech_num
     assert sue_speechunit.ropeyap.iux_knot == slash_iux_knot
     assert sue_speechunit.ropeyap.aux_knot == colon_aux_knot
 
 
 def test_speechunit_shop_ReturnsObj_Scenario2_SpeechCoreAttrAreDefaultWhenGiven_float_nan():
     # ESTABLISH
-    song7 = 7
+    speech7 = 7
     x_nan = float("nan")
 
     # WHEN
     x_speechunit = speechunit_shop(
-        song_audie=exx.bob,
-        song_num=song7,
+        speech_audie=exx.bob,
+        speech_num=speech7,
         iux_knot=x_nan,
         aux_knot=x_nan,
     )
 
     # THEN
-    assert x_speechunit.song_audie == exx.bob
-    assert x_speechunit.song_num == song7
+    assert x_speechunit.speech_audie == exx.bob
+    assert x_speechunit.speech_num == speech7
     assert x_speechunit.iux_knot == default_knot_if_None()
     assert x_speechunit.aux_knot == default_knot_if_None()

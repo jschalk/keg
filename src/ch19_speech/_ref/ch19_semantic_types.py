@@ -32,7 +32,7 @@ class AudieTitle(GroupTitle):
     pass
 
 
-class SongInt(int):
-    """Integer for tracking Songs."""
+class SpeechInt(int):
+    """Integer for tracking Speechs."""
 
     pass

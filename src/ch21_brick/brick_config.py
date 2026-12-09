@@ -60,10 +60,14 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "all_contact_cred": "INTEGER",
         "all_contact_debt": "INTEGER",
         "amount": "REAL",
+        "amount_inx": "REAL",
+        "amount_otx": "REAL",
+        "aux_fund": "REAL",
         "aux_knot": "TEXT",
         "aux_label": "TEXT",
         "aux_name": "TEXT",
         "aux_rope": "TEXT",
+        "aux_time": "INTEGER",
         "aux_title": "TEXT",
         "awardee_title": "TEXT",
         "awardee_title_ERASE": "TEXT",
@@ -135,8 +139,8 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "fact_upper": "REAL",
         "fact_upper_inx": "REAL",
         "fact_upper_otx": "REAL",
-        "song_audie_aux": "TEXT",
-        "song_audie_iux": "TEXT",
+        "speech_audie_aux": "TEXT",
+        "speech_audie_iux": "TEXT",
         "fund_agenda_give": "REAL",
         "fund_agenda_ratio_give": "REAL",
         "fund_agenda_ratio_take": "REAL",
@@ -190,10 +194,12 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "inx_time": "INTEGER",
         "inx_title": "TEXT",
         "irrational_contact_debt_mass": "REAL",
+        "iux_fund": "REAL",
         "iux_knot": "TEXT",
         "iux_label": "TEXT",
         "iux_name": "TEXT",
         "iux_rope": "TEXT",
+        "iux_time": "INTEGER",
         "iux_title": "TEXT",
         "jargon_spark_num": "INTEGER",
         "job_listen_rotations": "INTEGER",
@@ -265,6 +271,8 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "poynt": "INTEGER",
         "problem_bool": "INTEGER",
         "quota": "REAL",
+        "quota_inx": "REAL",
+        "quota_otx": "REAL",
         "range_evaluated": "INTEGER",
         "rational": "INTEGER",
         "reason_active": "INTEGER",
@@ -298,6 +306,7 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "reason_upper_otx": "REAL",
         "respect_grain": "REAL",
         "solo": "INTEGER",
+        "speech_audie": "TEXT",
         "source_dimen": "TEXT",
         "spark_face": "TEXT",
         "spark_face_inx": "TEXT",
@@ -389,6 +398,7 @@ class BrickFormatsEnum(str, Enum):
     bk00172_group_map1_v0_0_0 = "bk00172_group_map1_v0_0_0"
     bk00173_label_map1_v0_0_0 = "bk00173_label_map1_v0_0_0"
     bk00174_rope_map1_v0_0_0 = "bk00174_rope_map1_v0_0_0"
+    bk00180_tash_fund_v0_0_0 = "bk00180_tash_fund_v0_0_0"
 
     def __str__(self):
         return self.value
@@ -440,6 +450,7 @@ def get_brick_format_filenames() -> set[str]:
         ifx.bk00172_group_map1_v0_0_0,
         ifx.bk00173_label_map1_v0_0_0,
         ifx.bk00174_rope_map1_v0_0_0,
+        ifx.bk00180_tash_fund_v0_0_0,
     }
 
 
@@ -488,6 +499,7 @@ def get_brick_types() -> set[str]:
         "bk00172",
         "bk00173",
         "bk00174",
+        "bk00180",
     }
 
 
@@ -544,6 +556,7 @@ def get_brick_format_headers() -> dict[str, list[str]]:
         "moment_rope,person_name,contact_name,otx_title,inx_title": ifx.bk00172_group_map1_v0_0_0,
         "moment_rope,person_name,contact_name,otx_label,inx_label": ifx.bk00173_label_map1_v0_0_0,
         "moment_rope,person_name,contact_name,otx_rope,inx_rope": ifx.bk00174_rope_map1_v0_0_0,
+        "moment_rope,otx_fund,inx_fund": ifx.bk00180_tash_fund_v0_0_0,
     }
 
 
@@ -597,8 +610,10 @@ def get_brick_dimen_ref() -> dict[str, set[str]]:
             "bk00172",
             "bk00173",
             "bk00174",
+            "bk00180",
         },
         "tash_timenum": {"bk00170"},
+        "tash_fundnum": {"bk00180"},
         "person_contact_membership": {"bk00112", "bk00120", "bk00150"},
         "person_contactunit": {
             "bk00001",
@@ -695,6 +710,7 @@ def get_dimen_minimum_put_brick_names() -> dict[str, str]:
         "moment_ceckbook": ifx.bk00102_moment_ceckbook_v0_0_0,
         "moment_timeoffi": ifx.bk00106_moment_timeoffi_v0_0_0,
         "momentunit": ifx.bk00100_momentunit_v0_0_0,
+        "tash_fundnum": ifx.bk00180_tash_fund_v0_0_0,
         "tash_timenum": ifx.bk00170_tash_time_v0_0_0,
         "person_contact_membership": ifx.bk00120_person_contact_membership_v0_0_0,
         "person_contactunit": ifx.bk00121_person_contactunit_v0_0_0,

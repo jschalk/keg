@@ -27,8 +27,8 @@ The resolution: ch99 contains only data files and simple utility functions with 
 
 - **ch01_keyword** imports `keywords_src.json` from ch99 to generate all chapter keyword Enum classes.
 - **ch20_db_tool** / **ch21_brick** / **ch22_etl_config** import `get_keg_elements_sort_order` from `sorter.py` to enforce consistent column ordering across all DataFrames and SQL tables.
-- **ch97_docs_builder** imports from ch99 for documentation generation.
-- **ch98_linter** imports from ch99 indirectly through ch97.
+- **ch95_docs_builder** imports from ch99 for documentation generation.
+- **ch98_linter** imports from ch99 indirectly through ch95.
 
 ---
 
@@ -40,9 +40,9 @@ The resolution: ch99 contains only data files and simple utility functions with 
 - `keg_term` — the string identifier (e.g. `"plan_rope"`, `"moment_rope"`, `"spark_face"`).
 - `valid_ch` — a range string (e.g. `"5:"`, `"3:8"`) indicating which chapters this term is relevant to.
 - `keyword_definition` — a concise human-understandable definition.
-- Additional metadata fields used by ch97's exam-question generator.
+- Additional metadata fields used by ch95's exam-question generator.
 
-**`keywords_definitions.json`** — a secondary definitions file, structured for documentation output and kept in sync by `ch97_docs_builder.rebuild_keywords_definitions_contents`.
+**`keywords_definitions.json`** — a secondary definitions file, structured for documentation output and kept in sync by `ch95_docs_builder.rebuild_keywords_definitions_contents`.
 
 **`example_strs.json`** — a registry of example string values used in test files across all chapters, allowing the linter (ch98) to validate that test examples match canonical values.
 
@@ -50,6 +50,6 @@ The resolution: ch99 contains only data files and simple utility functions with 
 
 **`ch_keyword.py`** — provides `get_chapter_keywords(ch_num)`, which reads `keywords_src.json` and returns the set of terms valid for a given chapter number by evaluating the `valid_ch` range expressions. Used by ch01's keyword class builder.
 
-**`derived/`** — a directory of generated files (keyword markdown lists, brick format docs) written by ch97's doc builder. These are outputs, not inputs.
+**`derived/`** — a directory of generated files (keyword markdown lists, brick format docs) written by ch95's doc builder. These are outputs, not inputs.
 
-Ch99's architectural role is that of a **shared data layer without code dependencies**. Because it imports nothing from keg, it can be safely used by ch01 (near the bottom of the chain) while also serving as the vocabulary capstone for ch97 and ch98 (near the top). It is the one point in the inductive architecture where the chain intentionally loops back to the beginning — the glossary defines the language in which all the code is written.
+Ch99's architectural role is that of a **shared data layer without code dependencies**. Because it imports nothing from keg, it can be safely used by ch01 (near the bottom of the chain) while also serving as the vocabulary capstone for ch95 and ch98 (near the top). It is the one point in the inductive architecture where the chain intentionally loops back to the beginning — the glossary defines the language in which all the code is written.

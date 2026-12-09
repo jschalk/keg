@@ -48,8 +48,7 @@ def test_get_nabu_config_dict_ReturnsObj():
     assert nabu_config
     nabu_config_dimens = set(nabu_config.keys())
     assert kw.nabu_timenum in nabu_config_dimens
-    assert set(nabu_config.keys()) == {kw.nabu_timenum}
-
+    assert set(nabu_config.keys()) == {kw.nabu_timenum, kw.nabu_fundnum}
     tash_config_dict = get_tash_config_dict()
     expected_nabu_config_keys = {
         tash_config_key.replace(kw.tash, kw.nabu)
@@ -62,13 +61,15 @@ def test_get_nabu_config_dict_ReturnsObj():
 def _validate_nabu_config(nabu_config: dict):
     tash_config_dict = get_tash_config_dict()
     x_possible_args = {}
+    expected_nabu_jkeys = {kw.iux_time, kw.moment_rope, kw.speech_audie, "iux_fund"}
+
     # for every tash_format file there exists a unique tash_number with leading zeros to make 5 digits
     for x_dimen, nabu_dimen_dict in nabu_config.items():
         # check dimen_dict
         assert nabu_dimen_dict.get(kw.jkeys) is not None
         nabu_dimen_jkeys = set(nabu_dimen_dict.get(kw.jkeys).keys())
         print(f"{nabu_dimen_jkeys=}")
-        assert nabu_dimen_jkeys == {kw.iux_time, kw.moment_rope, kw.song_audie}
+        assert nabu_dimen_jkeys.issubset(expected_nabu_jkeys)
 
         assert nabu_dimen_dict.get(kw.jvalues) is not None
         assert nabu_dimen_dict.get("affected_semantic_types") is not None
@@ -126,7 +127,7 @@ def test_get_nabu_dimens_ReturnsObj():
 
     # THEN
     assert kw.nabu_timenum in nabu_config_dimens
-    assert len(nabu_config_dimens) == 1
+    assert len(nabu_config_dimens) == 2
     gen_nabu_dimens = set(get_nabu_config_dict().keys())
     assert gen_nabu_dimens == get_nabu_dimens()
 

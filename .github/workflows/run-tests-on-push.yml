@@ -30,6 +30,7 @@ jobs:
           python -m pip install compact_json
           python -m pip install sqlglot
           python -m pip install drawsvg
+          python -m pip install Pillow
       - name: Debug config
         run: |
           pwd

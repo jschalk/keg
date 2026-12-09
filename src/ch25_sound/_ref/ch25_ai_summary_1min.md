@@ -40,12 +40,12 @@ Ontology note:
 2. `insert_sound_raw_selects_into_sound_agg_tables` — copies error-free rows from `s_raw` into `s_agg`, deduplicating afterward.
 
 **Translation pipeline** (`etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables`):
-This is the most complex function in ch25. It processes the four translation dimensions (`trlname`, `trltitl`, `trllabe`, `trlrope`) plus the shared `trlcore` (which holds `otx_knot`, `inx_knot`, `unknown_str` per face) through their own `s_raw → s_agg → s_vld` cycle:
-1. Aggregates all four jargon dimensions' `s_agg` rows into a unified `trlcore_s_raw` table.
-2. Flags inconsistencies (same `spark_face` with conflicting `otx_knot`/`inx_knot`) in `trlcore_s_raw`.
-3. Promotes consistent rows to `trlcore_s_agg` (MAX aggregation on knot/unknown columns per face).
-4. Promotes to `trlcore_s_vld`, filtering on valid knot/unknown_str values.
-5. Fills in `trlcore_s_vld` entries for any `spark_face` that appears in moment/person sound-agg tables but has no explicit translation core — assigning default knot and unknown values.
+This is the most complex function in ch25. It processes the four translation dimensions (`jrnname`, `jrntitl`, `jrnlabe`, `jrnrope`) plus the shared `jrncore` (which holds `otx_knot`, `inx_knot`, `unknown_str` per face) through their own `s_raw → s_agg → s_vld` cycle:
+1. Aggregates all four jargon dimensions' `s_agg` rows into a unified `jrncore_s_raw` table.
+2. Flags inconsistencies (same `spark_face` with conflicting `otx_knot`/`inx_knot`) in `jrncore_s_raw`.
+3. Promotes consistent rows to `jrncore_s_agg` (MAX aggregation on knot/unknown columns per face).
+4. Promotes to `jrncore_s_vld`, filtering on valid knot/unknown_str values.
+5. Fills in `jrncore_s_vld` entries for any `spark_face` that appears in moment/person sound-agg tables but has no explicit translation core — assigning default knot and unknown values.
 6. Runs knot-error checks on each translation dimension's `s_agg` table — flagging rows where the `otx` value contains the knot character (which would make it an invalid label/name).
 7. Promotes valid rows from each jargon `s_agg` to `s_vld`.
 

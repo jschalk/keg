@@ -39,17 +39,17 @@ VALUES
 """
     cursor0.execute(insert_spark_face_only_sqlstr)
 
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    print(f"{trlname_s_vld_tablename=}")
-    insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename} 
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    print(f"{jrnname_s_vld_tablename=}")
+    insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename} 
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
     ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
     spark_face_inx_count_sql = f"SELECT COUNT(*) FROM {prnawar_h_raw_put_tablename} WHERE {kw.spark_face}_inx IS NOT NULL"
     assert cursor0.execute(spark_face_inx_count_sql).fetchone()[0] == 0
@@ -101,17 +101,17 @@ VALUES
 ;
 """
     cursor0.execute(insert_spark_face_only_sqlstr)
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    print(f"{trlname_s_vld_tablename=}")
-    insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    print(f"{jrnname_s_vld_tablename=}")
+    insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
   ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
     spark_face_inx_count_sql = f"SELECT COUNT(*) FROM {prnawar_h_raw_put_tablename} WHERE {kw.spark_face}_inx IS NOT NULL"
     assert cursor0.execute(spark_face_inx_count_sql).fetchone()[0] == 0
@@ -173,10 +173,10 @@ VALUES
 """
     cursor0.execute(insert_spark_face_only_sqlstr)
 
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    print(f"{trlname_s_vld_tablename=}")
-    insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    print(f"{jrnname_s_vld_tablename=}")
+    insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
   ({spark1}, '{bob_otx}', '{bob_otx}', '{bob_inx0}')
@@ -186,7 +186,7 @@ VALUES
 , ({spark8}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
     spark_face_inx_count_sql = f"SELECT COUNT(*) FROM {prnawar_h_raw_put_tablename} WHERE {kw.spark_face}_inx IS NOT NULL"
     assert cursor0.execute(spark_face_inx_count_sql).fetchone()[0] == 0
@@ -229,9 +229,9 @@ def test_create_update_heard_raw_empty_inx_col_sqlstr_UpdatesTable_Scenario0_Emp
     spark7 = 7
 
     create_sound_and_heard_tables(cursor0)
-    trlname_s_vld_tablename = prime_tbl(kw.jargon_name, kw.s_vld)
-    print(f"{trlname_s_vld_tablename=}")
-    print(f"{get_table_columns(cursor0, trlname_s_vld_tablename)=}")
+    jrnname_s_vld_tablename = prime_tbl(kw.jargon_name, kw.s_vld)
+    print(f"{jrnname_s_vld_tablename=}")
+    print(f"{get_table_columns(cursor0, jrnname_s_vld_tablename)=}")
 
     prnawar_dimen = kw.person_plan_awardunit
     prnawar_h_raw_put_tablename = prime_tbl(prnawar_dimen, kw.h_raw, "put")
@@ -306,10 +306,10 @@ VALUES
 """
     cursor0.execute(insert_spark_face_only_sqlstr)
 
-    trlname_dimen = kw.jargon_name
-    trlname_s_vld_tablename = prime_tbl(trlname_dimen, kw.s_vld)
-    print(f"{trlname_s_vld_tablename=}")
-    insert_trlname_sqlstr = f"""INSERT INTO {trlname_s_vld_tablename}
+    jrnname_dimen = kw.jargon_name
+    jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
+    print(f"{jrnname_s_vld_tablename=}")
+    insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
 ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
 VALUES
     ({spark1}, '{bob_otx}', '{bob_otx}', '{bob_inx0}')
@@ -319,7 +319,7 @@ VALUES
 , ({spark8}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
 ;
 """
-    cursor0.execute(insert_trlname_sqlstr)
+    cursor0.execute(insert_jrnname_sqlstr)
 
     spark_face_inx_count_sql = f"SELECT COUNT(*) FROM {prnawar_h_raw_put_tablename} WHERE {kw.spark_face}_inx IS NOT NULL"
     assert cursor0.execute(spark_face_inx_count_sql).fetchone()[0] == 0

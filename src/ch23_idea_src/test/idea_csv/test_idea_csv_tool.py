@@ -43,10 +43,10 @@ def test_get_dimen_minimum_idea_types_ReturnsObj():
     # THEN
     expected_set = set()
     for x_dimen, x_brick_type in get_dimen_minimum_put_brick_names().items():
-        print(f"put {x_dimen} ii{str(x_brick_type)[2:7]}")
+        # print(f"put {x_dimen} ii{str(x_brick_type)[2:7]}")
         expected_set.add(f"ii{x_brick_type[2:7]}")
     for x_dimen, x_brick_type in get_dimen_minimum_del_brick_names().items():
-        print(f"del {x_dimen} ii{str(x_brick_type)[2:7]}")
+        # print(f"del {x_dimen} ii{str(x_brick_type)[2:7]}")
         expected_set.add(f"ii{x_brick_type[2:7]}")
     expected_list = sorted(expected_set, key=lambda s: int(s[2:]))
     # for e_brick_type in expected_list:
@@ -147,7 +147,7 @@ def test_create_init_idea_csv_strs_ReturnsObj_Scenario0_EmptyMomentUnit(
     assert x_ideas.get("ii00143") == f"{face_spark_str}{expected_ii00143_csv}"
     assert x_ideas.get("ii00144") == f"{face_spark_str}{expected_ii00144_csv}"
     assert x_ideas.get("ii00145") == f"{face_spark_str}{expected_ii00145_csv}"
-    assert len(x_ideas) == 32
+    assert len(x_ideas) == 33
 
 
 def test_add_momentunit_to_idea_csv_strs_ReturnsObj_Scenario0_OneMomentUnit(
@@ -281,7 +281,7 @@ def test_add_momentunits_to_idea_csv_strs_ReturnsObj_Scenario1_TwoMomentUnits(
     expected_ii00104_csv = expected_ii00104_csv.replace(J45_ROPE, f",,{J45_ROPE}")
     expected_ii00105_csv = expected_ii00105_csv.replace(J45_ROPE, f",,{J45_ROPE}")
 
-    assert len(x_ideas) == 32
+    assert len(x_ideas) == 33
     generated_ii00100_csv = x_ideas.get("ii00100")
     generated_ii00101_csv = x_ideas.get("ii00101")
     generated_ii00102_csv = x_ideas.get("ii00102")

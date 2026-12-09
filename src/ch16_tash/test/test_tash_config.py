@@ -30,7 +30,7 @@ def test_get_tash_config_dict_ReturnsObj():
     tash_config_dimens = set(tash_config.keys())
     assert kw.tash_timenum in tash_config_dimens
     # assert "tash_fundnum" in tash_config_dimens
-    assert len(tash_config) == 1
+    assert len(tash_config) == 2
 
     _validate_tash_config(tash_config)
 
@@ -74,8 +74,8 @@ def test_get_tash_dimens_ReturnsObj():
     tash_config_dimens = get_tash_dimens()
 
     # THEN
-    assert kw.tash_timenum in tash_config_dimens
-    assert len(tash_config_dimens) == 1
+    assert kw.tash_timenum, kw.tash_fundnum in tash_config_dimens
+    assert len(tash_config_dimens) == 2
     gen_tash_dimens = set(get_tash_config_dict().keys())
     assert gen_tash_dimens == get_tash_dimens()
 

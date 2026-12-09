@@ -16,15 +16,24 @@ def get_nabu_config_dict() -> dict[str,]:
 
 
 def get_nabu_dimens() -> set:
-    return {"nabu_timenum"}
+    return {"nabu_timenum", "nabu_fundnum"}
 
 
 def get_nabu_args() -> set:
-    return {"iux_time", "aux_time", "moment_rope", "song_audie"}
+    return {
+        "iux_fund",
+        "aux_fund",
+        "iux_time",
+        "aux_time",
+        "moment_rope",
+        "speech_audie",
+    }
 
 
 def get_nabuable_args() -> set:
     return {
+        'amount',
+        'quota',
         "bud_time",
         "fact_lower",
         "fact_upper",

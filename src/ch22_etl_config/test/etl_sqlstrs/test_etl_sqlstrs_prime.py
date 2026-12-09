@@ -41,7 +41,7 @@ from ch99_glossary.ch_keyword import Ch22Keywords as kw
 from sqlite3 import Cursor
 
 
-def test_get_prime_create_table_sqlstrs_ReturnsObj():
+def test_get_prime_create_table_sqlstrs_ReturnsObj_HasAllsqlstrs():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH / WHEN
     create_table_sqlstrs = get_prime_create_table_sqlstrs()
@@ -70,10 +70,10 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj():
                 expected_sql_refs,
                 expected_sqlstrs_dict,
             )
-    for trlcore_stage_type in {kw.s_raw, "s_agg", kw.s_vld}:
+    for jrncore_stage_type in {kw.s_raw, "s_agg", kw.s_vld}:
         add_dimen_to_agg_variables(
             x_dimen="jargon_core",
-            stage_type=trlcore_stage_type,
+            stage_type=jrncore_stage_type,
             x_put_del=None,
             expected_tablenames=expected_tablenames,
             expected_var_refs=expected_var_refs,
@@ -81,12 +81,14 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj():
             expected_sqlstrs_dict=expected_sqlstrs_dict,
         )
     # print("################################################################")
-    # for expected_sql_ref in sorted(expected_sql_refs):
-    #     print(expected_sql_ref)
-    # print("")
+    for expected_var_ref in sorted(expected_var_refs):
+        print(f"{expected_var_ref}")
+    # for x_key in sorted(expected_sql_refs):
+    #     print(f"{x_key}")
 
     assert prime_tablenames == expected_tablenames
-    for expected_sql_ref, expected_sqlstr in expected_sqlstrs_dict.items():
+    for expected_sql_ref in sorted(expected_sqlstrs_dict.keys()):
+        expected_sqlstr = expected_sqlstrs_dict.get(expected_sql_ref)
         gen_sqlstr = create_table_sqlstrs.get(expected_sql_ref)
         if gen_sqlstr != expected_sqlstr:
             print(f"{expected_sql_ref=}")
@@ -94,17 +96,6 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj():
         # print(f"{expected_sql_ref=}")
         assert gen_sqlstr == expected_sqlstr
     assert create_table_sqlstrs == expected_sqlstrs_dict
-
-    # jargon_dimens_config = get_brick_config_dict({kw.jargon})
-    # for x_dimen in jargon_dimens_config:
-    #     s_vld_tablename = prime_tbl(abbv7(x_dimen), kw.s_vld)
-    #     expected_s_vld_sqlstr = create_prime_table_sqlstr(x_dimen, kw.s_vld)
-
-    #     abbv7 = abbv7(x_dimen)
-    #     print(f'CREATE_{abbv7.upper()}_SOUND_VLD_SQLSTR= """{expected_s_vld_sqlstr}"""')
-
-    #     # print(f'"{s_raw_tablename}": CREATE_{abbv7.upper()}_SOUND_RAW_SQLSTR,')
-    #     assert expected_s_raw_sqlstr == create_table_sqlstrs.get(s_raw_tablename)
 
 
 def add_dimen_to_agg_variables(
@@ -121,13 +112,12 @@ def add_dimen_to_agg_variables(
     table_sql = create_prime_table_sqlstr(x_dimen, stage_type, x_put_del)
     stage_types_config = get_etl_stage_types_config_dict()
 
-    if x_put_del:
-        abbv5_stages = set(stage_types_config.keys())
-        for abbv5_stage in abbv5_stages:
-            if stage_type.startswith(abbv5_stage):
-                abbv5_dict = stage_types_config.get(abbv5_stage)
-                abbv9_stage = abbv5_dict.get("abbv9")
-                stage_type = stage_type.replace(abbv5_stage, abbv9_stage)
+    abbv5_stages = set(stage_types_config.keys())
+    for abbv5_stage in abbv5_stages:
+        if stage_type.startswith(abbv5_stage):
+            abbv5_dict = stage_types_config.get(abbv5_stage)
+            abbv9_stage = abbv5_dict.get("abbv9")
+            stage_type = stage_type.replace(abbv5_stage, abbv9_stage)
 
     if x_put_del == "put":
         global_variable_ref = f"CREATE_{abbv7.upper()}_PUT_{stage_type.upper()}_SQLSTR"
@@ -135,10 +125,6 @@ def add_dimen_to_agg_variables(
         global_variable_ref = f"CREATE_{abbv7.upper()}_DEL_{stage_type.upper()}_SQLSTR"
     else:
         global_variable_ref = f"CREATE_{abbv7.upper()}_{stage_type.upper()}_SQLSTR"
-    # # print(f""""{tablename}": {global_variable_ref},""")
-    # print("")
-    # print()
-    # print(f'{global_variable_ref}= """{table_sql}"""')
     expected_tablenames.add(tablename)
     expected_var_refs.add(f""""{tablename}": {global_variable_ref},""")
     expected_sql_refs.add(f'{global_variable_ref} = """{table_sql}"""')
@@ -221,13 +207,13 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     prnfact_del_s_vld_table = prime_tbl(kw.prnfact, kw.s_vld, del_str)
     momentunit_s_agg_table = prime_tbl(kw.momentunit, "s_agg")
     momentunit_s_vld_table = prime_tbl(kw.momentunit, kw.s_vld)
-    trltitl_s_agg_table = prime_tbl(kw.trltitl, "s_agg")
+    jrntitl_s_agg_table = prime_tbl(kw.jrntitl, "s_agg")
     mmthour_h_vld_table = prime_tbl(kw.mmthour, kw.h_vld)
     tshtime_s_raw_table = prime_tbl(kw.tshtime, kw.s_raw)
-    trltitl_s_raw_table = prime_tbl(kw.trltitl, kw.s_raw)
-    trlcore_s_raw_table = prime_tbl(kw.trlcore, kw.s_raw)
-    trlcore_s_agg_table = prime_tbl(kw.trlcore, "s_agg")
-    trlcore_s_vld_table = prime_tbl(kw.trlcore, kw.s_vld)
+    jrntitl_s_raw_table = prime_tbl(kw.jrntitl, kw.s_raw)
+    jrncore_s_raw_table = prime_tbl(kw.jrncore, kw.s_raw)
+    jrncore_s_agg_table = prime_tbl(kw.jrncore, "s_agg")
+    jrncore_s_vld_table = prime_tbl(kw.jrncore, kw.s_vld)
 
     assert not db_table_exists(cursor0, prnunit_put_s_agg_table)
     assert not db_table_exists(cursor0, prncont_put_s_agg_table)
@@ -236,13 +222,13 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     assert not db_table_exists(cursor0, prnfact_del_s_vld_table)
     assert not db_table_exists(cursor0, momentunit_s_agg_table)
     assert not db_table_exists(cursor0, momentunit_s_vld_table)
-    assert not db_table_exists(cursor0, trltitl_s_agg_table)
+    assert not db_table_exists(cursor0, jrntitl_s_agg_table)
     assert not db_table_exists(cursor0, mmthour_h_vld_table)
     assert not db_table_exists(cursor0, tshtime_s_raw_table)
-    assert not db_table_exists(cursor0, trltitl_s_raw_table)
-    assert not db_table_exists(cursor0, trlcore_s_raw_table)
-    assert not db_table_exists(cursor0, trlcore_s_agg_table)
-    assert not db_table_exists(cursor0, trlcore_s_vld_table)
+    assert not db_table_exists(cursor0, jrntitl_s_raw_table)
+    assert not db_table_exists(cursor0, jrncore_s_raw_table)
+    assert not db_table_exists(cursor0, jrncore_s_agg_table)
+    assert not db_table_exists(cursor0, jrncore_s_vld_table)
 
     # WHEN
     create_sound_and_heard_tables(cursor0)
@@ -261,14 +247,14 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     assert db_table_exists(cursor0, prnfact_del_s_vld_table)
     assert db_table_exists(cursor0, momentunit_s_agg_table)
     assert db_table_exists(cursor0, momentunit_s_vld_table)
-    assert db_table_exists(cursor0, trltitl_s_agg_table)
+    assert db_table_exists(cursor0, jrntitl_s_agg_table)
     assert db_table_exists(cursor0, mmthour_h_vld_table)
     assert db_table_exists(cursor0, tshtime_s_raw_table)
-    assert db_table_exists(cursor0, trltitl_s_raw_table)
-    assert db_table_exists(cursor0, trlcore_s_raw_table)
-    assert db_table_exists(cursor0, trlcore_s_agg_table)
-    assert db_table_exists(cursor0, trlcore_s_vld_table)
-    assert len(get_db_tables(cursor0)) == 182
+    assert db_table_exists(cursor0, jrntitl_s_raw_table)
+    assert db_table_exists(cursor0, jrncore_s_raw_table)
+    assert db_table_exists(cursor0, jrncore_s_agg_table)
+    assert db_table_exists(cursor0, jrncore_s_vld_table)
+    assert len(get_db_tables(cursor0)) == 187
 
 
 def test_create_prime_db_table_CreatesSingleTable(cursor0: Cursor):
@@ -681,7 +667,7 @@ def test_create_insert_into_jargon_core_raw_sqlstr_ReturnsObj():
 
     # THEN
     jargon_s_agg_tablename = prime_tbl(dimen, "s_agg")
-    jargon_core_s_raw_tablename = prime_tbl("TRLCORE", kw.s_raw)
+    jargon_core_s_raw_tablename = prime_tbl("JRNCORE", kw.s_raw)
     expected_sqlstr = f"""INSERT INTO {jargon_core_s_raw_tablename} (source_dimen, spark_face, otx_knot, inx_knot, unknown_str)
 SELECT '{jargon_s_agg_tablename}', spark_face, otx_knot, inx_knot, unknown_str
 FROM {jargon_s_agg_tablename}
@@ -702,9 +688,9 @@ def test_create_insert_jargon_core_agg_into_vld_sqlstr_ReturnsObj():
     )
 
     # THEN
-    trlcore_dimen = "TRLCORE"
-    jargon_core_s_agg_tablename = prime_tbl(trlcore_dimen, "s_agg")
-    jargon_core_s_vld_tablename = prime_tbl(trlcore_dimen, kw.s_vld)
+    jrncore_dimen = "JRNCORE"
+    jargon_core_s_agg_tablename = prime_tbl(jrncore_dimen, "s_agg")
+    jargon_core_s_vld_tablename = prime_tbl(jrncore_dimen, kw.s_vld)
     expected_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT
   spark_face
@@ -730,8 +716,8 @@ def test_create_insert_missing_spark_face_into_jargon_core_vld_sqlstr_ReturnsObj
     )
 
     # THEN
-    trlcore_dimen = "TRLCORE"
-    jargon_core_s_vld_tablename = prime_tbl(trlcore_dimen, kw.s_vld)
+    jrncore_dimen = "JRNCORE"
+    jargon_core_s_vld_tablename = prime_tbl(jrncore_dimen, kw.s_vld)
     expected_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT
   {prncont_s_agg_tablename}.spark_face

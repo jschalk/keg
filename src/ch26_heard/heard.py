@@ -28,7 +28,7 @@ from ch22_etl_config.etl_sqlstr import (
     get_insert_into_heard_raw_sqlstrs,
     get_moment_heard_select1_sqlstrs,
     get_person_heard_vld_tablenames,
-    update_heard_agg_timenum_columns,
+    update_heard_agg_tashable_columns,
 )
 from copy import copy as copy_copy
 from sqlite3 import Connection as sqlite3_Connection, Cursor as sqlite3_Cursor
@@ -89,7 +89,7 @@ def etl_heard_raw_tables_to_heard_agg_tables(cursor: sqlite3_Cursor):
     for h_agg_tablename, insert_h_agg_sqlstr in get_insert_heard_agg_sqlstrs().items():
         cursor.execute(insert_h_agg_sqlstr)
         delete_all_duplicate_rows(cursor, h_agg_tablename, exclude_postfix="_inx")
-    update_heard_agg_timenum_columns(cursor)
+    update_heard_agg_tashable_columns(cursor)
 
 
 def etl_heard_agg_tables_to_heard_vld_tables(cursor: sqlite3_Cursor):
@@ -262,7 +262,7 @@ def etl_heard_vld_tables_to_mind_moment_jsons(
         save_json(moment_json_path, None, moment_dict)
 
 
-def etl_heard_raw_tables_to_lego_moment_ote1_agg(conn_or_cursor: sqlite3_Connection):
+def etl_heard_raw_tables_to_gold_moment_ote1_agg(conn_or_cursor: sqlite3_Connection):
     """Create Database Table that holds all spark_num to bud_time pairs. Include moment_rope and person_name"""
     conn_or_cursor.execute(CREATE_MOMENT_OTE1_AGG_SQLSTR)
     conn_or_cursor.execute(INSERT_MOMENT_OTE1_AGG_FROM_HEARD_SQLSTR)
@@ -289,10 +289,10 @@ def etl_moment_ote1_agg_table_to_moment_ote1_agg_csvs(
     save_to_split_csvs(conn_or_cursor, "moment_ote1_agg", ["moment_rope"], moments_dir)
 
 
-def etl_heard_vld_to_lego_spark_person_csvs(
+def etl_heard_vld_to_gold_spark_person_csvs(
     conn_or_cursor: sqlite3_Connection, moment_mstr_dir: str
 ):
-    """consider getting rid of this step and having downstream lego_spark_person_csvs users go to database
+    """consider getting rid of this step and having downstream gold_spark_person_csvs users go to database
     would fix save to split csv issue that's annoying
     One reason file architecture is used instead of database is because it scales well and
     demonstrates how and where domains of data exist. However because of the difficulties in

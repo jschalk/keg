@@ -13,7 +13,7 @@ To integrate your CLI logic, replace the `create_today_punchs()` call inside
 
 from ch00_py.file_toolbox import create_path, delete_dir, open_file, set_dir
 from ch21_brick.brick_db_tool import prettify_excel_files
-from ch30_idea_dst.lego_db2df import create_lego0002_file
+from ch30_idea_dst.gold_db2df import create_gold0002_file
 from ch32_world.world import create_today_punchs
 from ch90_puncher_app.puncher_tool import (
     fill_spark_face_in_directory,
@@ -1217,8 +1217,8 @@ class ETLApp(tk_Tk):
             ideas_src_dir=self._i_src_dir.get(),
         )
         world_dir = create_path(self._worlds_dir.get(), self._world_name.get())
-        create_lego0002_file(world_dir, self._output.get(), person_name=me_person)
-        create_lego0002_file(world_dir, self._output.get(), person_name=you_person)
+        create_gold0002_file(world_dir, self._output.get(), person_name=me_person)
+        create_gold0002_file(world_dir, self._output.get(), person_name=you_person)
         self._status.set("✔  Pipeline completed successfully.")
         self._populate_viewer(persons_punchs)
         prettify_excel_files(self._i_src_dir.get())

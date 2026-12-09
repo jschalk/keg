@@ -1,6 +1,6 @@
 from ch00_py.file_toolbox import create_path, get_level1_dirs, open_json
 from ch01_keyword.chapter_desc_main import get_chapter_desc_str_number
-from ch97_docs_builder.doc_builder import get_chapter_desc_prefix
+from ch95_docs_builder.doc_builder import get_chapter_desc_prefix
 from ch98_linter.style import (
     get_chapter_descs,
     get_python_files_with_flag,
@@ -37,15 +37,21 @@ def test_Chapters_test_TestsInCorrectDirStructure():
                 assert level1_dir == test_str
 
 
-# TODO add code test that no file has "from src."
-
-
 def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH
-    not_allowed_strs = {"print", "assert", "ESTABLISH"}
+    not_allowed_strs = {
+        "print",
+        "assert",
+        "ESTABLISH",
+        "# THEN",
+        "def test_",
+        "from src.",
+    }
+    # style.py should not be in the excluded_files list
     excluded_files = {
         "puncher_app.py",
+        "glossary_definition.py",
         "ch_create_script.py",
         "ch_move_tool.py",
         "ch_move_single_script.py",
@@ -67,10 +73,27 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
                 print_str_in_py_file_bool = False
                 for not_allowed_str in not_allowed_strs:
                     print_str_in_py_file_bool = not_allowed_str in py_file_str
-                if print_str_in_py_file_bool:
-                    print(f"{not_allowed_str=} {py_file=}")
-                assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has not_allowed_strs str"
-                assert not print_str_in_py_file_bool, assertion_fail_str
+                    assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has {not_allowed_str=}"
+                    assert not print_str_in_py_file_bool, assertion_fail_str
+
+
+def test_Chapters_ScriptPythonFilesHaveInstructions():
+    # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
+    # ESTABLISH / WHEN / THEN
+    for chapter_desc, chapter_dir in get_chapter_descs().items():
+        py_files = [f for f in os_listdir(chapter_dir) if f.endswith("_script.py")]
+        for py_filename in py_files:
+            py_file_path = create_path(chapter_dir, py_filename)
+            py_file_str = open(py_file_path, encoding="utf-8").read()
+            expected_str = f"""# HOW TO USE:
+# Open up CMD, change directory to repo
+# $env:PYTHONPATH = "src"
+# python -m ch97_utility.{py_filename.replace(".py", "")}
+"""
+            print(f"{py_file_path=}")
+            assert expected_str in py_file_str, f"missing from {py_file_path}"
+            # assertion_fail_str = f"Chapter {chapter_desc} file {py_file_path} has {not_allowed_str=}"
+            # assert not print_str_in_py_file_bool, assertion_fail_str
 
 
 def test_Chapters_NonTestFilesDoNotHaveStringFunctionsImports():
@@ -169,7 +192,6 @@ def test_Chapters_ReferenceDir_ref_ExistsForEveryChapter_Scenario0():
         assert chapter_ref_ch_int == chapter_desc_ch_int, assertion_fail_str
 
 
-# TODO create special test that on --rebuild_docs deletes empty chapters
 def test_Chapters_DoNotHaveEmptyDirectories():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH

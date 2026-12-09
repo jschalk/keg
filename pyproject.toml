@@ -9,6 +9,7 @@ dependencies = [
   "flask",
   "flask_cors",
   "pandas",
+  "Pillow",
   "plotly",
   "openpyxl",
   "sqlglot",

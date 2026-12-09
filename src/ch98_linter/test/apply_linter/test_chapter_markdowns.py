@@ -4,7 +4,7 @@ from ch40_article.article_toolbox import (
     get_articleunit_from_file,
     get_default_article_snippets_order,
 )
-from ch97_docs_builder._ref.ch97_path import create_chapter_ref_path
+from ch95_docs_builder._ref.ch95_path import create_chapter_ref_path
 from ch99_glossary.ch_keyword import Ch98Keywords as kw
 from collections import defaultdict
 from pathlib import Path
