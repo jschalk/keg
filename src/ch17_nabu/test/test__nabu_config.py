@@ -61,7 +61,7 @@ def test_get_nabu_config_dict_ReturnsObj():
 def _validate_nabu_config(nabu_config: dict):
     tash_config_dict = get_tash_config_dict()
     x_possible_args = {}
-    expected_nabu_jkeys = {kw.iux_time, kw.moment_rope, kw.song_audie, "iux_fund"}
+    expected_nabu_jkeys = {kw.iux_time, kw.moment_rope, kw.speech_audie, "iux_fund"}
 
     # for every tash_format file there exists a unique tash_number with leading zeros to make 5 digits
     for x_dimen, nabu_dimen_dict in nabu_config.items():

@@ -20,7 +20,14 @@ def get_nabu_dimens() -> set:
 
 
 def get_nabu_args() -> set:
-    return {"iux_fund", "aux_fund", "iux_time", "aux_time", "moment_rope", "song_audie"}
+    return {
+        "iux_fund",
+        "aux_fund",
+        "iux_time",
+        "aux_time",
+        "moment_rope",
+        "speech_audie",
+    }
 
 
 def get_nabuable_args() -> set:

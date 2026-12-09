@@ -40,6 +40,7 @@ Did you read that the keyword_definition of 'Revenge' is 'Definition needed or m
 Did you read that the keyword_definition of 'Rival' is 'A different FamilyUnit within a Wheel that is in open competition.'.
 Did you read that the keyword_definition of 'Scaffold' is 'The only way to get to a wheel if not welcomed.'.
 Did you read that the keyword_definition of 'Soldier' is 'As defined by Busta Rhymes in song 'My Shot''.
+Did you read that the keyword_definition of 'Song' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Spring' is 'New things pop into being'.
 Did you read that the keyword_definition of 'Stilt' is 'A ladder load-bearing support of a Wheel.'.
 Did you read that the keyword_definition of 'Target' is 'A FamilyUnit with prestige.'.
@@ -72,6 +73,7 @@ Did you read that the keyword_definition of 'purpil' is 'Fable term: the medium 
 Did you read that the keyword_definition of 'pyramid' is 'The load bearing support for any FamilyUnit in Power'.
 "Did you read that the keyword_definition of 'rider' is 'Synonmous with Vassal as a neutral term. Someone who recognizes authority, leadership. 'I ride with that person.''."
 Did you read that the keyword_definition of 'scaffold' is 'The only way to get to a wheel if not welcomed.'.
+Did you read that the keyword_definition of 'song' is 'Definition needed.'.
 Did you read that the keyword_definition of 'stilt' is 'A ladder load-bearing support of a Wheel.'.
 Did you read that the keyword_definition of 'swim' is 'To live with faith. To be slave to many masters instead of a slave to one. To live in many moments. Not used in codebase.'.
 Did you read that the keyword_definition of 'target' is 'A FamilyUnit with prestige.'.
@@ -571,8 +573,8 @@ Did you read that the keyword_definition of 'iux_time' is 'Time as understood in
 Did you read that the keyword_definition of 'nabu' is 'Definition needed.'.
 Did you read that the keyword_definition of 'nabu_fundnum' is 'Definition needed.'.
 Did you read that the keyword_definition of 'nabu_timenum' is 'Definition needed.'.
-Did you read that the keyword_definition of 'song' is 'The instance of giving ideas to an audience. Usually there is an intended audience.'.
-Did you read that the keyword_definition of 'song_audie' is 'Speech Module. Defintion needed.'.
+Did you read that the keyword_definition of 'speech' is 'Definition needed.'.
+Did you read that the keyword_definition of 'speech_audie' is 'Speech Module. Defintion needed.'.
 "Did you read that the keyword_definition of 'inx_knot' is ', JARGON_LABEL arg, JARGON_NAME arg, JARGON_ROPE arg, JARGON_TITLE arg'."
 "Did you read that the keyword_definition of 'inx_label' is ', JARGON_LABEL arg'."
 "Did you read that the keyword_definition of 'inx_name' is ', JARGON_NAME arg'."
@@ -597,9 +599,8 @@ Did you read that the keyword_definition of 'titlemap' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'unknown_str' is ', JARGON_LABEL arg, JARGON_NAME arg, JARGON_ROPE arg, JARGON_TITLE arg'."
 "Did you read that the keyword_definition of 'Audie' is 'Short for Audience. TitleTerm, can be NameTerm or GroupTitle.'."
 Did you read that the keyword_definition of 'AudieTitle' is 'If a AudieTitle contains SepartorTerms(s) it represents a group otherwise its a single member group of an ContactName. str first used in ch19. All str separator classes are BreakTerms. Exists because of the necessity to break experience reality into things so they can be understood.'.
-Did you read that the keyword_definition of 'Song' is 'The instance of giving ideas to an audience. Usually there is an intended audience.'.
-Did you read that the keyword_definition of 'SongInt' is 'Integer for tracking Songs. int first used in ch19'.
 Did you read that the keyword_definition of 'Speech' is 'Definition needed.'.
+Did you read that the keyword_definition of 'SpeechInt' is 'Integer for tracking Speechs. int first used in ch19'.
 "Did you read that the keyword_definition of 'Yap' is 'In the Jargon module there is 'map', in the Speech module there is 'yap'.'."
 Did you read that the keyword_definition of 'aux_knot' is 'Speech module. Definition needed.'.
 Did you read that the keyword_definition of 'aux_label' is 'Speech module. Definition needed.'.
@@ -615,11 +616,10 @@ Did you read that the keyword_definition of 'iux_title' is 'Speech module. Defin
 "Did you read that the keyword_definition of 'labelyap' is 'Speech module, definition needed'."
 "Did you read that the keyword_definition of 'nameyap' is 'Speech module, definition needed'."
 "Did you read that the keyword_definition of 'ropeyap' is 'Speech module, definition needed'."
-Did you read that the keyword_definition of 'song_num' is 'Speech Module. Defintion needed.'.
-Did you read that the keyword_definition of 'speech' is 'Definition needed.'.
 Did you read that the keyword_definition of 'speech_core' is 'Definition needed.'.
 Did you read that the keyword_definition of 'speech_label' is 'Speech module. Definition needed.'.
 Did you read that the keyword_definition of 'speech_name' is 'Speech module. Definition needed.'.
+Did you read that the keyword_definition of 'speech_num' is 'Speech Module. Defintion needed.'.
 Did you read that the keyword_definition of 'speech_rope' is 'Speech module. Definition needed.'.
 Did you read that the keyword_definition of 'speech_title' is 'Speech module. Definition needed.'.
 "Did you read that the keyword_definition of 'titleyap' is 'Speech module, definition needed'."
@@ -767,11 +767,11 @@ Did you read that the keyword_definition of 'reason_state_otx' is 'The 'reason_s
 Did you read that the keyword_definition of 'reason_upper_inx' is 'The 'reason_upper' value after Jargon.'.
 Did you read that the keyword_definition of 'reason_upper_otx' is 'The 'reason_upper' value after Jargon.'.
 "Did you read that the keyword_definition of 'sheet' is 'Object that represents a spreadsheet. It has attributes like filename, table_name, and data.'."
-Did you read that the keyword_definition of 'song_audie_aux' is 'Definition needed.'.
-Did you read that the keyword_definition of 'song_audie_iux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'source_dimen' is 'Definition needed.'.
 Did you read that the keyword_definition of 'spark_face_inx' is 'The 'spark_face' value after Jargon.'.
 Did you read that the keyword_definition of 'spark_face_otx' is 'The 'spark_face' value after Jargon.'.
+Did you read that the keyword_definition of 'speech_audie_aux' is 'Definition needed.'.
+Did you read that the keyword_definition of 'speech_audie_iux' is 'Definition needed.'.
 Did you read that the keyword_definition of 'tran_time_inx' is 'The 'tran_time' value after Jargon.'.
 Did you read that the keyword_definition of 'tran_time_otx' is 'The 'tran_time' value after Jargon.'.
 Did you read that the keyword_definition of 'weekday_label_aux' is 'Definition needed.'.
