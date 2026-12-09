@@ -5,6 +5,8 @@ from ch01_keyword.chapter_desc_main import (
     get_chapter_descs,
 )
 from ch01_keyword.keyword_class_builder import (
+    create_src_keywords_src_path,
+    get_ch_int,
     get_chapter_descs,
     get_keywords_src_config,
     parse_valid_ch_str,
@@ -17,8 +19,13 @@ from ch95_docs_builder._ref.ch95_path import (
     create_chapter_ref_path,
     create_src_keywords_definitions_path,
 )
+from ch99_glossary.ch_keyword import ExampleStrs as exx
 from collections import defaultdict
 from pathlib import Path
+
+
+def get_python_keywords() -> set:
+    return {"self", "class", "assert", "import", "global", "yield", "break", "match"}
 
 
 def get_keywords_definitions() -> dict[str, dict]:
@@ -175,3 +182,20 @@ def get_focus_keyword_frequency(focus_keywords: set) -> dict[str, tuple[list, li
                         focus_keyword_frequency[keg_term] = term_current_and_allowed_chs
                     keyword_config["valid_ch"] = str(lone_ch)
     return focus_keyword_frequency
+
+
+def update_keywords_src_config_from_keyword_definitions():
+    keywords_definitions_dict = get_keywords_definitions()
+    check_keywords_src_dict = get_keywords_src_config()
+    keywords_definitions_set = set(keywords_definitions_dict.keys())
+    check_keywords_src_set = set(check_keywords_src_dict.keys())
+    src_keywords_src_path = create_src_keywords_src_path("src")
+    keywords_not_src = keywords_definitions_set.difference(check_keywords_src_set)
+    keywords_not_src.difference_update(get_python_keywords())
+    keywords_not_src.difference_update(set(exx.__dict__.keys()))
+
+    if keywords_not_src:
+        for x_keyword in keywords_not_src:
+            check_keywords_src_dict[x_keyword] = {"valid_ch": ""}
+        save_json(src_keywords_src_path, None, check_keywords_src_dict)
+        return f"keywords_definitions added to keywords_src '{keywords_not_src}'"

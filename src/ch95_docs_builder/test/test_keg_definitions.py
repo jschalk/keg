@@ -63,17 +63,15 @@ from ch95_docs_builder.glossary_definition import (
     get_chxx_ref_blurb,
     get_keywords_definitions,
     get_person_dimen_config,
+    get_python_keywords,
     save_keg_descriptions_json,
+    update_keywords_src_config_from_keyword_definitions,
 )
 from ch99_glossary.ch_keyword import Ch95Keywords as kw, ExampleStrs as exx
 from inspect import getdoc as inspect_getdoc
 
 
-def python_keywords() -> set:
-    return {"self", "class", "assert", "import", "global", "yield", "break", "match"}
-
-
-def test_SpecialUpdate_keywords_definitions_file():
+def test_SpecialUpdate_keywords_definitions_file(rebuild_docs):
     """special test that checks attributes of keywords_definitions.
     If any are incorrect. Rewrites them and asserts false"""
     # sourcery skip: no-conditionals-in-tests
@@ -94,16 +92,16 @@ def test_SpecialUpdate_keywords_definitions_file():
         keywords_definitions[chxx_prefix] = ch_blurb
 
     # Special action, test mutates keg_descriptions.json
-    save_keg_descriptions_json(kw.src, keywords_definitions)
+    if rebuild_docs:
+        print("Special action, test mutates keg_descriptions.json")
+        save_keg_descriptions_json(kw.src, keywords_definitions)
     # WHEN / THEN
     assert not chapter_changes_needed
-    # def test_get_keywords_definitions_ReturnsObj_CheckNoChapter_keywords():
-    # TODO change this so that if the keyword does not exist in keg_ it is added
 
 
-def test_get_keywords_definitions_ReturnsObj_Check_python_keywords():
+def test_get_keywords_definitions_ReturnsObj_Check_get_python_keywords():
     # ESTABLISH
-    python_keyword_args = python_keywords()
+    python_keyword_args = get_python_keywords()
     # print(f"{person_config_args.keys()=}")
 
     # WHEN
@@ -126,7 +124,6 @@ def test_get_keywords_definitions_ReturnsObj_Check_moment_ote1_agg():
 
 
 def test_get_keywords_definitions_ReturnsObj_CheckNoChapter_keywords():
-    # TODO change this so that if the keyword does not exist in keg_definitions it is added
     # sourcery skip: no-conditionals-in-tests
     # ESTABLISH / WHEN
     keywords_definitions = get_keywords_definitions()
@@ -134,16 +131,15 @@ def test_get_keywords_definitions_ReturnsObj_CheckNoChapter_keywords():
     chapter_descs = get_chapter_descs().keys()
     ch_ints = {get_ch_int(chapter_desc) for chapter_desc in chapter_descs}
     for keyword, kw_config in get_keywords_src_config().items():
-        assert keywords_definitions.get(
-            keyword
-        ), f"{keyword} missing from keywords_definitions"
+        assertion_failure1_str = f"{keyword} missing from keywords_definitions"
+        assert keywords_definitions.get(keyword), assertion_failure1_str
         assert kw.valid_ch in set(kw_config.keys()), keyword
         valid_chs = parse_valid_ch_str(ch_ints, kw_config.get(kw.valid_ch))
         config_description = keywords_definitions.get(keyword)
-        assertion_failure_str = f"{keyword} {valid_chs=} {config_description}"
+        assertion_failure0_str = f"{keyword} {valid_chs=} {config_description}"
         if valid_chs and keyword not in {"factory"}:
             used_str = "Not used in codebase."
-            assert used_str not in config_description, assertion_failure_str
+            assert used_str not in config_description, assertion_failure0_str
         # else:
         #     print(f"{keyword=}")
         #     assert used_str in config_description, assertion_failure_str
@@ -424,17 +420,21 @@ def test_get_keywords_definitions_ReturnsObj_HasAllExampleStrs():
         assert expected_str in keywords_definitions.get(example_key)
 
 
-def test_get_keywords_definitions_ReturnsObj_HasAllkeywords():
+def test_get_keywords_definitions_ReturnsObj_HasAllkeywords(rebuild_docs):
     # ESTABLISH / WHEN
     keywords_definitions = get_keywords_definitions()
 
     # THEN
+    if rebuild_docs:
+        changes_str = update_keywords_src_config_from_keyword_definitions()
+        assert not changes_str, changes_str
+
     assert keywords_definitions
     keywords_config = get_keywords_src_config()
 
     description_keywords = set(keywords_definitions.keys())
     expected_keg_keys = set(keywords_config.keys())
-    expected_keg_keys.update(python_keywords())
+    expected_keg_keys.update(get_python_keywords())
     missing_keywords_definitions = expected_keg_keys.difference(description_keywords)
     for missing_keyword_definition in sorted(missing_keywords_definitions):
         print(f""""{missing_keyword_definition}": "Definition needed.",""")

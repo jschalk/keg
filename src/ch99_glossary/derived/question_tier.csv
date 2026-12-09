@@ -32,6 +32,7 @@ Palm,10,
 Pump,10,
 Pyramid,10,
 Revenge,10,
+Reyes,10,
 Rider,10,
 Rival,10,
 Scaffold,10,
@@ -820,6 +821,7 @@ sound_vld,0,"22, 25, 32"
 tsh,0,"22, 26, 42"
 tshfund,0,"22, 26"
 tshtime,0,"22, 26"
+Emmanuel,0,"23, 41, 42, 43, 44, 45, 46, 90"
 fission,0,23
 idea_type,0,"23, 33"
 ii,0,"23, 30, 32, 33, 41, 42, 44, 90"

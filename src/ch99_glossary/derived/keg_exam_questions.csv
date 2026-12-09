@@ -36,6 +36,7 @@ Did you read that the keyword_definition of 'Oil' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Pump' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Pyramid' is 'The load bearing support for any FamilyUnit in Power'.
 Did you read that the keyword_definition of 'Revenge' is 'Definition needed or maybe not.'.
+Did you read that the keyword_definition of 'Reyes' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'Rider' is 'Synonmous with Vassal as a neutral term. Someone who recognizes authority, leadership. 'I ride with that person.''."
 Did you read that the keyword_definition of 'Rival' is 'A different FamilyUnit within a Wheel that is in open competition.'.
 Did you read that the keyword_definition of 'Scaffold' is 'The only way to get to a wheel if not welcomed.'.
@@ -826,6 +827,7 @@ Did you read that the keyword_definition of 'sound_vld' is 'stage_type_order=9 T
 Did you read that the keyword_definition of 'tsh' is 'Short for Tash'.
 Did you read that the keyword_definition of 'tshfund' is 'abbv for tash_fundnum'.
 Did you read that the keyword_definition of 'tshtime' is 'abbv for tash_timenum'.
+Did you read that the keyword_definition of 'Emmanuel' is 'Definition needed.'.
 Did you read that the keyword_definition of 'fission' is 'Any complicated step changing idea_type to brick_type. Each fission_step makes a single type of change. Can be simple (set value to X) or complicated (add missing rows with relative values). Only referenced in ch23'.
 Did you read that the keyword_definition of 'idea_type' is 'Definition needed.'.
 Did you read that the keyword_definition of 'ii' is 'Idea Format Identifier. Every idea_type format starts with 'ii' and then 5 numbers. Every brick_type has a mirrored idea_type. Multiple idea_types can map to single brick_type'.

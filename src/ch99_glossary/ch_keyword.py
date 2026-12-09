@@ -2619,6 +2619,7 @@ class Ch23Keywords(str, Enum):
     Chiday = "Chiday"
     Danceday = "Danceday"
     Eastday = "Eastday"
+    Emmanuel = "Emmanuel"
     Excel = "Excel"
     FaceName = "FaceName"
     Fredrick = "Fredrick"
@@ -3886,6 +3887,7 @@ class Ch40Keywords(str, Enum):
 class Ch41Keywords(str, Enum):
     American = "American"
     Border = "Border"
+    Emmanuel = "Emmanuel"
     Excel = "Excel"
     Geo = "Geo"
     God = "God"
@@ -3950,6 +3952,7 @@ class Ch41Keywords(str, Enum):
 class Ch42Keywords(str, Enum):
     American = "American"
     Article = "Article"
+    Emmanuel = "Emmanuel"
     Empire = "Empire"
     Event = "Event"
     Faction = "Faction"
@@ -4047,6 +4050,7 @@ class Ch42Keywords(str, Enum):
 
 
 class Ch43Keywords(str, Enum):
+    Emmanuel = "Emmanuel"
     ch43 = "ch43"
     deal = "deal"
     god = "god"
@@ -4063,6 +4067,7 @@ class Ch44Keywords(str, Enum):
     Article = "Article"
     Audie = "Audie"
     Deal = "Deal"
+    Emmanuel = "Emmanuel"
     God = "God"
     Hayek = "Hayek"
     Home = "Home"
@@ -4141,6 +4146,7 @@ class Ch45Keywords(str, Enum):
     Boss = "Boss"
     Climb = "Climb"
     Discipline = "Discipline"
+    Emmanuel = "Emmanuel"
     Fall = "Fall"
     Geo = "Geo"
     Home = "Home"
@@ -4241,6 +4247,7 @@ class Ch45Keywords(str, Enum):
 class Ch46Keywords(str, Enum):
     Article = "Article"
     Discipline = "Discipline"
+    Emmanuel = "Emmanuel"
     Excel = "Excel"
     KegWheel = "KegWheel"
     Kegology = "Kegology"
@@ -4431,6 +4438,7 @@ class Ch63Keywords(str, Enum):
 
 class Ch90Keywords(str, Enum):
     DELETE = "DELETE"
+    Emmanuel = "Emmanuel"
     Excel = "Excel"
     Keyword = "Keyword"
     Monopoly = "Monopoly"

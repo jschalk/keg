@@ -51,6 +51,7 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
     # style.py should not be in the excluded_files list
     excluded_files = {
         "puncher_app.py",
+        "glossary_definition.py",
         "ch_create_script.py",
         "ch_move_tool.py",
         "ch_move_single_script.py",
