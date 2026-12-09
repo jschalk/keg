@@ -4,7 +4,7 @@
 **Date:** 2026-06-28<br>
 **Description:** A generalized theory of political mechanics<br>
 
-> TODO add tag line
+> Will this article ever be finished? Kinda like trying to be a good person
 
 ---
 

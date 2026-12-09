@@ -104,8 +104,8 @@ Discussing the autobiography of Vasily Vasil'evich Nalimov (1910-1997), a promin
 > 
 > It goes without saying that they were all distributed among the administration, guards, and thieves-in-law immediately upon their arrival to Magadan
 > 
- > Very interesting book of memoirs. Recommended:
-<div align="center"><img src="images/Nalimov_memoir_book.jpg" alt="Book cover of Memoir (In Russian)" width="300"></div>
+> Very interesting book of memoirs. Recommended:
+> <div align="center"><img src="images/Nalimov_memoir_book.jpg" alt="Book cover of Memoir (In Russian)" width="300"></div>
 
 
 **July 2nd, 2026**<br>
@@ -486,6 +486,14 @@ In response to Jonathan Fine @jonathanbfine<br>
 > Many such cases!
 
 
+**December 4 2026**<br>
+In response to Ethan Lambeth @LambethEthan<br>
+*If you are currently learning a language I am sorry but you are not AGI pilled enough.*
+
+> If you feel lost and don't know what to do, it is a great time to start learning a new language, preferably a dead language
+> <div align="center"><img src="images/lingva_latina.jpg" alt="Book about learning dead language" width="300"></div>
+
+
 **December 6, 2026**<br>
 In response to Laura Rozen @lrozen<br>
 *Ratcliffe: Putin has essentially promised that this is the cold season that the Ukrainians will stop resisting, and if that doesn't happen, I think even he will be in a position to have to consider some of the diplomatic options that he won't right now.*
@@ -503,3 +511,12 @@ Ramon Ribas Casasayas @mon_ribas responded<br>
 > In every regime, be it a monarchy, a democracy, or a theocracy, an oligarchy always lurks behind
 > 
 > The premise that one man can have "all the power" is absurd: it is always and in 100% cases a circle, that holds it
+
+
+**December 9, 2026**<br>
+In response to Stocko @_Stocko_<br>
+*so.. what happens after you seize the means of production?  what's next?*
+
+> sell them for scrap metal, wire the money to your foreign bank account, emigrate
+> 
+> many such cases
