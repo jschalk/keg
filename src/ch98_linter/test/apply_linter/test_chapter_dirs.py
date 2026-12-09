@@ -37,13 +37,17 @@ def test_Chapters_test_TestsInCorrectDirStructure():
                 assert level1_dir == test_str
 
 
-# TODO add code test that no file has "from src."
-
-
 def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH
-    not_allowed_strs = {"print", "assert", "ESTABLISH", "# THEN", "def test_"}
+    not_allowed_strs = {
+        "print",
+        "assert",
+        "ESTABLISH",
+        "# THEN",
+        "def test_",
+        "from src.",
+    }
     # style.py should not be in the excluded_files list
     excluded_files = {
         "puncher_app.py",
