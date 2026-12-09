@@ -48,11 +48,8 @@ def test_get_nabu_config_dict_ReturnsObj():
     assert nabu_config
     nabu_config_dimens = set(nabu_config.keys())
     assert kw.nabu_timenum in nabu_config_dimens
-    assert set(nabu_config.keys()) == {
-        kw.nabu_timenum,
-        "nabu_fundnum",
-    }  # TODO replace with keywork
-
+    # TODO replace with keywork
+    assert set(nabu_config.keys()) == {kw.nabu_timenum, "nabu_fundnum"}
     tash_config_dict = get_tash_config_dict()
     expected_nabu_config_keys = {
         tash_config_key.replace(kw.tash, kw.nabu)

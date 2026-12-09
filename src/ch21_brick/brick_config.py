@@ -54,7 +54,6 @@ def get_default_sorted_list(
 def get_brick_sqlite_types() -> dict[str, str]:
     """Returns dictionary of sqlite_type for all brick elements (reference source: get_keg_elements_sort_order)"""
 
-    # TODO add amount_otx, amount_inx, quota_otx, quota_inx
     return {
         "active_requisite": "INTEGER",
         "addin": "REAL",
@@ -63,10 +62,12 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "amount": "REAL",
         "amount_inx": "REAL",
         "amount_otx": "REAL",
+        "aux_fund": "REAL",
         "aux_knot": "TEXT",
         "aux_label": "TEXT",
         "aux_name": "TEXT",
         "aux_rope": "TEXT",
+        "aux_time": "INTEGER",
         "aux_title": "TEXT",
         "awardee_title": "TEXT",
         "awardee_title_ERASE": "TEXT",
@@ -193,10 +194,12 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "inx_time": "INTEGER",
         "inx_title": "TEXT",
         "irrational_contact_debt_mass": "REAL",
+        "iux_fund": "REAL",
         "iux_knot": "TEXT",
         "iux_label": "TEXT",
         "iux_name": "TEXT",
         "iux_rope": "TEXT",
+        "iux_time": "INTEGER",
         "iux_title": "TEXT",
         "jargon_spark_num": "INTEGER",
         "job_listen_rotations": "INTEGER",
@@ -303,6 +306,7 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "reason_upper_otx": "REAL",
         "respect_grain": "REAL",
         "solo": "INTEGER",
+        "song_audie": "TEXT",
         "source_dimen": "TEXT",
         "spark_face": "TEXT",
         "spark_face_inx": "TEXT",

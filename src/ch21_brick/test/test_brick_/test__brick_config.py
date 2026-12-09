@@ -504,8 +504,18 @@ def test_get_brick_sqlite_types_ReturnsObj():
         inx_data_type = sqlite_types.get(tashable_inx_col)
         assert inx_data_type, tashable_inx_col
 
-    # nabu args
-    # nabu_args = get_nabu_args()
+    nabu_args = get_nabu_args()
+    types_args = sqlite_types.keys()
+    print(f"{nabu_args=}")
+    assert nabu_args.issubset(types_args)
+    nabuable_otx_cols = {f"{nabu_arg}_otx" for nabu_arg in get_nabuable_args()}
+    nabuable_inx_cols = {f"{nabu_arg}_inx" for nabu_arg in get_nabuable_args()}
+    print(f"{nabuable_otx_cols=}")
+    print(f"{nabuable_inx_cols=}")
+    print(f"missing {nabuable_otx_cols.difference(types_args)}")
+    print(f"missing {nabuable_inx_cols.difference(types_args)}")
+    assert nabuable_otx_cols.issubset(types_args)
+    assert nabuable_inx_cols.issubset(types_args)
 
     for arg, sqlite_type in sqlite_types.items():
         print(f"""assert sqlite_types.get(kw.{arg}) == "{sqlite_type}" """)
@@ -515,10 +525,12 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.all_contact_cred) == "INTEGER"
     assert sqlite_types.get(kw.all_contact_debt) == "INTEGER"
     assert sqlite_types.get(kw.amount) == "REAL"
+    assert sqlite_types.get(kw.aux_fund) == "REAL"
     assert sqlite_types.get(kw.aux_knot) == "TEXT"
     assert sqlite_types.get(kw.aux_label) == "TEXT"
     assert sqlite_types.get(kw.aux_name) == "TEXT"
     assert sqlite_types.get(kw.aux_rope) == "TEXT"
+    assert sqlite_types.get(kw.aux_time) == "INTEGER"
     assert sqlite_types.get(kw.aux_title) == "TEXT"
     assert sqlite_types.get(kw.awardee_title) == "TEXT"
     assert sqlite_types.get(kw.awardee_title_ERASE) == "TEXT"
@@ -645,10 +657,12 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.inx_time) == "INTEGER"
     assert sqlite_types.get(kw.inx_title) == "TEXT"
     assert sqlite_types.get(kw.irrational_contact_debt_mass) == "REAL"
+    assert sqlite_types.get(kw.iux_fund) == "REAL"
     assert sqlite_types.get(kw.iux_knot) == "TEXT"
     assert sqlite_types.get(kw.iux_label) == "TEXT"
     assert sqlite_types.get(kw.iux_name) == "TEXT"
     assert sqlite_types.get(kw.iux_rope) == "TEXT"
+    assert sqlite_types.get(kw.iux_time) == "INTEGER"
     assert sqlite_types.get(kw.iux_title) == "TEXT"
     assert sqlite_types.get(kw.jargon_spark_num) == "INTEGER"
     assert sqlite_types.get(kw.job_listen_rotations) == "INTEGER"
@@ -753,6 +767,7 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.reason_upper_otx) == "REAL"
     assert sqlite_types.get(kw.respect_grain) == "REAL"
     assert sqlite_types.get(kw.solo) == "INTEGER"
+    assert sqlite_types.get(kw.song_audie) == "TEXT"
     assert sqlite_types.get(kw.source_dimen) == "TEXT"
     assert sqlite_types.get(kw.spark_face) == "TEXT"
     assert sqlite_types.get(kw.spark_face_inx) == "TEXT"

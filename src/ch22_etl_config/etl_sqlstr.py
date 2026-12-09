@@ -1198,13 +1198,12 @@ def get_update_heard_agg_moment_timenum_sqlstrs() -> dict[str]:
 def get_update_heard_agg_moment_fundnum_sqlstrs() -> dict[str]:
     # mmtbudd_tbl = create_prime_tablename("moment_budunit", "h_agg")
     # mmtbudd_key = ("moment_budunit", "amount")
-    # mmtceck_tbl = create_prime_tablename("moment_ceckbook", "h_agg")
-    # mmtceck_key = ("moment_ceckbook", "quota")
-    # return {
-    #     mmtceck_key: get_update_heard_agg_timenum_sqlstr(mmtceck_tbl, "quota"),
-    #     mmtbudd_key: get_update_heard_agg_timenum_sqlstr(mmtbudd_tbl, "amount"),
-    # }
-    return {}
+    mmtceck_tbl = create_prime_tablename("moment_ceckbook", "h_agg")
+    mmtceck_key = ("moment_ceckbook", "quota")
+    return {
+        mmtceck_key: get_update_heard_agg_timenum_sqlstr(mmtceck_tbl, "quota"),
+        # mmtbudd_key: get_update_heard_agg_timenum_sqlstr(mmtbudd_tbl, "amount"),
+    }
 
 
 def get_update_prncase_inx_epoch_diff_sqlstr() -> str:
