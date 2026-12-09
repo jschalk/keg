@@ -4718,6 +4718,7 @@ class Ch98Keywords(str, Enum):
     ch40 = "ch40"
     ch54 = "ch54"
     ch95 = "ch95"
+    ch97 = "ch97"
     ch98 = "ch98"
     ch99 = "ch99"
     close = "close"
