@@ -14,6 +14,12 @@
 > (Carl Schmitt)
 
 
+**Mar 25, 2024**<br>
+In response to Branko Milanovic @BrankoMilan<br>
+*The best way for autocrats to increase popularity is to arrest corrupt politicians & businessmen. Most people love it. The issue is:  1 You cannot do this every year, 2. you often depend on the corrupt people, 3. you yourself are corrupt & cannot be sure they will not lash back.*
+> Just make sure everyone is “corrupt”, so you can get rid of anyone whenever. How to make everyone corrupt? Best of all, impose crazy, impossible-not-to-break regulations that will make 100% of the political-administrative-business class criminals, who exist only by your mercy.
+
+
 **Jul 25, 2025**<br>
 In response to someone making fun of Economists for being divorced from reality. 
 > 1. Men can be only ruled by dogmatic affirmations
@@ -245,6 +251,12 @@ Responding to this tweet: Zinoviev & Kamenev had a really insane arc. From very 
 > People suspect they may be secretly having good time in the university. *That* is unacceptable
 > 
 > In a corporation, they at least suffer, which makes the economy economier
+
+
+**October 16, 2026**<br>
+Responding to Edward Gibbon @EdwardEGibbon: <br>
+*People who wanted a much more vocational university sector, orientated to the needs of business, won that argument decisively in the 2010s. It didn’t produce the results they expected. Their conclusion is that we didn’t do it hard enough.*
+> Vocational university sector orientated to the needs of business is a very, very bad idea because most of business is fake anyway
 
 
 **October 27, 2026**<br>
