@@ -4503,16 +4503,16 @@ class Ch90Keywords(str, Enum):
         return self.value
 
 
-class Ch96Keywords(str, Enum):
+class Ch94Keywords(str, Enum):
     Kegology = "Kegology"
-    ch96 = "ch96"
+    ch94 = "ch94"
     filename = "filename"
 
     def __str__(self):
         return self.value
 
 
-class Ch97Keywords(str, Enum):
+class Ch95Keywords(str, Enum):
     Audie = "Audie"
     AudieTitle = "AudieTitle"
     Boss = "Boss"
@@ -4582,7 +4582,7 @@ class Ch97Keywords(str, Enum):
     ch22 = "ch22"
     ch26 = "ch26"
     ch40 = "ch40"
-    ch97 = "ch97"
+    ch95 = "ch95"
     ch99 = "ch99"
     crud = "crud"
     day = "day"
@@ -4688,7 +4688,7 @@ class Ch98Keywords(str, Enum):
     ch32 = "ch32"
     ch40 = "ch40"
     ch54 = "ch54"
-    ch97 = "ch97"
+    ch95 = "ch95"
     ch98 = "ch98"
     ch99 = "ch99"
     close = "close"

@@ -6,11 +6,11 @@ from ch01_keyword.keyword_class_builder import (
     get_keywords_src_config,
     parse_valid_ch_str,
 )
-from ch97_docs_builder._ref.ch97_path import (
+from ch95_docs_builder._ref.ch95_path import (
     create_keg_exam_questions_path,
     create_question_tier_path,
 )
-from ch97_docs_builder.glossary_definition import get_keywords_definitions
+from ch95_docs_builder.glossary_definition import get_keywords_definitions
 from csv import writer as csv_writer
 from dataclasses import dataclass
 from json import dumps as json_dumps

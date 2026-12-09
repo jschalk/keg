@@ -1,10 +1,10 @@
-from ch97_docs_builder.glossary_definition import (
+from ch95_docs_builder.glossary_definition import (
     get_count_keg_terms_by_chapters,
     get_count_strs_by_dirs,
     get_focus_keyword_frequency,
     get_keywords_definitions,
 )
-from ch99_glossary.ch_keyword import Ch97Keywords as kw
+from ch99_glossary.ch_keyword import Ch95Keywords as kw
 
 
 def test_get_count_strs_by_dirs_CountsTerms_Scenario0_SingleFile(tmp_path):

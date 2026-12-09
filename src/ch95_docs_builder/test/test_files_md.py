@@ -1,13 +1,13 @@
 from ch00_py.file_toolbox import count_dirs_files, create_path, open_file
 from ch05_rope._ref.ch05_doc_builder import get_ropeterm_description_md
-from ch97_docs_builder.doc_builder import (
+from ch95_docs_builder.doc_builder import (
     get_chapter_blurbs_md,
     save_brick_formats_md,
     save_brick_mds,
     save_chapter_blurbs_md,
     save_ropeterm_description_md,
 )
-from ch99_glossary.ch_keyword import Ch97Keywords as kw
+from ch99_glossary.ch_keyword import Ch95Keywords as kw
 from os.path import exists as os_path_exists
 
 

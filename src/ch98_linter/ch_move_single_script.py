@@ -10,8 +10,8 @@ from ch01_keyword.keyword_class_builder import (
     create_src_keywords_src_path,
     get_keywords_src_config,
 )
-from ch97_docs_builder._ref.ch97_path import create_ai_summary_path
-from ch97_docs_builder.glossary_ranking import create_keg_exam_questions_path
+from ch95_docs_builder._ref.ch95_path import create_ai_summary_path
+from ch95_docs_builder.glossary_ranking import create_keg_exam_questions_path
 from ch98_linter.ch_move_tool import (
     delete_if_empty_or_pycache_only,
     first_level_dirs_with_prefix,

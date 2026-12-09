@@ -1,5 +1,5 @@
 from ch00_py.file_toolbox import create_path, get_json_filename
-from ch97_docs_builder._ref.ch97_path import (
+from ch95_docs_builder._ref.ch95_path import (
     create_ai_summary_path,
     create_chapter_catalogue_path,
     create_chapter_ref_path,

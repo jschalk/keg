@@ -13,7 +13,7 @@ from ch08_person_logic.person_config import (
     get_all_person_calc_args,
     get_person_config_dict,
 )
-from ch97_docs_builder._ref.ch97_path import (
+from ch95_docs_builder._ref.ch95_path import (
     create_chapter_ref_path,
     create_src_keywords_definitions_path,
 )

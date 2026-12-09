@@ -48,7 +48,7 @@ What does each one do?
 - **ch54_fable**: Short stories
 - **ch63_person_viewer**: Tools for Visualizing PersonUnits
 - **ch90_puncher_app**: ETL app to create day punches from excel files.
-- **ch96_exam**: Exams that return KPIs of Kegology knowledge.
-- **ch97_docs_builder**: Defines Tools that create documentation.
+- **ch94_exam**: Exams that return KPIs of Kegology knowledge.
+- **ch95_docs_builder**: Defines Tools that create documentation.
 - **ch98_linter**: Linter for repo.
 - **ch99_glossary**: Where keg terms will be defined, described, ranked.

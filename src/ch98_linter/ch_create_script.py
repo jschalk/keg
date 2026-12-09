@@ -5,7 +5,7 @@ from ch01_keyword.keyword_class_builder import (
     create_src_keywords_src_path,
     get_keywords_src_config,
 )
-from ch97_docs_builder.glossary_definition import (
+from ch95_docs_builder.glossary_definition import (
     get_keywords_definitions,
     save_keg_descriptions_json,
 )

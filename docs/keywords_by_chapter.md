@@ -46,7 +46,7 @@
 - ch54_fable: Purpil, ch54
 - ch63_person_viewer: ch63
 - ch90_puncher_app: Puncher, Team, ch90, puncher, team
-- ch96_exam: ch96
-- ch97_docs_builder: ch97
+- ch94_exam: ch94
+- ch95_docs_builder: ch95
 - ch98_linter: ch98
 - ch99_glossary: 

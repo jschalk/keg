@@ -23,7 +23,7 @@ Ontology note:
 
 - **ch00_py**: `is_camel_case`, `uppercase_in_str` from `dict_toolbox`; `create_path`, `get_dir_filenames`, `open_file` from `file_toolbox` — file traversal and string utilities.
 - **ch01_keyword**: `get_example_strs_config` — the linter validates that example strings in test files match the registered example string configurations.
-- **ch97_docs_builder**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_func_names_and_class_bases_from_file` — chapter directory discovery and AST-based function name extraction are reused from ch97.
+- **ch95_docs_builder**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_func_names_and_class_bases_from_file` — chapter directory discovery and AST-based function name extraction are reused from ch95.
 
 `ch98_semantic_types.py` re-exports through ch22 with no additions.
 
@@ -31,7 +31,7 @@ Ontology note:
 
 ## 4. Summary of What This Chapter Does
 
-`ch98_linter` enforces keg's coding conventions across the repository. Because it needs to import from ch97 (which imports from nearly all chapters), it is positioned at 98 — only ch99 is later in the inductive chain.
+`ch98_linter` enforces keg's coding conventions across the repository. Because it needs to import from ch95 (which imports from nearly all chapters), it is positioned at 98 — only ch99 is later in the inductive chain.
 
 **`style.py`** — the core linter:
 
@@ -42,7 +42,7 @@ Ontology note:
   - Import statements must not import from chapters higher than the current chapter's number (enforcing the inductive import rule: a chapter may only import from earlier chapters).
   - Functions must have docstrings if they exceed a minimum line count threshold.
   - Class names must be `PascalCase`.
-- `get_func_names_and_class_bases_from_file` from ch97 is used to cross-check declared class hierarchies against style expectations.
+- `get_func_names_and_class_bases_from_file` from ch95 is used to cross-check declared class hierarchies against style expectations.
 
 **`line_counter.py`** — counts lines of code per chapter and per file, used to track codebase growth and identify chapters with unusually large files.
 

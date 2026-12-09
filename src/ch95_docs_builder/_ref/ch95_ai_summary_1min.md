@@ -1,17 +1,17 @@
-# ch97_docs_builder — Chapter Summary
+# ch95_docs_builder — Chapter Summary
 
 *This summary is authored by AI 5-26-2026.*
 
 ## 1. Title and Summary Declaration
 
-**Chapter 97 — `ch97_docs_builder`**
+**Chapter 95 — `ch95_docs_builder`**
 **"Docs Builder — AST-based documentation generator and glossary ranking system that reads the source tree and writes chapter overviews, brick format docs, and exam questions"**
 
 ---
 
 ## 2. Prompt Used to Build This
 
-From `ch97_ref.json`:
+From `ch95_ref.json`:
 > "Defines Tools that create documentation."
 
 Ontology note:
@@ -22,18 +22,18 @@ Ontology note:
 ## 3. Summary of Previous Relevant Chapters
 
 - **ch00_py**: File I/O (`create_path`, `get_dir_filenames`, `open_json`, `save_file`, `save_json`) — documentation artifacts are written to disk via ch00 utilities.
-- **ch01_keyword**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_keywords_src_config`, `get_ch_int`, `parse_valid_ch_str`, `create_src_keywords_src_path`, `create_src_example_strs_path` — ch97 reads the full keyword glossary and chapter directory structure to build its documentation. The chapter is numbered 97 specifically because it needs access to the complete keyword set, which accumulates through all prior chapters.
+- **ch01_keyword**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_keywords_src_config`, `get_ch_int`, `parse_valid_ch_str`, `create_src_keywords_src_path`, `create_src_example_strs_path` — ch95 reads the full keyword glossary and chapter directory structure to build its documentation. The chapter is numbered 97 specifically because it needs access to the complete keyword set, which accumulates through all prior chapters.
 - **ch05_rope**: `get_ropeterm_description_md` — a chapter-specific doc-builder helper in `ch05_rope/_ref/ch05_doc_builder.py` that provides the markdown description of the `RopeTerm` concept.
 - **ch21_brick**: `get_brick_formats_md`, `get_brick_mds` — generates markdown documentation for all brick format schemas.
 - **ch99_glossary**: `get_keg_elements_sort_order` — the canonical sort order is used when listing elements in generated docs.
 
-`ch97_semantic_types.py` re-exports through ch22 with no additions.
+`ch95_semantic_types.py` re-exports through ch22 with no additions.
 
 ---
 
 ## 4. Summary of What This Chapter Does
 
-`ch97_docs_builder` uses Python's `ast` module to introspect the keg source tree and generate structured documentation artifacts.
+`ch95_docs_builder` uses Python's `ast` module to introspect the keg source tree and generate structured documentation artifacts.
 
 **`doc_builder.py`**
 
@@ -50,4 +50,4 @@ Ontology note:
 - `rebuild_keg_exam_questions(dst_path)` — writes all questions to a CSV file, sorted by `did_you_read_order`, suitable for use as flash cards or onboarding material.
 - `rebuild_keg_rank_csv(dst_path)` — writes a JSON ranking of all keg terms ordered by chapter of introduction, providing a structured learning path through the system's vocabulary.
 
-The positioning at chapter 97 is deliberate: by being near the end of the inductive chain, ch97 has access to the complete keyword set and all chapter descriptions — making it the only chapter with a full view of the entire codebase's vocabulary and structure.
+The positioning at chapter 97 is deliberate: by being near the end of the inductive chain, ch95 has access to the complete keyword set and all chapter descriptions — making it the only chapter with a full view of the entire codebase's vocabulary and structure.

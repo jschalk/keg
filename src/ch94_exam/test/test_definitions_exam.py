@@ -1,4 +1,4 @@
-from ch96_exam.definitions_exam import get_keg_yes_mapping_level
+from ch94_exam.definitions_exam import get_keg_yes_mapping_level
 from pathlib import Path as Path
 
 

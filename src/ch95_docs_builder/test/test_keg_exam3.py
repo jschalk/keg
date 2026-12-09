@@ -6,11 +6,11 @@ from ch01_keyword.keyword_class_builder import (
     parse_valid_ch_str,
 )
 from ch21_brick.brick_db_tool import open_csv
-from ch97_docs_builder._ref.ch97_path import (
+from ch95_docs_builder._ref.ch95_path import (
     create_keg_exam_questions_path,
     create_question_tier_path,
 )
-from ch97_docs_builder.glossary_ranking import (
+from ch95_docs_builder.glossary_ranking import (
     QuestionUnit,
     get_ch_sorted_keywords,
     get_exam_fixed_questions,
@@ -20,7 +20,7 @@ from ch97_docs_builder.glossary_ranking import (
     rebuild_keg_rank_csv,
     set_did_you_read_orders,
 )
-from ch99_glossary.ch_keyword import Ch97Keywords as kw
+from ch99_glossary.ch_keyword import Ch95Keywords as kw
 from os.path import exists as os_path_exists
 
 

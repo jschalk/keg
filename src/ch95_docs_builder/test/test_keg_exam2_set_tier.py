@@ -1,5 +1,5 @@
 from ch01_keyword.keyword_class_builder import get_keywords_src_config
-from ch97_docs_builder.glossary_ranking import get_tiered_questionunits
+from ch95_docs_builder.glossary_ranking import get_tiered_questionunits
 
 
 # CUT / EXAM2

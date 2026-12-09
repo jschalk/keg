@@ -1729,21 +1729,21 @@ Eight named example generators build `PersonUnit`s and `MomentUnit`s programmati
 - A "Create Person Ideas" button that calls `create_gold0002_file` (ch30) to produce a person-scoped idea Excel for the named person.
 - Settings are persisted to a local JSON config file between sessions.
 
-ch96 pass
-# ch97_docs_builder — Chapter Summary
+ch94 pass
+# ch95_docs_builder — Chapter Summary
 
 *This summary is authored by AI 5-26-2026.*
 
 ## 1. Title and Summary Declaration
 
-**Chapter 97 — `ch97_docs_builder`**
+**Chapter 95 — `ch95_docs_builder`**
 **"Docs Builder — AST-based documentation generator and glossary ranking system that reads the source tree and writes chapter overviews, brick format docs, and exam questions"**
 
 ---
 
 ## 2. Prompt Used to Build This
 
-From `ch97_ref.json`:
+From `ch95_ref.json`:
 > "Defines Tools that create documentation."
 
 Ontology note:
@@ -1754,18 +1754,18 @@ Ontology note:
 ## 3. Summary of Previous Relevant Chapters
 
 - **ch00_py**: File I/O (`create_path`, `get_dir_filenames`, `open_json`, `save_file`, `save_json`) — documentation artifacts are written to disk via ch00 utilities.
-- **ch01_keyword**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_keywords_src_config`, `get_ch_int`, `parse_valid_ch_str`, `create_src_keywords_src_path`, `create_src_example_strs_path` — ch97 reads the full keyword glossary and chapter directory structure to build its documentation. The chapter is numbered 97 specifically because it needs access to the complete keyword set, which accumulates through all prior chapters.
+- **ch01_keyword**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_keywords_src_config`, `get_ch_int`, `parse_valid_ch_str`, `create_src_keywords_src_path`, `create_src_example_strs_path` — ch95 reads the full keyword glossary and chapter directory structure to build its documentation. The chapter is numbered 97 specifically because it needs access to the complete keyword set, which accumulates through all prior chapters.
 - **ch05_rope**: `get_ropeterm_description_md` — a chapter-specific doc-builder helper in `ch05_rope/_ref/ch05_doc_builder.py` that provides the markdown description of the `RopeTerm` concept.
 - **ch21_brick**: `get_brick_formats_md`, `get_brick_mds` — generates markdown documentation for all brick format schemas.
 - **ch99_glossary**: `get_keg_elements_sort_order` — the canonical sort order is used when listing elements in generated docs.
 
-`ch97_semantic_types.py` re-exports through ch22 with no additions.
+`ch95_semantic_types.py` re-exports through ch22 with no additions.
 
 ---
 
 ## 4. Summary of What This Chapter Does
 
-`ch97_docs_builder` uses Python's `ast` module to introspect the keg source tree and generate structured documentation artifacts.
+`ch95_docs_builder` uses Python's `ast` module to introspect the keg source tree and generate structured documentation artifacts.
 
 **`doc_builder.py`**
 
@@ -1782,7 +1782,7 @@ Ontology note:
 - `rebuild_keg_exam_questions(dst_path)` — writes all questions to a CSV file, sorted by `did_you_read_order`, suitable for use as flash cards or onboarding material.
 - `rebuild_keg_rank_csv(dst_path)` — writes a JSON ranking of all keg terms ordered by chapter of introduction, providing a structured learning path through the system's vocabulary.
 
-The positioning at chapter 97 is deliberate: by being near the end of the inductive chain, ch97 has access to the complete keyword set and all chapter descriptions — making it the only chapter with a full view of the entire codebase's vocabulary and structure.
+The positioning at chapter 97 is deliberate: by being near the end of the inductive chain, ch95 has access to the complete keyword set and all chapter descriptions — making it the only chapter with a full view of the entire codebase's vocabulary and structure.
 
 # ch98_linter — Chapter Summary
 
@@ -1809,7 +1809,7 @@ Ontology note:
 
 - **ch00_py**: `is_camel_case`, `uppercase_in_str` from `dict_toolbox`; `create_path`, `get_dir_filenames`, `open_file` from `file_toolbox` — file traversal and string utilities.
 - **ch01_keyword**: `get_example_strs_config` — the linter validates that example strings in test files match the registered example string configurations.
-- **ch97_docs_builder**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_func_names_and_class_bases_from_file` — chapter directory discovery and AST-based function name extraction are reused from ch97.
+- **ch95_docs_builder**: `get_chapter_desc_prefix`, `get_chapter_descs`, `get_func_names_and_class_bases_from_file` — chapter directory discovery and AST-based function name extraction are reused from ch95.
 
 `ch98_semantic_types.py` re-exports through ch22 with no additions.
 
@@ -1817,7 +1817,7 @@ Ontology note:
 
 ## 4. Summary of What This Chapter Does
 
-`ch98_linter` enforces keg's coding conventions across the repository. Because it needs to import from ch97 (which imports from nearly all chapters), it is positioned at 98 — only ch99 is later in the inductive chain.
+`ch98_linter` enforces keg's coding conventions across the repository. Because it needs to import from ch95 (which imports from nearly all chapters), it is positioned at 98 — only ch99 is later in the inductive chain.
 
 **`style.py`** — the core linter:
 
@@ -1828,7 +1828,7 @@ Ontology note:
   - Import statements must not import from chapters higher than the current chapter's number (enforcing the inductive import rule: a chapter may only import from earlier chapters).
   - Functions must have docstrings if they exceed a minimum line count threshold.
   - Class names must be `PascalCase`.
-- `get_func_names_and_class_bases_from_file` from ch97 is used to cross-check declared class hierarchies against style expectations.
+- `get_func_names_and_class_bases_from_file` from ch95 is used to cross-check declared class hierarchies against style expectations.
 
 **`line_counter.py`** — counts lines of code per chapter and per file, used to track codebase growth and identify chapters with unusually large files.
 

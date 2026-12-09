@@ -1,10 +1,10 @@
-from ch97_docs_builder.glossary_ranking import (
+from ch95_docs_builder.glossary_ranking import (
     QuestionUnit,
     get_keyword_definition_questionunits,
     get_keywords_definitions,
     set_did_you_read_orders,
 )
-from ch99_glossary.ch_keyword import Ch97Keywords as kw
+from ch99_glossary.ch_keyword import Ch95Keywords as kw
 
 
 def test_QuestionUnit_Exists():

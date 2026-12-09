@@ -20,7 +20,7 @@ from ch18_jargon.jargon_config import (
 from ch21_brick.brick_config import get_brick_config_dict
 from ch22_etl_config.etl_config import get_etl_stage_types_config_dict
 from ch26_heard.heard import etl_heard_raw_tables_to_gold_moment_ote1_agg
-from ch97_docs_builder._ref.ch97_semantic_types import (
+from ch95_docs_builder._ref.ch95_semantic_types import (
     AudieTitle,
     BossMass,
     BreakTerm,
@@ -58,14 +58,14 @@ from ch97_docs_builder._ref.ch97_semantic_types import (
     WeightNum,
     WorldName,
 )
-from ch97_docs_builder.glossary_definition import (
+from ch95_docs_builder.glossary_definition import (
     get_chxx_prefix_path_dict,
     get_chxx_ref_blurb,
     get_keywords_definitions,
     get_person_dimen_config,
     save_keg_descriptions_json,
 )
-from ch99_glossary.ch_keyword import Ch97Keywords as kw, ExampleStrs as exx
+from ch99_glossary.ch_keyword import Ch95Keywords as kw, ExampleStrs as exx
 from inspect import getdoc as inspect_getdoc
 
 
