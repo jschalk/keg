@@ -78,6 +78,8 @@
 
 **[Why honor matters](./kazani_why_honor_matters.md)** Kamil Kazani - 2023-09-02<br>
 
+**[Why mass casualties are logical](./kazani_black_box_management.md)** Kamil Kazani - 2023-5-1<br>
+
 **[Why sanctions produce the opposite effect to what they had intended](./kazani_sanctions_effect.md)** Kamil Kazani - 2026-11-13<br>
 
 **[Wisdom of Lenin](./kazani_wisdom_of_lenin.md)** Kamil Kazani - 2026-06-05<br>
