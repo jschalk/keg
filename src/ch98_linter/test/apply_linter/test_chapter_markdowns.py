@@ -5,6 +5,7 @@ from ch40_article.article_toolbox import (
     get_default_article_snippets_order,
 )
 from ch95_docs_builder._ref.ch95_path import create_chapter_ref_path
+from ch97_utility.image_converter_script import convert_images_to_700px_webp
 from ch99_glossary.ch_keyword import Ch98Keywords as kw
 from collections import defaultdict
 from pathlib import Path
@@ -90,7 +91,6 @@ def test_images_HaveNoMetadata_AllImagesInSrc():
     failures = get_all_images_with_metadata(src_dir)
     # THEN
     # I don't know know how effective this is.
-    # TODO consider creating if failures and rebuild_docs: that fixes the image files
     assertion_failure_str = "Images containing metadata were found:\n"
     assert not failures, assertion_failure_str + "\n".join(failures)
 
@@ -288,7 +288,7 @@ def get_oversized_images(src_dir: Path, max_size_bytes: int = 100 * 1024) -> lis
     return oversized
 
 
-def test_AllImagesUnder100kb() -> None:
+def test_AllImagesUnder100kb(rebuild_docs) -> None:
     # ESTABLISH
     src_dir = Path(__file__).resolve().parents[3]
 
@@ -296,6 +296,15 @@ def test_AllImagesUnder100kb() -> None:
     oversized_images = get_oversized_images(src_dir)
 
     # THEN
+    if oversized_images and rebuild_docs:
+        for image_path in oversized_images:
+            print(f"{image_path=}")
+            image_dir = Path(image_path).parent
+            print(f"{image_dir=}")
+            convert_images_to_700px_webp(image_dir)
+        images_list = "\n".join(oversized_images)
+        rebuilt_image_files_str = f"Image file Rebuild. Rerun tests.\n {images_list}"
+        assert not rebuild_docs, rebuilt_image_files_str
     assert not oversized_images, "\n".join(oversized_images)
 
 
