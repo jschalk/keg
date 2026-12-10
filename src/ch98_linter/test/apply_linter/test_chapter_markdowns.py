@@ -84,13 +84,14 @@ FORBIDDEN_MARKERS = {
 }
 
 
-def test_images_HaveNoMetadata_AllImagesInSrc():
+def test_images_HaveNoMetadata_AllImagesInSrc(rebuild_docs):
     # ESTABLISH
     src_dir = Path(__file__).resolve().parents[3]
     # WHEN
     failures = get_all_images_with_metadata(src_dir)
     # THEN
-    # I don't know know how effective this is.
+    if failures and rebuild_docs:
+        rebuild_images_to_standards(failures)
     assertion_failure_str = "Images containing metadata were found:\n"
     assert not failures, assertion_failure_str + "\n".join(failures)
 
@@ -288,6 +289,17 @@ def get_oversized_images(src_dir: Path, max_size_bytes: int = 100 * 1024) -> lis
     return oversized
 
 
+def rebuild_images_to_standards(image_paths: list[str]):
+    for image_path in image_paths:
+        print(f"{image_path=}")
+        image_dir = Path(image_path).parent
+        print(f"{image_dir=}")
+        convert_images_to_700px_webp(image_dir)
+    images_list = "\n".join(image_paths)
+    rebuilt_image_files_str = f"Image file Rebuild. Rerun tests.\n {images_list}"
+    assert not image_paths, rebuilt_image_files_str
+
+
 def test_AllImagesUnder100kb(rebuild_docs) -> None:
     # ESTABLISH
     src_dir = Path(__file__).resolve().parents[3]
@@ -297,14 +309,7 @@ def test_AllImagesUnder100kb(rebuild_docs) -> None:
 
     # THEN
     if oversized_images and rebuild_docs:
-        for image_path in oversized_images:
-            print(f"{image_path=}")
-            image_dir = Path(image_path).parent
-            print(f"{image_dir=}")
-            convert_images_to_700px_webp(image_dir)
-        images_list = "\n".join(oversized_images)
-        rebuilt_image_files_str = f"Image file Rebuild. Rerun tests.\n {images_list}"
-        assert not rebuild_docs, rebuilt_image_files_str
+        rebuild_images_to_standards(oversized_images)
     assert not oversized_images, "\n".join(oversized_images)
 
 

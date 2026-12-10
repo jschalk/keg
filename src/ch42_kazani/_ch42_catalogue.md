@@ -10,6 +10,8 @@
 
 **[AI and Bureaucracy](./kazani_ai_and_bureaucracy.md)** Kamil Kazani - 2025-06-12<br>
 
+**[Ancient historians were right](./kazani_ancient_historians_were_right.md)** Kamil Kazani - 2025-06-21<br>
+
 **[Buonaparte](./kazani_buonaparte.md)** Kamil Kazani - 2025-08-21<br>
 
 **[Chad vs Virgin](./kazani_chad_vs_virgin.md)** Kamil Kazani - 2025-09-16<br>
