@@ -90,6 +90,7 @@ def test_images_HaveNoMetadata_AllImagesInSrc():
     failures = get_all_images_with_metadata(src_dir)
     # THEN
     # I don't know know how effective this is.
+    # TODO consider creating if failures and rebuild_docs: that fixes the image files
     assertion_failure_str = "Images containing metadata were found:\n"
     assert not failures, assertion_failure_str + "\n".join(failures)
 

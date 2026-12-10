@@ -46,6 +46,8 @@
 
 **[Power and Glory](./kazani_power_glory.md)** Kamil Kazani - 2026-11-20<br>
 
+**[Read widely, not deeply](./kazani_read_widely_not_deeply.md)** Kamil Kazani - 2025-11-14<br>
+
 **[Suffering from success](./kazani_suffering_from_success.md)** Kamil Kazani - 2026-02-27<br>
 
 **[The Able Family](./kazani_the_able_family.md)** Kamil Kazani - 2024-09-07<br>
