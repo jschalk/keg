@@ -50,6 +50,8 @@
 
 **[Suffering from success](./kazani_suffering_from_success.md)** Kamil Kazani - 2026-02-27<br>
 
+**[Tech Bros of the late USSR](./kazani_ussr_tech_bros.md)** Kamil Kazani - 2022-7-7<br>
+
 **[The Able Family](./kazani_the_able_family.md)** Kamil Kazani - 2024-09-07<br>
 
 **[The Hobbit Theory of Man](./kazani_hobbit_theory_of_man.md)** Kamil Kazani - 2026-06-14<br>
