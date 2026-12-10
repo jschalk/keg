@@ -258,6 +258,46 @@ def get_unreferenced_images(src_dir: Path) -> list[str]:
     return unreferenced
 
 
+def get_markdown_source_failures(src_dir: Path) -> list[str]:
+    failures: list[str] = []
+    sources: dict[str, Path] = {}
+
+    for md_file in src_dir.rglob("*.md"):
+        if "ch99" in str(md_file):
+            continue
+
+        md_text = md_file.read_text(encoding="utf-8")
+
+        for line in md_text.splitlines():
+            if line.startswith("**Source:**"):
+                source = line.removeprefix("**Source:**").strip()
+
+                if not source.startswith("http"):
+                    continue
+
+                if source in sources:
+                    failures.append(
+                        f"{md_file}: duplicate source"
+                        f"\n(found    {source}"
+                        f"\nprevious {sources[source]})"
+                    )
+                else:
+                    sources[source] = md_file
+
+    return failures
+
+
+def test_MarkdownSourcesAreUnique() -> None:
+    # ESTABLISH
+    src_dir = Path(__file__).resolve().parents[3]
+
+    # WHEN
+    failures = get_markdown_source_failures(src_dir)
+
+    # THEN
+    assert not failures, "\n".join(failures)
+
+
 @pytest_mark.skip_on_linux
 def test_AllImagesAreReferencedInMarkdown() -> None:
     # ESTABLISH

@@ -2,7 +2,7 @@
 
 **Author:** Kamil Kazani<br>
 **Date:** 2022-7-7<br>
-**Source:** https://x.com/kamilkazani viewed from Emmanuel Schalk's twitter login.<br>
+**Source:** https://x.com/kamilkazani/status/1534165496429420546<br>
 **Notes:** Rebuilt from twitter thread<br>
 **Copied to Keg:** 2026-12-10<br>
 

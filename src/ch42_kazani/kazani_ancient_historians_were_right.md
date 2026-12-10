@@ -2,7 +2,7 @@
 
 **Author:** Kamil Kazani<br>
 **Date:** 2025-06-21<br>
-**Source:** https://kamilkazani.substack.com/p/against-the-brainrot<br>
+**Source:** https://kamilkazani.substack.com/p/ancient-historians-were-right<br>
 **Copied to Keg:** 2026-06-09<br>
 
 ---
