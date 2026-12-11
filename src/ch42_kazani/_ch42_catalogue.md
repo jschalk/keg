@@ -24,6 +24,8 @@
 
 **[How to make a coup](./kazani_how_to_make_a_coup.md)** Kamil Kazani - 2026-10-16<br>
 
+**[How to read sources](./kazani_how_to_read_sources.md)** Kamil Kazani - 2026-12-11<br>
+
 **[How to study politics?](./kazani_how_to_study_politics.md)** Kamil Kazani - 2026-06-26<br>
 
 **[Kill the Scholars](./kazani_kill_the_scholars.md)** Kamil Kazani - 2025-08-02<br>
