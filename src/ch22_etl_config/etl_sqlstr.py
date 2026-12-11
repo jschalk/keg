@@ -1395,9 +1395,15 @@ def update_heard_agg_timenum_columns(cursor: sqlite3_Connection):
     update_factunit_heard_agg_timenum_columns(cursor)
 
 
+def update_heard_agg_fundnum_columns(cursor: sqlite3_Connection):
+    # for quota, amount
+    pass
+
+
 def update_heard_agg_tashable_columns(cursor: sqlite3_Connection):
     update_heard_agg_timenum_columns(cursor)
-    # TODO add update_heard_agg_fundnum_columns
+    # TODO get update_heard_agg_fundnum_columns working
+    # update_heard_agg_fundnum_columns(cursor)
 
 
 MMTBUDD_HEARD_VLD_INSERT_SQLSTR = """

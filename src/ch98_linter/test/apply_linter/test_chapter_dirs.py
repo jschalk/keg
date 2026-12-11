@@ -59,6 +59,7 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
         "image_converter_script.py",
         "line_counter_script.py",
         "puncher_app.py",
+        "repo_metrics_script.py",
         "src_paths_rename_script.py",
         "style.py",
     }
