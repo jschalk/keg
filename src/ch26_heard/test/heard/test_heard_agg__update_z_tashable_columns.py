@@ -72,7 +72,7 @@ def test_update_heard_agg_tashable_columns_SQLTEST_Scenario0_TwoRecordsAndDoesMo
     ]
 
 
-def test_update_heard_agg_tashable_columns_SQLTEST_Scenario0_TwoRecordsAndDoesModularMath(
+def test_update_heard_agg_tashable_columns_SQLTEST_Scenario1_TashableColumns(
     cursor0: Cursor,
 ):
     # ESTABLISH
