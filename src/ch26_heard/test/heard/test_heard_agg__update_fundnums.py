@@ -1,64 +1,46 @@
-# from ch22_etl_config.etl_sqlstr import (
-#     create_sound_and_heard_tables,
-#     update_heard_agg_fundnum_columns,
-# )
-# from ch26_heard.test.heard.test_heard_agg__update_z_fundnum_qxhap0 import (
-#     qxhap0_insert_mmtceck,
-#     qxhap0_insert_mmtunit,
-#     qxhap0_insert_tshfund,
-#     qxhap0_select_mmtceck,
-# )
-# from ch99_glossary.ch_keyword import Ch26Keywords as kw, ExampleStrs as exx
-# from sqlite3 import Cursor
+from ch22_etl_config.etl_sqlstr import (
+    create_sound_and_heard_tables,
+    update_heard_agg_fundnum_columns,
+)
+from ch26_heard.test.heard.test_heard_agg__update_z_fundnum_qxhap0 import (
+    qxhap0_insert_mmtceck,
+    qxhap0_insert_mmtunit,
+    qxhap0_insert_tshfund,
+    qxhap0_select_mmtceck,
+)
+from ch99_glossary.ch_keyword import Ch26Keywords as kw, ExampleStrs as exx
+from sqlite3 import Cursor
 
 
-# def test_update_heard_agg_fundnum_columns_SQLTEST_Scenario0_TwoRecordsAndDoesModularMath(
-#     cursor0: Cursor,
-# ):
-#     # ESTABLISH
-#     create_sound_and_heard_tables(cursor0)
-#     spark1, spark3 = (1, 3)
-#     s1_otx_fund, s1_inx_fund = (44, 55)
-#     s3_otx_fund, s3_inx_fund = (400, 550)
-#     s1_offi_fund_otx, s3_offi_fund_otx = (200, 2000)
-#     a23_c400_number = 5
-#     s3_otx_fund, s3_inx_fund = (400, 550)
+def test_update_heard_agg_fundnum_columns_SQLTEST_Scenario0_TwoRecordsAndDoesModularMath(
+    cursor0: Cursor,
+):
+    # ESTABLISH
+    create_sound_and_heard_tables(cursor0)
+    spark3 = 3
+    s7_otx_fund, s7_inx_fund = (44, 55)
+    tshfund_vals = [[spark3, exx.a23, s7_otx_fund, s7_inx_fund]]
+    qxhap0_insert_tshfund(cursor0, tshfund_vals)
+    spark7 = 7
+    s7_amount_otx = 200
+    mmtceck_vals = [[spark7, exx.a23, s7_amount_otx]]
+    qxhap0_insert_mmtceck(cursor0, mmtceck_vals)
+    a23_c400_number = 8
+    mmtunit_vals = [[spark7, exx.a23, a23_c400_number]]
+    qxhap0_insert_mmtunit(cursor0, mmtunit_vals)
 
-#     mmtunit_vals = [[spark1, exx.a23, a23_c400_number]]
-#     mxhap0_insert_mmtunit(cursor0, mmtunit_vals)
-#     tshfund_vals = [
-#         [spark1, exx.a23, s1_otx_fund, s1_inx_fund],
-#         [spark3, exx.a23, s3_otx_fund, s3_inx_fund],
-#     ]
-#     mxhap0_insert_tshfund(cursor0, tshfund_vals)
-#     mmtoffi_vals = [
-#         [spark1, exx.a23, s1_offi_fund_otx],
-#         [spark3, exx.a23, s3_offi_fund_otx],
-#     ]
-#     mxhap0_insert_mmtoffi(cursor0, mmtoffi_vals)
+    # BEFORE
+    assert qxhap0_select_mmtceck(cursor0) == [(spark7, exx.a23, s7_amount_otx, None)]
 
-#     # BEFORE
-#     assert mxhap0_select_mmtoffi(cursor0, True) == [
-#         (1, exx.a23, 200, None),
-#         (3, exx.a23, 2000, None),
-#     ]
+    # WHEN
+    update_heard_agg_fundnum_columns(cursor0)
 
-#     # WHEN
-#     update_heard_agg_fundnum_columns(cursor0)
-
-#     # THEN
-#     s1_inx_epoch_diff = s1_otx_fund - s1_inx_fund
-#     s3_inx_epoch_diff = s3_otx_fund - s3_inx_fund
-#     s1_offi_fund_inx = s1_offi_fund_otx + s1_inx_epoch_diff
-#     s3_offi_fund_inx = (s3_offi_fund_otx + s3_inx_epoch_diff) % a23_epoch_length
-#     assert mxhap0_select_mmtoffi(cursor0, True) == [
-#         (1, exx.a23, s1_offi_fund_otx, s1_offi_fund_inx),
-#         (3, exx.a23, s3_offi_fund_otx, s3_offi_fund_inx),
-#     ]
-#     assert mxhap0_select_mmtoffi(cursor0) == [
-#         (1, exx.a23, 200, 189),
-#         (3, exx.a23, 2000, 1850),
-#     ]
+    # THEN
+    s7_amount_inx = s7_amount_otx + (s7_otx_fund - s7_inx_fund)
+    assert qxhap0_select_mmtceck(cursor0, True) == [
+        (spark7, exx.a23, s7_amount_otx, s7_amount_inx)
+    ]
+    assert qxhap0_select_mmtceck(cursor0) == [(7, exx.a23, 200, 189)]
 
 
 # def test_update_heard_agg_fundnum_columns_SQLTEST_Scenario1_CaseUnit_FundNums(

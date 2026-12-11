@@ -260,8 +260,6 @@ def test_get_update_heard_agg_fundnum_sqlstr_SQLTEST_Scenario5_CanDstTableCanJoi
     assert qxhap0_select_mmtceck(cursor0) == [(7, exx.a23, 200, 189)]
 
 
-# TODO activate these tests
-# TODO tests work for mmtbudd
 def test_get_update_heard_agg_moment_fundnum_sqlstrs_ReturnsObj():
     # ESTABLISH / WHEN
     gen_update_sqlstrs = get_update_heard_agg_moment_fundnum_sqlstrs()

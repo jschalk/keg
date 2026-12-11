@@ -1396,14 +1396,14 @@ def update_heard_agg_timenum_columns(cursor: sqlite3_Connection):
 
 
 def update_heard_agg_fundnum_columns(cursor: sqlite3_Connection):
-    # for quota, amount
-    pass
+    # for amount, quota
+    for update_sqlstr in get_update_heard_agg_moment_fundnum_sqlstrs().values():
+        cursor.execute(update_sqlstr)
 
 
 def update_heard_agg_tashable_columns(cursor: sqlite3_Connection):
     update_heard_agg_timenum_columns(cursor)
-    # TODO get update_heard_agg_fundnum_columns working
-    # update_heard_agg_fundnum_columns(cursor)
+    update_heard_agg_fundnum_columns(cursor)
 
 
 MMTBUDD_HEARD_VLD_INSERT_SQLSTR = """
