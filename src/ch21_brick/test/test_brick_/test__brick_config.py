@@ -492,6 +492,8 @@ def test_get_brick_sqlite_types_ReturnsObj():
     sqlite_types = get_brick_sqlite_types()
 
     # THEN
+    x_delete_keys = get_all_person_dimen_delete_keys()
+
     tash_args = get_tash_args()
     tashable_args = get_tashable_args()
     tashable_otx_cols = {f"{tash_arg}_otx": "INTEGER" for tash_arg in tashable_args}
@@ -503,6 +505,14 @@ def test_get_brick_sqlite_types_ReturnsObj():
     for tashable_inx_col, expected_inx_data_type in tashable_inx_cols.items():
         inx_data_type = sqlite_types.get(tashable_inx_col)
         assert inx_data_type, tashable_inx_col
+
+    # speech args
+    speech_args = set(get_speech_args_dimen_mapping().keys())
+    speechable_iux_cols = {f"{trl_arg}_iux" for trl_arg in get_speechable_args()}
+    speechable_aux_cols = {f"{trl_arg}_aux" for trl_arg in get_speechable_args()}
+    for speech_arg in speech_args:
+        sqlite_data_type = sqlite_types.get(speech_arg)
+        assert sqlite_data_type, speech_arg
 
     nabu_args = get_nabu_args()
     types_args = sqlite_types.keys()
@@ -773,6 +783,7 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.spark_face_inx) == "TEXT"
     assert sqlite_types.get(kw.spark_face_otx) == "TEXT"
     assert sqlite_types.get(kw.spark_num) == "INTEGER"
+    assert sqlite_types.get(kw.speech_num) == "INTEGER"
     assert sqlite_types.get(kw.stop_calc) == "REAL"
     assert sqlite_types.get(kw.stop_want) == "REAL"
     assert sqlite_types.get(kw.sum_healerunit_plans_fund_total) == "REAL"

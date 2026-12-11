@@ -312,6 +312,7 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "spark_face_inx": "TEXT",
         "spark_face_otx": "TEXT",
         "spark_num": "INTEGER",
+        "speech_num": "INTEGER",
         "stop_calc": "REAL",
         "stop_want": "REAL",
         "sum_healerunit_plans_fund_total": "REAL",
