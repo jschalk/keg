@@ -21,7 +21,7 @@ Recently, the author of the memoirs has been giving some interviews
 
 One of the interviewers asked, to put it simply, what is your opinion on Yugoslavia, and how did you come to care about it so much?
 
-And the answer was: I don’t care about Yugoslavia at all, I put it there for censorship. I just assume that security services won’t be reading anything beyond introduction and conclusion, so all the generic patriotic discussion must go there.
+And the answer was: I don’t care about Yugoslavia at all, **I put it there for censorship**. I just assume that security services won’t be reading anything beyond introduction and conclusion, so **all the generic patriotic discussion must go there**.
 
 I think this is an amazing answer. And an amazing piece of self-commentary that we usually lack when it comes to historical primary sources.
 
