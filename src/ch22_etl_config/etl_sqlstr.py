@@ -1196,13 +1196,13 @@ def get_update_heard_agg_moment_timenum_sqlstrs() -> dict[str]:
 
 
 def get_update_heard_agg_moment_fundnum_sqlstrs() -> dict[str]:
-    # mmtbudd_tbl = create_prime_tablename("moment_budunit", "h_agg")
-    # mmtbudd_key = ("moment_budunit", "amount")
+    mmtbudd_tbl = create_prime_tablename("moment_budunit", "h_agg")
+    mmtbudd_key = ("moment_budunit", "quota")
     mmtceck_tbl = create_prime_tablename("moment_ceckbook", "h_agg")
-    mmtceck_key = ("moment_ceckbook", "quota")
+    mmtceck_key = ("moment_ceckbook", "amount")
     return {
-        mmtceck_key: get_update_heard_agg_timenum_sqlstr(mmtceck_tbl, "quota"),
-        # mmtbudd_key: get_update_heard_agg_timenum_sqlstr(mmtbudd_tbl, "amount"),
+        mmtbudd_key: get_update_heard_agg_fundnum_sqlstr(mmtbudd_tbl, "quota"),
+        mmtceck_key: get_update_heard_agg_fundnum_sqlstr(mmtceck_tbl, "amount"),
     }
 
 

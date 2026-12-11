@@ -422,6 +422,7 @@
   "invite": "The giving of prestige from a FamilyUnit with it to a FamilyUnit without it.", 
   "inx_epoch_diff": "Definition needed.", 
   "inx_fund": "Definition needed, tash arg", 
+  "inx_fund_diff": "Definition needed", 
   "inx_knot": ", JARGON_LABEL arg, JARGON_NAME arg, JARGON_ROPE arg, JARGON_TITLE arg", 
   "inx_label": ", JARGON_LABEL arg", 
   "inx_name": ", JARGON_NAME arg", 

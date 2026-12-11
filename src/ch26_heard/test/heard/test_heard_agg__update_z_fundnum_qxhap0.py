@@ -158,10 +158,10 @@ def test_get_update_heard_agg_fundnum_sqlstr_SQLTEST_Scenario3_PopulatesTableWit
     cursor0.execute(update_mmtceck_sql)
 
     # THEN
-    s1_inx_epoch_diff = s1_otx_fund - s1_inx_fund
-    s3_inx_epoch_diff = s3_otx_fund - s3_inx_fund
-    s1_amount_inx = s1_amount_otx + s1_inx_epoch_diff
-    s3_amount_inx = s3_amount_otx + s3_inx_epoch_diff
+    s1_inx_fund_diff = s1_otx_fund - s1_inx_fund
+    s3_inx_fund_diff = s3_otx_fund - s3_inx_fund
+    s1_amount_inx = s1_amount_otx + s1_inx_fund_diff
+    s3_amount_inx = s3_amount_otx + s3_inx_fund_diff
     assert qxhap0_select_mmtceck(cursor0) == [
         (spark1, exx.a23, s1_amount_otx, s1_amount_inx),
         (spark3, exx.a23, s3_amount_otx, s3_amount_inx),
@@ -213,10 +213,10 @@ def test_get_update_heard_agg_fundnum_sqlstr_SQLTEST_Scenario4_PopulatesTableWit
     cursor0.execute(update_mmtceck_sql)
 
     # THEN
-    s1_inx_epoch_diff = s1_otx_fund - s1_inx_fund
-    s3_inx_epoch_diff = s3_otx_fund - s3_inx_fund
-    s1_amount_inx = s1_amount_otx + s1_inx_epoch_diff
-    s3_amount_inx = (s3_amount_otx + s3_inx_epoch_diff) % a23_epoch_length
+    s1_inx_fund_diff = s1_otx_fund - s1_inx_fund
+    s3_inx_fund_diff = s3_otx_fund - s3_inx_fund
+    s1_amount_inx = s1_amount_otx + s1_inx_fund_diff
+    s3_amount_inx = (s3_amount_otx + s3_inx_fund_diff) % a23_epoch_length
     assert qxhap0_select_mmtceck(cursor0, True) == [
         (1, exx.a23, 200, s1_amount_inx),
         (3, exx.a23, 2000, s3_amount_inx),
@@ -262,125 +262,127 @@ def test_get_update_heard_agg_fundnum_sqlstr_SQLTEST_Scenario5_CanDstTableCanJoi
 
 # TODO activate these tests
 # TODO tests work for mmtbudd
-# def test_get_update_heard_agg_moment_fundnum_sqlstrs_ReturnsObj():
-#     # ESTABLISH / WHEN
-#     gen_update_sqlstrs = get_update_heard_agg_moment_fundnum_sqlstrs()
+def test_get_update_heard_agg_moment_fundnum_sqlstrs_ReturnsObj():
+    # ESTABLISH / WHEN
+    gen_update_sqlstrs = get_update_heard_agg_moment_fundnum_sqlstrs()
 
-#     # THEN
-#     assert gen_update_sqlstrs
-#     expected_update_sqlstrs = {}
-#     tash_fundnum_dict = get_tash_config_dict().get(kw.tash_fundnum)
-#     fundnum_dict = tash_fundnum_dict.get("affected_semantic_types").get("FundNum")
-#     tashable_dict = fundnum_dict.get("tashable_values")
-#     for fundnum_arg in tashable_dict:
-#         arg_dimens = get_dimens_with_brick_element(fundnum_arg)
-#         print(f"{fundnum_arg=} {arg_dimens=}")
-#         for arg_dimen in arg_dimens:
-#             prime_tablename = prime_tbl(arg_dimen, kw.h_agg)
-#             update_sqlstr = get_update_heard_agg_fundnum_sqlstr(
-#                 prime_tablename, fundnum_arg
-#             )
-#             expected_update_sqlstrs[(arg_dimen, fundnum_arg)] = update_sqlstr
-#     assert set(gen_update_sqlstrs.keys()) == {
-#         (kw.moment_ceckbook, kw.amount),
-#         # (kw.moment_budunit, kw.quota),
-#     }
-#     assert gen_update_sqlstrs == expected_update_sqlstrs
-
-
-# def test_get_update_heard_agg_fundnum_sqlstr_ReturnsObj_Scenario1_MMTCECK():
-#     # ESTABLISH
-#     mmtunit_h_agg_tablename = prime_tbl(kw.momentunit, kw.h_agg)
-#     tshfund_h_agg_tablename = prime_tbl(kw.tash_fundnum, kw.h_agg)
-#     mmtceck_h_agg_tablename = prime_tbl(kw.moment_ceckbook, kw.h_agg)
-#     c400_leap_length = get_c400_constants().c400_leap_length
-
-#     # WHEN
-#     generated_update_heard_agg_fundnum_sqlstr = get_update_heard_agg_fundnum_sqlstr(
-#         mmtceck_h_agg_tablename, kw.quota
-#     )
-
-#     # THEN
-#     expected_sqlstr = f"""
-# WITH {kw.mmtunit} AS (
-#     SELECT {kw.moment_rope}, {kw.c400_number}
-#     FROM {mmtunit_h_agg_tablename}
-#     GROUP BY {kw.moment_rope}, {kw.c400_number}
-# ),
-# enriched AS (
-#     SELECT
-#         dst2_table.{kw.spark_num},
-#         dst2_table.{kw.moment_rope},
-#         {kw.tshfund}.{kw.otx_fund} - {kw.tshfund}.{kw.inx_fund} AS {kw.inx_epoch_diff},
-#         {kw.mmtunit}.{kw.c400_number}
-#     FROM {mmtceck_h_agg_tablename} as dst2_table
-#     LEFT JOIN {tshfund_h_agg_tablename} as {kw.tshfund}
-#         ON {kw.tshfund}.{kw.spark_num} = (
-#             SELECT MAX(n2.{kw.spark_num})
-#             FROM {tshfund_h_agg_tablename} as n2
-#             WHERE n2.{kw.spark_num} <= dst2_table.{kw.spark_num}
-#                 AND dst2_table.{kw.moment_rope} LIKE n2.{kw.moment_rope} || '%'
-#         )
-#     LEFT JOIN {kw.mmtunit}
-#         ON {kw.mmtunit}.{kw.moment_rope} = {kw.tshfund}.{kw.moment_rope}
-# )
-# UPDATE {mmtceck_h_agg_tablename} as dst_table
-# SET {kw.quota}_inx = mod(
-#     dst_table.{kw.quota}_otx + IFNULL(enriched.{kw.inx_epoch_diff}, 0)
-#     , IFNULL(enriched.{kw.c400_number} * {c400_leap_length}, {DEFAULT_EPOCH_LENGTH})
-#     )
-# FROM enriched
-# WHERE enriched.{kw.spark_num} = dst_table.{kw.spark_num}
-#     AND enriched.{kw.moment_rope} = dst_table.{kw.moment_rope}
-# ;
-# """
-#     assert generated_update_heard_agg_fundnum_sqlstr == expected_sqlstr
+    # THEN
+    assert gen_update_sqlstrs
+    expected_update_sqlstrs = {}
+    tash_fundnum_dict = get_tash_config_dict().get(kw.tash_fundnum)
+    fundnum_dict = tash_fundnum_dict.get("affected_semantic_types").get("FundNum")
+    tashable_dict = fundnum_dict.get("tashable_values")
+    for fundnum_arg in tashable_dict:
+        arg_dimens = get_dimens_with_brick_element(fundnum_arg)
+        print(f"{fundnum_arg=} {arg_dimens=}")
+        for arg_dimen in arg_dimens:
+            prime_tablename = prime_tbl(arg_dimen, kw.h_agg)
+            update_sqlstr = get_update_heard_agg_fundnum_sqlstr(
+                prime_tablename, fundnum_arg
+            )
+            expected_update_sqlstrs[(arg_dimen, fundnum_arg)] = update_sqlstr
+    print(f"{expected_update_sqlstrs.keys()=}")
+    print(f"     {gen_update_sqlstrs.keys()=}")
+    assert gen_update_sqlstrs == expected_update_sqlstrs
+    assert set(gen_update_sqlstrs.keys()) == {
+        (kw.moment_ceckbook, kw.amount),
+        (kw.moment_budunit, kw.quota),
+    }
 
 
-# def test_get_update_heard_agg_fundnum_sqlstr_ReturnsObj_Scenario0_MMTCECK():
-#     # ESTABLISH
-#     mmtunit_h_agg_tablename = prime_tbl(kw.momentunit, kw.h_agg)
-#     tshfund_h_agg_tablename = prime_tbl(kw.tash_fundnum, kw.h_agg)
-#     mmtceck_h_agg_tablename = prime_tbl(kw.moment_ceckbook, kw.h_agg)
-#     c400_leap_length = get_c400_constants().c400_leap_length
+def test_get_update_heard_agg_fundnum_sqlstr_ReturnsObj_Scenario1_MMTCECK():
+    # ESTABLISH
+    mmtunit_h_agg_tablename = prime_tbl(kw.momentunit, kw.h_agg)
+    tshfund_h_agg_tablename = prime_tbl(kw.tash_fundnum, kw.h_agg)
+    mmtceck_h_agg_tablename = prime_tbl(kw.moment_ceckbook, kw.h_agg)
+    c400_leap_length = get_c400_constants().c400_leap_length
 
-#     # WHEN
-#     generated_update_heard_agg_fundnum_sqlstr = get_update_heard_agg_fundnum_sqlstr(
-#         mmtceck_h_agg_tablename, kw.amount
-#     )
+    # WHEN
+    generated_update_heard_agg_fundnum_sqlstr = get_update_heard_agg_fundnum_sqlstr(
+        mmtceck_h_agg_tablename, kw.quota
+    )
 
-#     # THEN
-#     expected_sqlstr = f"""
-# WITH {kw.mmtunit} AS (
-#     SELECT {kw.moment_rope}, {kw.c400_number}
-#     FROM {mmtunit_h_agg_tablename}
-#     GROUP BY {kw.moment_rope}, {kw.c400_number}
-# ),
-# enriched AS (
-#     SELECT
-#         dst2_table.{kw.spark_num},
-#         dst2_table.{kw.moment_rope},
-#         {kw.tshfund}.{kw.otx_fund} - {kw.tshfund}.{kw.inx_fund} AS {kw.inx_epoch_diff},
-#         {kw.mmtunit}.{kw.c400_number}
-#     FROM {mmtceck_h_agg_tablename} as dst2_table
-#     LEFT JOIN {tshfund_h_agg_tablename} as {kw.tshfund}
-#         ON {kw.tshfund}.{kw.spark_num} = (
-#             SELECT MAX(n2.{kw.spark_num})
-#             FROM {tshfund_h_agg_tablename} as n2
-#             WHERE n2.{kw.spark_num} <= dst2_table.{kw.spark_num}
-#                 AND dst2_table.{kw.moment_rope} LIKE n2.{kw.moment_rope} || '%'
-#         )
-#     LEFT JOIN {kw.mmtunit}
-#         ON {kw.mmtunit}.{kw.moment_rope} = {kw.tshfund}.{kw.moment_rope}
-# )
-# UPDATE {mmtceck_h_agg_tablename} as dst_table
-# SET {kw.amount}_inx = mod(
-#     dst_table.{kw.amount_otx} + IFNULL(enriched.{kw.inx_epoch_diff}, 0)
-#     , IFNULL(enriched.{kw.c400_number} * {c400_leap_length}, {DEFAULT_EPOCH_LENGTH})
-#     )
-# FROM enriched
-# WHERE enriched.{kw.spark_num} = dst_table.{kw.spark_num}
-#     AND enriched.{kw.moment_rope} = dst_table.{kw.moment_rope}
-# ;
-# """
-#     assert generated_update_heard_agg_fundnum_sqlstr == expected_sqlstr
+    # THEN
+    expected_sqlstr = f"""
+WITH {kw.mmtunit} AS (
+    SELECT {kw.moment_rope}, {kw.c400_number}
+    FROM {mmtunit_h_agg_tablename}
+    GROUP BY {kw.moment_rope}, {kw.c400_number}
+),
+enriched AS (
+    SELECT
+        dst2_table.{kw.spark_num},
+        dst2_table.{kw.moment_rope},
+        {kw.tshfund}.{kw.otx_fund} - {kw.tshfund}.{kw.inx_fund} AS {kw.inx_fund_diff},
+        {kw.mmtunit}.{kw.c400_number}
+    FROM {mmtceck_h_agg_tablename} as dst2_table
+    LEFT JOIN {tshfund_h_agg_tablename} as {kw.tshfund}
+        ON {kw.tshfund}.{kw.spark_num} = (
+            SELECT MAX(n2.{kw.spark_num})
+            FROM {tshfund_h_agg_tablename} as n2
+            WHERE n2.{kw.spark_num} <= dst2_table.{kw.spark_num}
+                AND dst2_table.{kw.moment_rope} LIKE n2.{kw.moment_rope} || '%'
+        )
+    LEFT JOIN {kw.mmtunit}
+        ON {kw.mmtunit}.{kw.moment_rope} = {kw.tshfund}.{kw.moment_rope}
+)
+UPDATE {mmtceck_h_agg_tablename} as dst_table
+SET {kw.quota}_inx = mod(
+    dst_table.{kw.quota}_otx + IFNULL(enriched.{kw.inx_fund_diff}, 0)
+    , IFNULL(enriched.{kw.c400_number} * {c400_leap_length}, {DEFAULT_EPOCH_LENGTH})
+    )
+FROM enriched
+WHERE enriched.{kw.spark_num} = dst_table.{kw.spark_num}
+    AND enriched.{kw.moment_rope} = dst_table.{kw.moment_rope}
+;
+"""
+    assert generated_update_heard_agg_fundnum_sqlstr == expected_sqlstr
+
+
+def test_get_update_heard_agg_fundnum_sqlstr_ReturnsObj_Scenario0_MMTCECK():
+    # ESTABLISH
+    mmtunit_h_agg_tablename = prime_tbl(kw.momentunit, kw.h_agg)
+    tshfund_h_agg_tablename = prime_tbl(kw.tash_fundnum, kw.h_agg)
+    mmtceck_h_agg_tablename = prime_tbl(kw.moment_ceckbook, kw.h_agg)
+    c400_leap_length = get_c400_constants().c400_leap_length
+
+    # WHEN
+    generated_update_heard_agg_fundnum_sqlstr = get_update_heard_agg_fundnum_sqlstr(
+        mmtceck_h_agg_tablename, kw.amount
+    )
+
+    # THEN
+    expected_sqlstr = f"""
+WITH {kw.mmtunit} AS (
+    SELECT {kw.moment_rope}, {kw.c400_number}
+    FROM {mmtunit_h_agg_tablename}
+    GROUP BY {kw.moment_rope}, {kw.c400_number}
+),
+enriched AS (
+    SELECT
+        dst2_table.{kw.spark_num},
+        dst2_table.{kw.moment_rope},
+        {kw.tshfund}.{kw.otx_fund} - {kw.tshfund}.{kw.inx_fund} AS {kw.inx_fund_diff},
+        {kw.mmtunit}.{kw.c400_number}
+    FROM {mmtceck_h_agg_tablename} as dst2_table
+    LEFT JOIN {tshfund_h_agg_tablename} as {kw.tshfund}
+        ON {kw.tshfund}.{kw.spark_num} = (
+            SELECT MAX(n2.{kw.spark_num})
+            FROM {tshfund_h_agg_tablename} as n2
+            WHERE n2.{kw.spark_num} <= dst2_table.{kw.spark_num}
+                AND dst2_table.{kw.moment_rope} LIKE n2.{kw.moment_rope} || '%'
+        )
+    LEFT JOIN {kw.mmtunit}
+        ON {kw.mmtunit}.{kw.moment_rope} = {kw.tshfund}.{kw.moment_rope}
+)
+UPDATE {mmtceck_h_agg_tablename} as dst_table
+SET {kw.amount}_inx = mod(
+    dst_table.{kw.amount_otx} + IFNULL(enriched.{kw.inx_fund_diff}, 0)
+    , IFNULL(enriched.{kw.c400_number} * {c400_leap_length}, {DEFAULT_EPOCH_LENGTH})
+    )
+FROM enriched
+WHERE enriched.{kw.spark_num} = dst_table.{kw.spark_num}
+    AND enriched.{kw.moment_rope} = dst_table.{kw.moment_rope}
+;
+"""
+    assert generated_update_heard_agg_fundnum_sqlstr == expected_sqlstr
