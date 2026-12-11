@@ -1,0 +1,78 @@
+add to brick config_dict
+  "speech_label": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 2, 
+    "jkeys": {"iux_label": {}, "speech_audie": {}, "speech_num": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_label": {}, "iux_knot": {}, "unknown_str": {}}
+  }, 
+  "speech_name": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 0, 
+    "jkeys": {"iux_name": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_name": {}, "iux_knot": {}, "unknown_str": {}}
+  }, 
+  "speech_rope": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 3, 
+    "jkeys": {"iux_rope": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_rope": {}, "iux_knot": {}, "unknown_str": {}}
+  }, 
+  "speech_title": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 1, 
+    "jkeys": {"iux_title": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_title": {}, "iux_knot": {}, "unknown_str": {}}
+  }, 
+
+
+
+  def test_get_brick_config_dict_ReturnsObj_Scenario0_IsFullyPopulated():
+    # ESTABLISH / WHEN
+    x_brick_config = get_brick_config_dict()
+
+    # THEN
+    assert x_brick_config
+    brick_config_dimens = set(x_brick_config.keys())
+    assert kw.momentunit in brick_config_dimens
+    assert kw.moment_budunit in brick_config_dimens
+    assert kw.moment_ceckbook in brick_config_dimens
+    assert kw.moment_epoch_hour in brick_config_dimens
+    assert kw.moment_epoch_month in brick_config_dimens
+    assert kw.moment_epoch_weekday in brick_config_dimens
+    assert kw.moment_timeoffi in brick_config_dimens
+    assert kw.person_contact_membership in brick_config_dimens
+    assert kw.person_contactunit in brick_config_dimens
+    assert kw.person_plan_awardunit in brick_config_dimens
+    assert kw.person_plan_factunit in brick_config_dimens
+    assert kw.person_plan_laborunit in brick_config_dimens
+    assert kw.person_plan_healerunit in brick_config_dimens
+    assert kw.person_plan_reason_caseunit in brick_config_dimens
+    assert kw.person_plan_reasonunit in brick_config_dimens
+    assert kw.person_planunit in brick_config_dimens
+    assert kw.personunit in brick_config_dimens
+    assert kw.tash_timenum in brick_config_dimens
+    assert kw.jargon_name in brick_config_dimens
+    assert kw.jargon_title in brick_config_dimens
+    assert kw.jargon_label in brick_config_dimens
+    assert kw.jargon_rope in brick_config_dimens
+    assert "speech_name" in brick_config_dimens
+    assert "speech_title" in brick_config_dimens
+    assert "speech_label" in brick_config_dimens
+    assert "speech_rope" in brick_config_dimens
+    assert get_person_dimens().issubset(brick_config_dimens)
+    assert get_moment_dimens().issubset(brick_config_dimens)
+    assert get_tash_dimens().issubset(brick_config_dimens)
+    assert get_jargon_dimens().issubset(brick_config_dimens)
+    assert get_speech_dimens().issubset(brick_config_dimens)
+    gen_all_dimens = get_person_dimens()
+    gen_all_dimens.update(get_moment_dimens())
+    gen_all_dimens.update(get_tash_dimens())
+    gen_all_dimens.update(get_jargon_dimens())
+    gen_all_dimens.update(get_speech_dimens())
+    assert gen_all_dimens == brick_config_dimens
+    assert len(x_brick_config) == 27
+    _validate_brick_config(x_brick_config)

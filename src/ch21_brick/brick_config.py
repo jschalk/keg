@@ -24,6 +24,10 @@ def get_brick_config_dict(brick_categorys: set[str] = None) -> dict:
         return brick_config_dict
 
 
+def get_brick_categorys():
+    return {"person", "moment", "jargon", "tash"}
+
+
 def get_allowed_curds() -> set[str]:
     return {
         "insert_one_time",

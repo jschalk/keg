@@ -42,6 +42,7 @@ from ch21_brick.brick_config import (
     BrickFormatsEnum,
     brick_config_path,
     get_allowed_curds,
+    get_brick_categorys,
     get_brick_config_dict,
     get_brick_dimen_ref,
     get_brick_format_filename,
@@ -832,6 +833,17 @@ def test_brick_config_path_ReturnsObj_Brick() -> str:
     assert brick_config_path() == create_path(chapter_dir, "brick_config.json")
 
 
+def test_get_brick_categorys_ReturnsObj():
+    # ESTABLISH / WHEN
+    brick_categorys = get_brick_categorys()
+    # THEN
+    assert brick_categorys == {kw.person, kw.moment, kw.jargon, kw.tash}
+    expected_brick_categorys = set()
+    for brick_dimen_dict in get_brick_config_dict().values():
+        expected_brick_categorys.add(brick_dimen_dict.get(kw.brick_category))
+    assert expected_brick_categorys == brick_categorys
+
+
 def test_brick_config_UsesAliasedImport():
     # ESTABLISH the ch21_brick.brick_config module
     from ch21_brick import brick_config as brick_config_module
@@ -914,10 +926,6 @@ def test_get_brick_config_dict_ReturnsObj_Scenario0_IsFullyPopulated():
     assert gen_all_dimens == brick_config_dimens
     assert len(x_brick_config) == 23
     _validate_brick_config(x_brick_config)
-
-
-def get_brick_categorys():
-    return {kw.person, kw.moment, kw.jargon, kw.tash}
 
 
 def _validate_brick_config(x_brick_config: dict):
