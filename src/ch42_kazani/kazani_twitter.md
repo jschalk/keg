@@ -534,3 +534,23 @@ In response to Stocko @_Stocko_<br>
 > sell them for scrap metal, wire the money to your foreign bank account, emigrate
 > 
 > many such cases
+
+
+**December 11, 2026**<br>
+In response to L @benghazi_ebooks<br>
+*I think the “I understand why Stalin and Lenin killed everyone” rhetoric is very funny in times like these because the people who say this very much do not mean it regarding violent crime. You know, any of the stuff that matters*
+
+> People advocating for unlimited violence against an outgroup can never possibly imagine how they themselves may (= that means will) be an outgroup, and on the receiving end of it all
+> 
+> It *always* comes as a surprise
+
+
+**December 12, 2026**<br>
+> What the Russian example shows is that:
+> 
+> 1. The rule of intelligence & security services causes a deeply degenerative effect, on state and on society, and in most unforeseeable ways.
+> 
+> 2. Security services can be either a slave of a state, or its master. There is no middle ground
+
+Different thread:
+> <div align="center"><img src="images/pray_to_be_with_the_victorious.jpg" alt="Quote from book about praying to be on the victorious side because of the benefits." width="300"></div>
