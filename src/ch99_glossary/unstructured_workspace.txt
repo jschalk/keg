@@ -1,3 +1,25 @@
+# Introduction to Kegology: Fatherhood
+
+**Author:** Emmanuel Schalk<br>
+**Date:** 2026-11-01<br>
+**Status:** Currently just a draft<br>
+**Date complete:** <br>
+
+> Ahhh What? How?
+
+---
+
+I learned to be a man in El Paso, TX, New York City, and Versailles France. <br>
+In El Paso I learned that being a man meant being a father and drinking beer. <br>
+In New York I learned that being a man meant having lots of lovers and drinking beer. <br>
+In France I learned that being a man mean being a father, having lots of lovers, and drinking wine. 
+
+All these different cultures...
+
+Note on humor: Comedy is a truly wonderful art form. I won't talk more about why it's wonderful, it just is.
+
+
+
 add to brick config_dict
     "speech_label": {
     "allowed_crud": "insert_one_time", 
