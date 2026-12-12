@@ -143,7 +143,7 @@ What do you see on the diagram above?
 
 It represents a peculiar position of young Stalin within the Lenin’s structure of power
 
-He stands very low. Other shills, high above, absolutely do not consider him as an equal. Unlike these more experienced, more sophisticated shills he did not have much reputation, or clout, or network of vassals worth to be spoken of.
+He stands very low. Other shills, high above, absolutely do not consider him as an equal. Unlike these more experienced, more sophisticated shills he did not have much reputation, or clout, or network of vassals worthy of respect.
 
 What he had - and that was all he had - was the personal contact with the Old Man
 

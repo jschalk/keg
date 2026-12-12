@@ -851,6 +851,7 @@
   "speech_rope": "Speech module. Definition needed.", 
   "speech_title": "Speech module. Definition needed.", 
   "SpeechInt": "Integer for tracking Speechs. int first used in ch19", 
+  "spoken": "Word used for the act of creating ideas for speech_audie (the audience for a speech)", 
   "Spring": "New things pop into being", 
   "spring": "New things pop into being", 
   "sqlite_datatype": "Definition needed.", 

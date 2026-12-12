@@ -1052,6 +1052,7 @@
   "speech_num": {"valid_ch": "19, 21"}, 
   "speech_rope": {"valid_ch": "19"}, 
   "speech_title": {"valid_ch": "19"}, 
+  "spoken": {"valid_ch": "19"}, 
   "spring": {"valid_ch": "44, 45, 46"}, 
   "sqlite_datatype": {"valid_ch": "8, 9, 20, 21, 33"}, 
   "src": {

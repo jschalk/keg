@@ -1810,6 +1810,7 @@ class Ch19Keywords(str, Enum):
     speech_num = "speech_num"
     speech_rope = "speech_rope"
     speech_title = "speech_title"
+    spoken = "spoken"
     src = "src"
     stop_want = "stop_want"
     take_force = "take_force"
