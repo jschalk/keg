@@ -6,7 +6,6 @@
 **Notes:** Archive of smaller Kamil Kazani tweet threads. Longer ones may be turned into articles.<br>
 **Copied to Keg:** 2026-06-09<br>
 
-TODO create article for https://x.com/kamilkazani/status/1653002090233438209
 
 
 **Mar 14, 2024**<br>
