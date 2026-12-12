@@ -553,4 +553,4 @@ In response to L @benghazi_ebooks<br>
 > 2. Security services can be either a slave of a state, or its master. There is no middle ground
 
 Different thread:
-> <div align="center"><img src="images/pray_to_be_with_the_victorious.jpg" alt="Quote from book about praying to be on the victorious side because of the benefits." width="300"></div>
+> <div align="center"><img src="images/pray_to_be_with_the_victorious.webp" alt="Quote from book about praying to be on the victorious side because of the benefits." width="300"></div>
