@@ -3876,6 +3876,16 @@ class Ch35Keywords(str, Enum):
         return self.value
 
 
+class Ch37Keywords(str, Enum):
+    ch37 = "ch37"
+    day = "day"
+    src = "src"
+    tann = "tann"
+
+    def __str__(self):
+        return self.value
+
+
 class Ch40Keywords(str, Enum):
     Article = "Article"
     article = "article"
