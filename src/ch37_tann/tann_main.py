@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 
+# _EmotionGoal_Exists():
+#     emotiongoal = EmotionGoal()
+
 
 @dataclass
 class TannGoal:

@@ -3877,8 +3877,10 @@ class Ch35Keywords(str, Enum):
 
 
 class Ch37Keywords(str, Enum):
+    Emotion = "Emotion"
     ch37 = "ch37"
     day = "day"
+    emotion = "emotion"
     src = "src"
     tann = "tann"
 
@@ -3901,6 +3903,7 @@ class Ch41Keywords(str, Enum):
     American = "American"
     Border = "Border"
     Emmanuel = "Emmanuel"
+    Emotion = "Emotion"
     Excel = "Excel"
     Geo = "Geo"
     God = "God"
@@ -3927,6 +3930,7 @@ class Ch41Keywords(str, Enum):
     dimen = "dimen"
     dimens = "dimens"
     duration = "duration"
+    emotion = "emotion"
     epoch = "epoch"
     excel = "excel"
     fact = "fact"

@@ -34,6 +34,7 @@
   "Duck": {"valid_ch": ""}, 
   "Eastday": {"valid_ch": "14, 23"}, 
   "Emmanuel": {"valid_ch": "23, 41, 42, 43, 44, 45, 46, 90"}, 
+  "Emotion": {"valid_ch": "37, 41"}, 
   "Empire": {"valid_ch": "42"}, 
   "Epoch": {"valid_ch": "14, 15, 16, 31, 95"}, 
   "EpochLabel": {"semantic_type": "str", "valid_ch": "14, 16, 95"}, 
@@ -460,6 +461,7 @@
   "drift": {"valid_ch": ""}, 
   "duck": {"valid_ch": "20"}, 
   "duration": {"valid_ch": "14, 41, 45"}, 
+  "emotion": {"valid_ch": "37, 41"}, 
   "empire": {"valid_ch": "42"}, 
   "epoch": {
     "valid_ch": "14, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 30, 31, 32, 33, 41, 63, 90, 95, 97"
