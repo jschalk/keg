@@ -2,7 +2,7 @@ from ch08_person_logic.person_main import personunit_shop
 from ch12_bud.cell_main import cellunit_get_from_dict, cellunit_shop
 from ch12_bud.test._util.ch12_examples import (
     example_casa_clean_factunit as clean_factunit,
-    example_casa_dirty_factunit as dirty_factunit,
+    example_casa_messy_factunit as messy_factunit,
     example_sky_blue_factunit as sky_blue_factunit,
 )
 from ch99_glossary.ch_keyword import Ch12Keywords as kw, ExampleStrs as exx
@@ -118,10 +118,10 @@ def test_CellUnit_to_dict_ReturnsObj_Scenario2_WithMoreParameters():
     bob_sue_quota300 = 300
     bob_sue_mandate444 = 444
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sky_blue_fact = sky_blue_factunit()
     bob_sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    bob_sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    bob_sue_found_factunits = {messy_fact.fact_context: messy_fact}
     bob_sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     x_cellunit = cellunit_shop(
         bob_sue_bud_person,
@@ -166,7 +166,7 @@ def test_CellUnit_to_dict_ReturnsObj_Scenario2_WithMoreParameters():
         == personunit_shop(bob_sue_bud_person).to_dict()
     )
     bob_sue_personspark_fact_dicts = {clean_fact.fact_context: clean_fact.to_dict()}
-    bob_sue_found_fact_dicts = {dirty_fact.fact_context: dirty_fact.to_dict()}
+    bob_sue_found_fact_dicts = {messy_fact.fact_context: messy_fact.to_dict()}
     bob_sue_boss_fact_dicts = {sky_blue_fact.fact_context: sky_blue_fact.to_dict()}
     assert x_cell_dict.get(kw.personspark_facts) == bob_sue_personspark_fact_dicts
     assert x_cell_dict.get(kw.found_facts) == bob_sue_found_fact_dicts
@@ -194,10 +194,10 @@ def test_cellunit_get_from_dict_ReturnsObj_Scenario1():
     bob_sue_mana_grain2 = 2
     bob_sue_quota300 = 300
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sky_blue_fact = sky_blue_factunit()
     bob_sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    bob_sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    bob_sue_found_factunits = {messy_fact.fact_context: messy_fact}
     bob_sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     bob_sue_person = personunit_shop(bob_sue_bud_person)
     bob_sue_person.add_contactunit(exx.sue)

@@ -67,11 +67,11 @@ def get_sue_personunit() -> PersonUnit:
     mop_fancy_rope = sue_person.make_rope(mop_rope, "use fancy mop")
     sweep_rope = sue_person.make_rope(clean_rope, "sweep")
     tidi_rope = sue_person.make_rope(casa_rope, "tidiness")
-    dirty_rope = sue_person.make_rope(tidi_rope, "dirty")
+    messy_rope = sue_person.make_rope(tidi_rope, "messy")
     tidy_rope = sue_person.make_rope(tidi_rope, "tidy")
     sue_person.add_plan(casa_rope, 3)
     sue_person.add_plan(tidi_rope, 7)
-    sue_person.add_plan(dirty_rope, 1)
+    sue_person.add_plan(messy_rope, 1)
     sue_person.add_plan(tidy_rope, 3)
     sue_person.add_plan(clean_rope, 3)
     sue_person.add_plan(mop_rope, 3, pledge=True)
@@ -116,7 +116,7 @@ def get_sue_person_with_facts_and_reasons() -> PersonUnit:
     mop_rope = sue_person.make_rope(clean_rope, "mop")
     sweep_rope = sue_person.make_rope(clean_rope, "sweep")
     tidi_rope = sue_person.make_rope(casa_rope, "tidiness")
-    dirty_rope = sue_person.make_rope(tidi_rope, "dirty")
+    messy_rope = sue_person.make_rope(tidi_rope, "messy")
     tidy_rope = sue_person.make_rope(tidi_rope, "tidy")
     sports_rope = sue_person.make_l1_rope("sports")
     best_rope = sue_person.make_rope(sports_rope, best_sport_str())
@@ -127,7 +127,7 @@ def get_sue_person_with_facts_and_reasons() -> PersonUnit:
     play_soccer_rope = sue_person.make_rope(play_rope, play_soccer_str())
     play_bowl_rope = sue_person.make_rope(play_rope, play_bowl_str())
     play_run_rope = sue_person.make_rope(play_rope, play_run_str())
-    sue_person.add_fact(tidi_rope, dirty_rope, 4, 8)
+    sue_person.add_fact(tidi_rope, messy_rope, 4, 8)
     sue_person.add_fact(best_rope, best_soccer_rope, 1, 7)
     mop_workforceunit = workforceunit_shop()
     mop_workforceunit.add_labor(sue2_str())
@@ -137,8 +137,8 @@ def get_sue_person_with_facts_and_reasons() -> PersonUnit:
     x_plan = "plan_rope"
     x_context = "reason_context"
     x_state = "reason_state"
-    tidi_dirty_jkeys = {x_plan: mop_rope, x_context: tidi_rope, x_state: dirty_rope}
-    swwep_dirty_jkeys = {x_plan: sweep_rope, x_context: tidi_rope, x_state: dirty_rope}
+    tidi_messy_jkeys = {x_plan: mop_rope, x_context: tidi_rope, x_state: messy_rope}
+    swwep_messy_jkeys = {x_plan: sweep_rope, x_context: tidi_rope, x_state: messy_rope}
     soccer_soccer_jkeys = {
         x_plan: play_soccer_rope,
         x_context: best_rope,
@@ -165,8 +165,8 @@ def get_sue_person_with_facts_and_reasons() -> PersonUnit:
         x_context: best_rope,
         x_state: best_run_rope,
     }
-    person_plan_reason_caseunit_set_obj(sue_person, tidi_dirty_jkeys)
-    person_plan_reason_caseunit_set_obj(sue_person, swwep_dirty_jkeys)
+    person_plan_reason_caseunit_set_obj(sue_person, tidi_messy_jkeys)
+    person_plan_reason_caseunit_set_obj(sue_person, swwep_messy_jkeys)
     person_plan_reason_caseunit_set_obj(sue_person, soccer_soccer_jkeys)
     person_plan_reason_caseunit_set_obj(sue_person, soccer_run_jkeys)
     person_plan_reason_caseunit_set_obj(sue_person, soccer_tidy_jkeys)

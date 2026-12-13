@@ -868,12 +868,12 @@ def test_insert_job_obj_CreatesTableRows_Scenario0(cursor0: Cursor):
     casa_rope = sue_person.make_l1_rope("casa")
     situation_rope = sue_person.make_l1_rope(kw.reason_active)
     clean_rope = sue_person.make_rope(situation_rope, "clean")
-    dirty_rope = sue_person.make_rope(situation_rope, "dirty")
+    messy_rope = sue_person.make_rope(situation_rope, "messy")
     sue_person.add_plan(casa_rope)
     sue_person.add_plan(clean_rope)
-    sue_person.add_plan(dirty_rope)
+    sue_person.add_plan(messy_rope)
     sue_person.edit_plan_attr(
-        casa_rope, reason_context=situation_rope, reason_case=dirty_rope
+        casa_rope, reason_context=situation_rope, reason_case=messy_rope
     )
     sue_person.edit_plan_attr(casa_rope, awardunit=awardunit_shop(exx.run))
     sue_person.edit_plan_attr(casa_rope, healerunit=healerunit_shop({exx.bob}))

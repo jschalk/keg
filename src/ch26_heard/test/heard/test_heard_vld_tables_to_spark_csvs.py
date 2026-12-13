@@ -93,14 +93,14 @@ def test_etl_heard_vld_to_gold_spark_person_csvs_CreatesCSVs_Scenario1_person_pl
     casa_rope = create_rope(exx.a23, exx.casa)
     clean_rope = create_rope(casa_rope, exx.clean)
     mop_rope = create_rope(clean_rope, exx.mop)
-    dirty_rope = create_rope(exx.a23, exx.dirtyness)
+    messy_rope = create_rope(exx.a23, exx.messyness)
     insert_raw_sqlstr = f"""
 INSERT INTO {put_agg_tablename} (
 {kw.spark_num},{kw.spark_face},{kw.person_name},{kw.plan_rope},{kw.reason_context},{kw.active_requisite},{kw.knot})
 VALUES
-  ({spark3},'{sue_inx}','{bob_inx}','{mop_rope}','{dirty_rope}',NULL,'{x_knot}')
-, ({spark7},'{sue_inx}','{bob_inx}','{mop_rope}','{dirty_rope}',NULL,'{x_knot}')
-, ({spark7},'{sue_inx}','{bob_inx}','{mop_rope}','{dirty_rope}',NULL,'{x_knot}')
+  ({spark3},'{sue_inx}','{bob_inx}','{mop_rope}','{messy_rope}',NULL,'{x_knot}')
+, ({spark7},'{sue_inx}','{bob_inx}','{mop_rope}','{messy_rope}',NULL,'{x_knot}')
+, ({spark7},'{sue_inx}','{bob_inx}','{mop_rope}','{messy_rope}',NULL,'{x_knot}')
 ;
 """
     # print(insert_raw_sqlstr)
@@ -122,11 +122,11 @@ VALUES
     # print(f"{e3_put_csv=}")
     print(f"{e7_put_csv=}")
     expected_e3_put_csv = f"""{kw.spark_num},{kw.spark_face},{kw.person_name},{kw.plan_rope},{kw.reason_context},{kw.active_requisite},{kw.knot}\r
-3,Suzy,{bob_inx},{mop_rope},{dirty_rope},,;\r
+3,Suzy,{bob_inx},{mop_rope},{messy_rope},,;\r
 """
     expected_e7_put_csv = f"""{kw.spark_num},{kw.spark_face},{kw.person_name},{kw.plan_rope},{kw.reason_context},{kw.active_requisite},{kw.knot}\r
-7,Suzy,{bob_inx},{mop_rope},{dirty_rope},,;\r
-7,Suzy,{bob_inx},{mop_rope},{dirty_rope},,;\r
+7,Suzy,{bob_inx},{mop_rope},{messy_rope},,;\r
+7,Suzy,{bob_inx},{mop_rope},{messy_rope},,;\r
 """
     assert e3_put_csv == expected_e3_put_csv
     assert e7_put_csv == expected_e7_put_csv

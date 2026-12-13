@@ -7,7 +7,7 @@ def get_ropeterm_description_md() -> str:
     clean_rope = create_rope(casa_rope, "clean")
     vacuum_rope = create_rope(clean_rope, "vacuum")
     appearance_rope = create_rope(casa_rope, "appearance")
-    dirty_rope = create_rope(appearance_rope, "dirty")
+    messy_rope = create_rope(appearance_rope, "messy")
     un_str = "UN"
     usa_str = "USA"
     texas_str = "Texas"
@@ -101,7 +101,7 @@ The first step to making connections is to define the knot. Then label things th
 Example RopeTerms with knot ";":
 apple_moon_rope = ";apple;orchard;things Sue loves;moon;"
 vacuum_rope = "{vacuum_rope}"
-dirty_rope = "{dirty_rope}"
+messy_rope = "{messy_rope}"
 usa_texas_rope = "{un_usa_texas_rope}"
 un_texas_rope = "{un_texas_rope}"
 - **FirstLabel**: The first label in a RopeTerm. Example "UN" in "{un_usa_texas_rope}"

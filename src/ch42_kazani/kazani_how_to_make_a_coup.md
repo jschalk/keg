@@ -181,7 +181,7 @@ The surest way to gain power, is to be invited into this network, in a junior, a
 
 And what you need to join the cabal, is to becomes useful to it in some capacity. How you can be useful, that is another question. In Napoleon’s case, it was his military capability, combined with his readiness to execute his masters’ orders, no questions asked. Starting from this lowly position, he would gradually work his way up. But the original act of joining the cabal was absolutely necessary, for his career.
 
-What is important here, is that in 1795, he joined the clique of Paul Barras, and from this point was known as a capable and reliable servant, who would do the job delegated by his political superiors, no matter how bloody or how dirty. That gave him his initial political capital, and his major appointments in the army
+What is important here, is that in 1795, he joined the clique of Paul Barras, and from this point was known as a capable and reliable servant, who would do the job delegated by his political superiors, no matter how bloody or how messy. That gave him his initial political capital, and his major appointments in the army
 
 (When appointed as the commander of the army of Italy, he was initially met by the scepticism of other generals, who saw him as a political appointee. And they were absolutely right about that. He was)
 
@@ -273,7 +273,7 @@ Time after time, the ruling clique sent out its pet generals to suppress mutinie
 
 For that to happen, he needed a “sword”
 
-A killer, a hitman, to do the dirty work for his political superior
+A killer, a hitman, to do the messy work for his political superior
 
 All he needed was a general, ready play the role of a pawn
 

@@ -122,7 +122,7 @@ I really like this letter of Stalin to a Soviet poet, who complained for being p
 
 What does the comrade Stalin respond to these allegations?
 
-All of that is the decision of Central Committee of the Communist Party. Now if you are implying that the decisions of Central Committee does not in fact belong to the Central Committee, and is but the personal decision of Stalin, than, well, that is too much. It is a dirty, unclean allegation on your behalf. Decision against you, it was taken by everyone and voted for be every member of the committee (Stalin, Molotov, Kaganovich), unanimously. How could it be otherwise?
+All of that is the decision of Central Committee of the Communist Party. Now if you are implying that the decisions of Central Committee does not in fact belong to the Central Committee, and is but the personal decision of Stalin, than, well, that is too much. It is a messy, unclean allegation on your behalf. Decision against you, it was taken by everyone and voted for be every member of the committee (Stalin, Molotov, Kaganovich), unanimously. How could it be otherwise?
 
 
 You see? What is Stalin doing here? He is pretending to not understand things
@@ -137,7 +137,7 @@ Admitting Stalin has power is anti Stalinist
 
 Denying Stalin has power is Stalinist
 
-Loyalty to the regime, and loyalty to Stalin includes the art of not noticing and not understandings things such as the fact that every “decision of Central Committee” is actually the personal decision of Joseph Stalin, and all his other “colleagues” are merely slaves dancing under his tune. Still, noticing all of that is a weird, dirty conspiracy theory, almost on a verge of rebellion.
+Loyalty to the regime, and loyalty to Stalin includes the art of not noticing and not understandings things such as the fact that every “decision of Central Committee” is actually the personal decision of Joseph Stalin, and all his other “colleagues” are merely slaves dancing under his tune. Still, noticing all of that is a weird, messy conspiracy theory, almost on a verge of rebellion.
 
 ## Footnotes
 

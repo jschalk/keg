@@ -21,7 +21,7 @@ from datetime import datetime
 from enum import Enum
 from plotly.graph_objects import Figure as plotly_Figure, Scatter as plotly_Scatter
 
-DIRTYNESS_STR = "dirtyness"
+messyNESS_STR = "messyness"
 FIVE_STR = "five"
 WK_STR = "wk"
 WED_STR = "Wed"
@@ -31,7 +31,7 @@ MOP_ROPE = BOB_PERSON.make_l1_rope(exx.mop)
 SWEEP_ROPE = BOB_PERSON.make_l1_rope(exx.sweep)
 SCRUB_ROPE = BOB_PERSON.make_l1_rope(exx.scrub)
 CLEAN_ROPE = BOB_PERSON.make_l1_rope(exx.clean)
-DIRTYNESS_ROPE = BOB_PERSON.make_rope(CLEAN_ROPE, DIRTYNESS_STR)
+messyNESS_ROPE = BOB_PERSON.make_rope(CLEAN_ROPE, messyNESS_STR)
 TIME_ROPE = BOB_PERSON.make_l1_rope(kw.time)
 FIVE_ROPE = BOB_PERSON.make_rope(TIME_ROPE, FIVE_STR)
 FIVE_DAY_ROPE = BOB_PERSON.make_rope(FIVE_ROPE, kw.day)
@@ -51,7 +51,7 @@ class Ch14ExampleStrs(str, Enum):
     Bob = exx.bob
     casa_str = exx.casa
     clean_str = exx.clean
-    dirtyness_str = DIRTYNESS_STR
+    messyness_str = messyNESS_STR
     five_str = FIVE_STR
     mop_str = exx.mop
     wk_str = WK_STR
@@ -63,7 +63,7 @@ class Ch14ExampleStrs(str, Enum):
     scrub_str = exx.scrub
     scrub_rope = SCRUB_ROPE
     clean_rope = CLEAN_ROPE
-    dirtyness_rope = DIRTYNESS_ROPE
+    messyness_rope = messyNESS_ROPE
     time_rope = TIME_ROPE
     five_rope = FIVE_ROPE
     day_rope = FIVE_DAY_ROPE

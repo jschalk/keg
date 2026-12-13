@@ -25,8 +25,8 @@ def test_get_person_root_facts_dict_ReturnsObj_Scenario1_factunits_Exist():
     sue_person = personunit_shop(exx.sue)
     casa_rope = sue_person.make_l1_rope("casa")
     clean_rope = sue_person.make_l1_rope("clean")
-    dirty_rope = sue_person.make_l1_rope("dirty")
-    sue_person.add_fact(casa_rope, dirty_rope, create_missing_plans=True)
+    messy_rope = sue_person.make_l1_rope("messy")
+    sue_person.add_fact(casa_rope, messy_rope, create_missing_plans=True)
 
     # WHEN
     sue_fact_dict = get_person_root_facts_dict(sue_person)
@@ -35,9 +35,9 @@ def test_get_person_root_facts_dict_ReturnsObj_Scenario1_factunits_Exist():
     assert sue_fact_dict.get(casa_rope) != None
     casa_fact_dict = sue_fact_dict.get(casa_rope)
     assert casa_fact_dict.get(kw.fact_context) == casa_rope
-    assert casa_fact_dict.get(kw.fact_state) == dirty_rope
+    assert casa_fact_dict.get(kw.fact_state) == messy_rope
     expected_sue_fact_dict = {
-        casa_rope: {kw.fact_context: casa_rope, kw.fact_state: dirty_rope}
+        casa_rope: {kw.fact_context: casa_rope, kw.fact_state: messy_rope}
     }
     print(f"{sue_fact_dict=}")
     print(f"{expected_sue_fact_dict=}")
@@ -49,11 +49,11 @@ def test_get_person_root_facts_dict_ReturnsObj_Scenario2_factunits_Exist():
     sue_person = personunit_shop(exx.sue)
     casa_rope = sue_person.make_l1_rope("casa")
     clean_rope = sue_person.make_l1_rope("clean")
-    dirty_rope = sue_person.make_l1_rope("dirty")
-    dirty_reason_lower = 10
-    dirty_reason_upper = 13
+    messy_rope = sue_person.make_l1_rope("messy")
+    messy_reason_lower = 10
+    messy_reason_upper = 13
     sue_person.add_fact(
-        casa_rope, dirty_rope, dirty_reason_lower, dirty_reason_upper, True
+        casa_rope, messy_rope, messy_reason_lower, messy_reason_upper, True
     )
 
     # WHEN
@@ -63,15 +63,15 @@ def test_get_person_root_facts_dict_ReturnsObj_Scenario2_factunits_Exist():
     assert sue_fact_dict.get(casa_rope) != None
     casa_fact_dict = sue_fact_dict.get(casa_rope)
     assert casa_fact_dict.get(kw.fact_context) == casa_rope
-    assert casa_fact_dict.get(kw.fact_state) == dirty_rope
-    assert casa_fact_dict.get("fact_lower") == dirty_reason_lower
-    assert casa_fact_dict.get("fact_upper") == dirty_reason_upper
+    assert casa_fact_dict.get(kw.fact_state) == messy_rope
+    assert casa_fact_dict.get("fact_lower") == messy_reason_lower
+    assert casa_fact_dict.get("fact_upper") == messy_reason_upper
     expected_sue_fact_dict = {
         casa_rope: {
             kw.fact_context: casa_rope,
-            kw.fact_state: dirty_rope,
-            "fact_lower": dirty_reason_lower,
-            "fact_upper": dirty_reason_upper,
+            kw.fact_state: messy_rope,
+            "fact_lower": messy_reason_lower,
+            "fact_upper": messy_reason_upper,
         }
     }
     print(f"{sue_fact_dict=}")
@@ -97,51 +97,51 @@ def test_set_factunits_to_person_ReturnsObj_Scenario1_Person1FactsChanged():
     # ESTABLISH
     bob_person = personunit_shop("Bob", exx.a23)
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
     clean_rope = bob_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.add_plan(patio_rope)
     bob_person.add_plan(clean_rope)
-    bob_person.add_plan(dirty_rope)
+    bob_person.add_plan(messy_rope)
     bob_person.add_plan(mop_rope, pledge=True)
     bob_person.edit_plan_attr(
-        mop_rope, reason_context=patio_rope, reason_case=dirty_rope
+        mop_rope, reason_context=patio_rope, reason_case=messy_rope
     )
-    dirty_facts_dict = {
-        patio_rope: {kw.fact_context: patio_rope, kw.fact_state: dirty_rope}
+    messy_facts_dict = {
+        patio_rope: {kw.fact_context: patio_rope, kw.fact_state: messy_rope}
     }
     before_bob_person = copy_deepcopy(bob_person)
-    assert bob_person.get_planroot_factunits_dict() != dirty_facts_dict
+    assert bob_person.get_planroot_factunits_dict() != messy_facts_dict
     assert bob_person.get_planroot_factunits_dict() == {}
     assert bob_person.to_dict() == before_bob_person.to_dict()
 
     # WHEN
-    set_factunits_to_person(bob_person, dirty_facts_dict)
+    set_factunits_to_person(bob_person, messy_facts_dict)
 
     # THEN
     assert bob_person.to_dict() != before_bob_person.to_dict()
-    assert bob_person.get_planroot_factunits_dict() == dirty_facts_dict
+    assert bob_person.get_planroot_factunits_dict() == messy_facts_dict
 
 
 def test_set_factunits_to_person_ReturnsObj_Scenario2_FactUnit_reason_context_DoesNotExistInPerson():
     # ESTABLISH
     bob_person = personunit_shop("Bob", exx.a23)
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
     clean_rope = bob_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.add_plan(patio_rope)
     # bob_person.add_plan(clean_rope)
-    bob_person.add_plan(dirty_rope)
+    bob_person.add_plan(messy_rope)
     bob_person.add_plan(mop_rope, pledge=True)
     bob_person.edit_plan_attr(
-        mop_rope, reason_context=patio_rope, reason_case=dirty_rope
+        mop_rope, reason_context=patio_rope, reason_case=messy_rope
     )
     clean_facts_dict = {
         patio_rope: {kw.fact_context: patio_rope, kw.fact_state: clean_rope}
@@ -164,18 +164,18 @@ def test_set_factunits_to_person_ReturnsObj_Scenario3_FactUnit_reason_context_Wi
     # ESTABLISH
     bob_person = personunit_shop("Bob", exx.a23)
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
     clean_rope = bob_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.add_plan(patio_rope)
     # bob_person.add_plan(clean_rope)
-    bob_person.add_plan(dirty_rope)
+    bob_person.add_plan(messy_rope)
     bob_person.add_plan(mop_rope, pledge=True)
     bob_person.edit_plan_attr(
-        mop_rope, reason_context=patio_rope, reason_case=dirty_rope
+        mop_rope, reason_context=patio_rope, reason_case=messy_rope
     )
 
     weather_str = "weather"
@@ -205,22 +205,22 @@ def test_clear_factunits_from_person_ReturnsObj_Scenario1_FactUnit_Exist():
     # ESTABLISH
     bob_person = personunit_shop("Bob", exx.a23)
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
     clean_rope = bob_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.add_plan(patio_rope)
     # bob_person.add_plan(clean_rope)
-    bob_person.add_plan(dirty_rope)
+    bob_person.add_plan(messy_rope)
     bob_person.add_plan(mop_rope, pledge=True)
     bob_person.edit_plan_attr(
-        mop_rope, reason_context=patio_rope, reason_case=dirty_rope
+        mop_rope, reason_context=patio_rope, reason_case=messy_rope
     )
-    bob_person.add_fact(patio_rope, dirty_rope)
+    bob_person.add_fact(patio_rope, messy_rope)
     patio_facts_dict = {
-        patio_rope: {kw.fact_context: patio_rope, kw.fact_state: dirty_rope}
+        patio_rope: {kw.fact_context: patio_rope, kw.fact_state: messy_rope}
     }
     assert bob_person.get_planroot_factunits_dict() == patio_facts_dict
     assert bob_person.get_planroot_factunits_dict() != {}

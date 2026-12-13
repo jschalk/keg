@@ -36,29 +36,29 @@ def test_person_plan_reason_caseunit_set_obj_SetAttr_Scenario1_Pass_reason_lower
     bob_person = personunit_shop(exx.bob, knot=exx.slash)
     mop_rope = bob_person.make_l1_rope(exx.mop)
     clean_rope = bob_person.make_l1_rope(exx.clean)
-    dirtyness_rope = bob_person.make_rope(clean_rope, exx.dirtyness)
-    bob_person.add_plan(dirtyness_rope)
+    messyness_rope = bob_person.make_rope(clean_rope, exx.messyness)
+    bob_person.add_plan(messyness_rope)
     bob_person.add_plan(mop_rope)
-    dirtyness_reason_lower = 5
-    dirtyness_reason_upper = 7
-    dirtyness_args = {
+    messyness_reason_lower = 5
+    messyness_reason_upper = 7
+    messyness_args = {
         kw.plan_rope: mop_rope,
-        kw.reason_context: dirtyness_rope,
-        kw.reason_state: dirtyness_rope,
-        kw.reason_lower: dirtyness_reason_lower,
-        kw.reason_upper: dirtyness_reason_upper,
+        kw.reason_context: messyness_rope,
+        kw.reason_state: messyness_rope,
+        kw.reason_lower: messyness_reason_lower,
+        kw.reason_upper: messyness_reason_upper,
     }
-    assert not person_plan_reason_caseunit_exists(bob_person, dirtyness_args)
+    assert not person_plan_reason_caseunit_exists(bob_person, messyness_args)
 
     # WHEN
-    person_plan_reason_caseunit_set_obj(person=bob_person, args=dirtyness_args)
+    person_plan_reason_caseunit_set_obj(person=bob_person, args=messyness_args)
 
     # THEN
-    assert person_plan_reason_caseunit_exists(bob_person, dirtyness_args)
-    dirtyness_case = person_plan_reason_caseunit_get_obj(bob_person, dirtyness_args)
-    assert dirtyness_case
-    assert dirtyness_case.reason_lower == dirtyness_reason_lower
-    assert dirtyness_case.reason_upper == dirtyness_reason_upper
+    assert person_plan_reason_caseunit_exists(bob_person, messyness_args)
+    messyness_case = person_plan_reason_caseunit_get_obj(bob_person, messyness_args)
+    assert messyness_case
+    assert messyness_case.reason_lower == messyness_reason_lower
+    assert messyness_case.reason_upper == messyness_reason_upper
 
 
 def test_person_plan_reason_caseunit_set_obj_SetAttr_Scenario2_Pass_reason_divisor():
@@ -66,29 +66,29 @@ def test_person_plan_reason_caseunit_set_obj_SetAttr_Scenario2_Pass_reason_divis
     bob_person = personunit_shop(exx.bob, knot=exx.slash)
     mop_rope = bob_person.make_l1_rope(exx.mop)
     clean_rope = bob_person.make_l1_rope(exx.clean)
-    dirtyness_rope = bob_person.make_rope(clean_rope, exx.dirtyness)
-    bob_person.add_plan(dirtyness_rope)
+    messyness_rope = bob_person.make_rope(clean_rope, exx.messyness)
+    bob_person.add_plan(messyness_rope)
     bob_person.add_plan(mop_rope)
-    dirtyness_reason_lower = 5
-    dirtyness_reason_upper = 7
-    dirtyness_reason_divisor = 11
-    dirtyness_args = {
+    messyness_reason_lower = 5
+    messyness_reason_upper = 7
+    messyness_reason_divisor = 11
+    messyness_args = {
         kw.plan_rope: mop_rope,
-        kw.reason_context: dirtyness_rope,
-        kw.reason_state: dirtyness_rope,
-        kw.reason_lower: dirtyness_reason_lower,
-        kw.reason_upper: dirtyness_reason_upper,
-        kw.reason_divisor: dirtyness_reason_divisor,
+        kw.reason_context: messyness_rope,
+        kw.reason_state: messyness_rope,
+        kw.reason_lower: messyness_reason_lower,
+        kw.reason_upper: messyness_reason_upper,
+        kw.reason_divisor: messyness_reason_divisor,
     }
-    assert not person_plan_reason_caseunit_exists(bob_person, dirtyness_args)
+    assert not person_plan_reason_caseunit_exists(bob_person, messyness_args)
 
     # WHEN
-    person_plan_reason_caseunit_set_obj(bob_person, dirtyness_args)
+    person_plan_reason_caseunit_set_obj(bob_person, messyness_args)
 
     # THEN
-    assert person_plan_reason_caseunit_exists(bob_person, dirtyness_args)
-    dirtyness_case = person_plan_reason_caseunit_get_obj(bob_person, dirtyness_args)
-    assert dirtyness_case
-    assert dirtyness_case.reason_lower == dirtyness_reason_lower
-    assert dirtyness_case.reason_upper == dirtyness_reason_upper
-    assert dirtyness_case.reason_divisor == dirtyness_reason_divisor
+    assert person_plan_reason_caseunit_exists(bob_person, messyness_args)
+    messyness_case = person_plan_reason_caseunit_get_obj(bob_person, messyness_args)
+    assert messyness_case
+    assert messyness_case.reason_lower == messyness_reason_lower
+    assert messyness_case.reason_upper == messyness_reason_upper
+    assert messyness_case.reason_divisor == messyness_reason_divisor

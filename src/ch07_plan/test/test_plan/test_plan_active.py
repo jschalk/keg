@@ -285,67 +285,67 @@ def test_PlanUnit_set_range_inheritors_factheirs_SetsAttrNewFactHeir():
 def test_PlanUnit_set_reasonunit_SetsAttr():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    assert not clean_plan.reasonunits.get(dirty_str)
+    messy_str = "messy"
+    assert not clean_plan.reasonunits.get(messy_str)
 
     # WHEN
-    clean_plan.set_reasonunit(reasonunit_shop(reason_context=dirty_str))
+    clean_plan.set_reasonunit(reasonunit_shop(reason_context=messy_str))
 
     # THEN
-    assert clean_plan.reasonunits.get(dirty_str)
-    x_reasonunit = clean_plan.get_reasonunit(reason_context=dirty_str)
+    assert clean_plan.reasonunits.get(messy_str)
+    x_reasonunit = clean_plan.get_reasonunit(reason_context=messy_str)
     assert x_reasonunit is not None
-    assert x_reasonunit.reason_context == dirty_str
+    assert x_reasonunit.reason_context == messy_str
 
 
 def test_PlanUnit_reasonunit_exists_ReturnsObj():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    assert not clean_plan.reasonunit_exists(dirty_str)
+    messy_str = "messy"
+    assert not clean_plan.reasonunit_exists(messy_str)
 
     # WHEN
-    clean_plan.set_reasonunit(reasonunit_shop(reason_context=dirty_str))
+    clean_plan.set_reasonunit(reasonunit_shop(reason_context=messy_str))
 
     # THEN
-    assert clean_plan.reasonunit_exists(dirty_str)
+    assert clean_plan.reasonunit_exists(messy_str)
 
 
 def test_PlanUnit_get_reasonunit_ReturnsObj():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    clean_plan.set_reasonunit(reasonunit_shop(reason_context=dirty_str))
+    messy_str = "messy"
+    clean_plan.set_reasonunit(reasonunit_shop(reason_context=messy_str))
 
     # WHEN
-    x_reasonunit = clean_plan.get_reasonunit(reason_context=dirty_str)
+    x_reasonunit = clean_plan.get_reasonunit(reason_context=messy_str)
 
     # THEN
     assert x_reasonunit is not None
-    assert x_reasonunit.reason_context == dirty_str
+    assert x_reasonunit.reason_context == messy_str
 
 
 def test_PlanUnit_get_reasonheir_ReturnsObj_Scenario0():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    x_reasonheir = reasonheir_shop(reason_context=dirty_str)
+    messy_str = "messy"
+    x_reasonheir = reasonheir_shop(reason_context=messy_str)
     x_reasonheirs = {x_reasonheir.reason_context: x_reasonheir}
     clean_plan.set_reasonheirs(reasonheirs=x_reasonheirs, person_plan_dict={})
 
     # WHEN
-    z_reasonheir = clean_plan.get_reasonheir(reason_context=dirty_str)
+    z_reasonheir = clean_plan.get_reasonheir(reason_context=messy_str)
 
     # THEN
     assert z_reasonheir is not None
-    assert z_reasonheir.reason_context == dirty_str
+    assert z_reasonheir.reason_context == messy_str
 
 
 def test_PlanUnit_get_reasonheir_ReturnsObj_Scenario1_person_plan_IsEmpty():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    x_reasonheir = reasonheir_shop(dirty_str)
+    messy_str = "messy"
+    x_reasonheir = reasonheir_shop(messy_str)
     x_reasonheirs = {x_reasonheir.reason_context: x_reasonheir}
     clean_plan.set_reasonheirs(reasonheirs=x_reasonheirs, person_plan_dict={})
 
@@ -382,27 +382,27 @@ def test_PlanUnit_set_plan_active_SetAttr_Scenario1_plan_active_hx_ResetToTrue()
 def test_PlanUnit_set_factunit_SetsAttr():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    assert not clean_plan.factunits.get(dirty_str)
+    messy_str = "messy"
+    assert not clean_plan.factunits.get(messy_str)
 
     # WHEN
-    clean_plan.set_factunit(factunit_shop(fact_context=dirty_str))
+    clean_plan.set_factunit(factunit_shop(fact_context=messy_str))
 
     # THEN
-    assert clean_plan.factunits.get(dirty_str)
+    assert clean_plan.factunits.get(messy_str)
 
 
 def test_PlanUnit_factunit_exists_ReturnsObj():
     # ESTABLISH
     clean_plan = planunit_shop(exx.clean)
-    dirty_str = "dirty"
-    assert not clean_plan.factunit_exists(dirty_str)
+    messy_str = "messy"
+    assert not clean_plan.factunit_exists(messy_str)
 
     # WHEN
-    clean_plan.set_factunit(factunit_shop(fact_context=dirty_str))
+    clean_plan.set_factunit(factunit_shop(fact_context=messy_str))
 
     # THEN
-    assert clean_plan.factunit_exists(dirty_str)
+    assert clean_plan.factunit_exists(messy_str)
 
 
 # def test_PlanUnit_set_plan_active_IfFullactive_hxResetToFalse():

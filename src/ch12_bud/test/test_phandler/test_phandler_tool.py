@@ -37,7 +37,7 @@ from ch12_bud.bud_filehandler import (
 from ch12_bud.cell_main import CELLNODE_QUOTA_DEFAULT, cellunit_shop
 from ch12_bud.test._util.ch12_examples import (
     example_casa_clean_factunit as clean_factunit,
-    example_casa_dirty_factunit as dirty_factunit,
+    example_casa_messy_factunit as messy_factunit,
     example_sky_blue_factunit as sky_blue_factunit,
     get_budunit_55_example,
     get_budunit_invalid_example,
@@ -163,8 +163,8 @@ def test_get_personspark_obj_ReturnsObj_Scenario1_FileExists(temp3_fs):
     sue_person = personunit_shop(exx.sue, exx.a23)
     casa_rope = sue_person.make_l1_rope("casa")
     clean_rope = sue_person.make_l1_rope("clean")
-    dirty_rope = sue_person.make_l1_rope("dirty")
-    sue_person.add_fact(casa_rope, dirty_rope, create_missing_plans=True)
+    messy_rope = sue_person.make_l1_rope("messy")
+    sue_person.add_fact(casa_rope, messy_rope, create_missing_plans=True)
     save_person_file(t3_json_path, None, sue_person)
 
     # WHEN
@@ -502,19 +502,19 @@ def test_create_cell_contact_mandate_ledger_json_CreatesFile_Scenario1(
     sue_person.add_contactunit(exx.sue, 3, 5)
     sue_person.add_contactunit(exx.yao, 7, 2)
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sue_person.add_plan(clean_fact.fact_state)
-    sue_person.add_plan(dirty_fact.fact_state)
+    sue_person.add_plan(messy_fact.fact_state)
     casa_rope = sue_person.make_l1_rope("casa")
     mop_rope = sue_person.make_rope(casa_rope, "mop")
     sue_person.add_plan(mop_rope, 1, pledge=True)
-    sue_person.edit_reason(mop_rope, dirty_fact.fact_context, dirty_fact.fact_state)
+    sue_person.edit_reason(mop_rope, messy_fact.fact_context, messy_fact.fact_state)
     sue_person.add_fact(
-        dirty_fact.fact_context, dirty_fact.fact_state, create_missing_plans=True
+        messy_fact.fact_context, messy_fact.fact_state, create_missing_plans=True
     )
     sky_blue_fact = sky_blue_factunit()
     sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    sue_found_factunits = {messy_fact.fact_context: messy_fact}
     sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     sue_cell = cellunit_shop(
         bud_person_name=exx.yao,

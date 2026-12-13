@@ -11,7 +11,7 @@ class DictToolExampleStrs(str, Enum):
     SueAndZia = "SueAndZia"
     casa = "casa"
     clean_str = "clean"
-    dirtyness_str = "dirtyness"
+    messyness_str = "messyness"
     slash_str = "/"
     bowl = "bowl"
     wk_str = "wk"

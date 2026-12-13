@@ -13,7 +13,7 @@ from ch12_bud.cell_main import cellunit_shop
 from ch15_moment.moment_cell import DecreeUnit, set_cell_trees_decrees
 from ch15_moment.test._util.ch15_examples import (
     example_casa_patio_clean_factunit,
-    example_casa_patio_dirty_factunit,
+    example_casa_patio_messy_factunit,
     get_bob_mop_with_reason_personunit_example,
     get_bob_mop_without_reason_personunit_example,
 )
@@ -192,15 +192,15 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario3_Depth1And_boss_facts(
     bob_sue_personadjust = get_bob_mop_with_reason_personunit_example()
     bob_sue_personadjust.set_person_name(exx.sue)
     # create cell file
-    dirty_fact = example_casa_patio_dirty_factunit()
-    dirty_facts = {dirty_fact.fact_context: dirty_fact}
+    messy_fact = example_casa_patio_messy_factunit()
+    messy_facts = {messy_fact.fact_context: messy_fact}
     bob_cell = cellunit_shop(
         exx.bob,
         bob_ancs,
         spark_num=e7,
         celldepth=2,
         personadjust=bob_personadjust,
-        personspark_facts=dirty_facts,
+        personspark_facts=messy_facts,
     )
     bob_sue_cell = cellunit_shop(
         exx.bob,
@@ -220,8 +220,8 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario3_Depth1And_boss_facts(
     set_cell_trees_decrees(mstr_dir, a23_lasso)
 
     # THEN
-    assert cellunit_get_from_dir(bob_root_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == dirty_facts
+    assert cellunit_get_from_dir(bob_root_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == messy_facts
 
 
 def test_set_cell_trees_decrees_SetsChildCells_Scenario4_Depth3And_boss_facts(
@@ -247,15 +247,15 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario4_Depth3And_boss_facts(
     bsy_zia_ba = get_bob_mop_with_reason_personunit_example()
     bsy_zia_ba.set_person_name(exx.zia)
     # create cell file
-    dirty_fact = example_casa_patio_dirty_factunit()
-    dirty_facts = {dirty_fact.fact_context: dirty_fact}
+    messy_fact = example_casa_patio_messy_factunit()
+    messy_facts = {messy_fact.fact_context: messy_fact}
     bob_cell = cellunit_shop(
         exx.bob,
         bob_ancs,
         spark_num=e7,
         celldepth=4,
         personadjust=bob_personadjust,
-        personspark_facts=dirty_facts,
+        personspark_facts=messy_facts,
     )
     b_sue_cell = cellunit_shop(exx.bob, b_sue_ancs, e7, 0, personadjust=b_sue_ba)
     bs_yao_cell = cellunit_shop(exx.bob, bs_yao_ancs, e7, 0, personadjust=bs_yao_ba)
@@ -277,10 +277,10 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario4_Depth3And_boss_facts(
     set_cell_trees_decrees(mstr_dir, a23_lasso)
 
     # THEN
-    assert cellunit_get_from_dir(bob_root_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_yao_zia_dir).boss_facts == dirty_facts
+    assert cellunit_get_from_dir(bob_root_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_yao_zia_dir).boss_facts == messy_facts
 
 
 def test_set_cell_trees_decrees_SetsChildCells_Scenario5_Depth2And_boss_facts(
@@ -306,15 +306,15 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario5_Depth2And_boss_facts(
     bsy_zia_ba = get_bob_mop_with_reason_personunit_example()
     bsy_zia_ba.set_person_name(exx.zia)
     # create cell file
-    dirty_fact = example_casa_patio_dirty_factunit()
-    dirty_facts = {dirty_fact.fact_context: dirty_fact}
+    messy_fact = example_casa_patio_messy_factunit()
+    messy_facts = {messy_fact.fact_context: messy_fact}
     bob_cell = cellunit_shop(
         exx.bob,
         bob_ancs,
         spark_num=e7,
         celldepth=2,
         personadjust=bob_personadjust,
-        personspark_facts=dirty_facts,
+        personspark_facts=messy_facts,
     )
     b_sue_cell = cellunit_shop(exx.bob, b_sue_ancs, e7, 0, personadjust=b_sue_ba)
     bs_yao_cell = cellunit_shop(exx.bob, bs_yao_ancs, e7, 0, personadjust=bs_yao_ba)
@@ -336,9 +336,9 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario5_Depth2And_boss_facts(
     set_cell_trees_decrees(mstr_dir, a23_lasso)
 
     # THEN
-    assert cellunit_get_from_dir(bob_root_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == dirty_facts
+    assert cellunit_get_from_dir(bob_root_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == messy_facts
     assert cellunit_get_from_dir(bob_sue_yao_zia_dir).boss_facts == {}
 
 
@@ -367,15 +367,15 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario6_boss_facts_ResetAtEachC
     bsy_zia_ba = get_bob_mop_with_reason_personunit_example()
     bsy_zia_ba.set_person_name(exx.zia)
     # create cell file
-    dirty_fact = example_casa_patio_dirty_factunit()
-    dirty_facts = {dirty_fact.fact_context: dirty_fact}
+    messy_fact = example_casa_patio_messy_factunit()
+    messy_facts = {messy_fact.fact_context: messy_fact}
     bob_cell = cellunit_shop(
         exx.bob,
         bob_ancs,
         spark_num=e7,
         celldepth=3,
         personadjust=bob_personadjust,
-        personspark_facts=dirty_facts,
+        personspark_facts=messy_facts,
     )
     b_sue_cell = cellunit_shop(exx.bob, b_sue_ancs, e7, 0, personadjust=b_sue_ba)
     bs_yao_cell = cellunit_shop(exx.bob, bs_yao_ancs, e7, 0)
@@ -398,7 +398,7 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario6_boss_facts_ResetAtEachC
     set_cell_trees_decrees(mstr_dir, a23_lasso)
 
     # THEN
-    assert cellunit_get_from_dir(bob_root_dir).boss_facts == dirty_facts
+    assert cellunit_get_from_dir(bob_root_dir).boss_facts == messy_facts
     assert cellunit_get_from_dir(bob_sue_dir).boss_facts == {}
     clean_facts = {clean_fact.fact_context: clean_fact}
     assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == clean_facts
@@ -428,15 +428,15 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario7_NoCell_GetPersonSpark(
     bsy_zia_ba = get_bob_mop_with_reason_personunit_example()
     bsy_zia_ba.set_person_name(exx.zia)
     # create cell file
-    dirty_fact = example_casa_patio_dirty_factunit()
-    dirty_facts = {dirty_fact.fact_context: dirty_fact}
+    messy_fact = example_casa_patio_messy_factunit()
+    messy_facts = {messy_fact.fact_context: messy_fact}
     bob_cell = cellunit_shop(
         exx.bob,
         bob_ancs,
         spark_num=e7,
         celldepth=4,
         personadjust=bob_personadjust,
-        personspark_facts=dirty_facts,
+        personspark_facts=messy_facts,
     )
     b_sue_cell = cellunit_shop(exx.bob, b_sue_ancs, e7, 0, personadjust=b_sue_ba)
     # bs_yao_cell = cellunit_shop(exx.bob, bs_yao_ancs, e7, 0, personadjust=bs_yao_ba)
@@ -460,7 +460,7 @@ def test_set_cell_trees_decrees_SetsChildCells_Scenario7_NoCell_GetPersonSpark(
     set_cell_trees_decrees(mstr_dir, a23_lasso)
 
     # THEN
-    assert cellunit_get_from_dir(bob_root_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == dirty_facts
-    assert cellunit_get_from_dir(bob_sue_yao_zia_dir).boss_facts == dirty_facts
+    assert cellunit_get_from_dir(bob_root_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_yao_dir).boss_facts == messy_facts
+    assert cellunit_get_from_dir(bob_sue_yao_zia_dir).boss_facts == messy_facts

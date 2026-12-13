@@ -243,23 +243,23 @@ def test_PersonUnit_thinkout_Sets_fund_ratio_WithSomePlansOfZero_poyntScenario1(
     clean_rope = sue_person.make_rope(situation_rope, exx.clean)
     very_str = "very_much"
     mod_str = "moderately"
-    dirty_str = "dirty"
+    messy_str = "messy"
 
     sue_person.set_plan_obj(planunit_shop(exx.clean, poynt=0), situation_rope)
     sue_person.set_plan_obj(planunit_shop(very_str), clean_rope)
     sue_person.set_plan_obj(planunit_shop(mod_str, poynt=2), clean_rope)
-    sue_person.set_plan_obj(planunit_shop(dirty_str), clean_rope)
+    sue_person.set_plan_obj(planunit_shop(messy_str), clean_rope)
 
     very_rope = sue_person.make_rope(clean_rope, very_str)
     mod_rope = sue_person.make_rope(clean_rope, mod_str)
-    dirty_rope = sue_person.make_rope(clean_rope, dirty_str)
+    messy_rope = sue_person.make_rope(clean_rope, messy_str)
     assert sue_person.get_plan_obj(casa_rope).fund_ratio is None
     assert sue_person.get_plan_obj(patio_rope).fund_ratio is None
     assert sue_person.get_plan_obj(situation_rope).fund_ratio is None
     assert sue_person.get_plan_obj(clean_rope).fund_ratio is None
     assert sue_person.get_plan_obj(very_rope).fund_ratio is None
     assert sue_person.get_plan_obj(mod_rope).fund_ratio is None
-    assert sue_person.get_plan_obj(dirty_rope).fund_ratio is None
+    assert sue_person.get_plan_obj(messy_rope).fund_ratio is None
 
     # WHEN
     sue_person.thinkout()
@@ -272,7 +272,7 @@ def test_PersonUnit_thinkout_Sets_fund_ratio_WithSomePlansOfZero_poyntScenario1(
     assert sue_person.get_plan_obj(clean_rope).fund_ratio == 0
     assert sue_person.get_plan_obj(very_rope).fund_ratio == 0
     assert sue_person.get_plan_obj(mod_rope).fund_ratio == 0
-    assert sue_person.get_plan_obj(dirty_rope).fund_ratio == 0
+    assert sue_person.get_plan_obj(messy_rope).fund_ratio == 0
 
 
 def test_PersonUnit_thinkout_WhenPlanUnitHasFundsBut_kidsHaveNopoyntDistributeFundsToContactUnits_Scenario0():
