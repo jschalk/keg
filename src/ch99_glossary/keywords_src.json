@@ -429,6 +429,7 @@
   "days": {"valid_ch": "14, 21, 23, 26, 31, 41, 42, 44, 54"}, 
   "days_lower_day": {"valid_ch": "14"}, 
   "days_upper_day": {"valid_ch": "14"}, 
+  "dead god": {"valid_ch": ""}, 
   "deal": {"valid_ch": "33, 41, 42, 43, 45"}, 
   "debtor_pool": {"sort_ordinal": 168, "valid_ch": "3, 8, 10, 11, 21, 22, 27, 63"}, 
   "debtor_respect": {
@@ -720,6 +721,7 @@
   "lift": {"valid_ch": "45"}, 
   "linchpin": {"valid_ch": "45"}, 
   "listener": {"valid_ch": "11"}, 
+  "living god": {"valid_ch": ""}, 
   "lord": {"valid_ch": "42"}, 
   "loser": {"valid_ch": "45"}, 
   "losing": {"valid_ch": "42, 44, 45, 54"}, 
