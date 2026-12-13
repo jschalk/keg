@@ -37,7 +37,7 @@ What does each one do?
 - **ch33_pitch**: Defines Pitch Tools for gifts, World Scenarios.
 - **ch34_finance**: Defines Finance Tools for 
 - **ch35_newz**: Defines Newz Tools
-- **ch37_tann**: Goal seeking process
+- **ch37_goal**: Goal seeking process
 - **ch40_article**: Article formatting tools
 - **ch41_levinas**: Levinas Philosophy
 - **ch42_kazani**: Kazani articles.
