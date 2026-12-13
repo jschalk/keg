@@ -37,7 +37,7 @@ August 1799. Young general Napoleon Bonaparte sails back to France from Egypt. H
 
 Not quite
 
-First, he is a smart guy, and understands how fleeting the human emotions are. Today they are cheering, tomorrow, they can be demanding his head
+First, he is a smart guy, and understands how fleeting the human passions are. Today they are cheering, tomorrow, they can be demanding his head
 
 Second, not everyone is cheering. Crowds do, but the elites don’t. Military elites, in particular, are sceptical. Some are openly calling to reprimand him.
 

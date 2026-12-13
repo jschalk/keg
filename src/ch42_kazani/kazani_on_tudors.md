@@ -28,7 +28,7 @@ So why Tudors? Why single them out from this long, long line of monarchic succes
 ### Personally, it feels there have been more movies and series on Tudors alone, than on all the other British dynasties combined
 </div>
 
-Well, I think there is an emotional element here, an element of deeply emotional thrill and fascination. We study Tudors, for we are fascinated by Tudors, much like a man is naturally fascinated by a leopard. There is something wild, something dangerous, something savage and something totally foreign in that bygone dynasty, something that makes our blood pulse and our eyes zoom.
+Well, I think there is an passion element here, an element of deeply passionate thrill and fascination. We study Tudors, for we are fascinated by Tudors, much like a man is naturally fascinated by a leopard. There is something wild, something dangerous, something savage and something totally foreign in that bygone dynasty, something that makes our blood pulse and our eyes zoom.
 
 <div align="center"><img src="images/tudors_tv_show.webp" alt="TV promo pic of Tudors TV show" width="500"></div>
 
