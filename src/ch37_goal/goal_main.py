@@ -1,10 +1,13 @@
 from dataclasses import dataclass
 
-# _EmotionGoal_Exists():
-#     emotiongoal = EmotionGoal()
+
+@dataclass
+class EmotionUnit:
+    desc: str = None
+    outcome_goals: dict[str,] = None
 
 
 @dataclass
-class TannGoal:
+class GoalUnit:
     desc: str = None
     outcome_goals: dict[str,] = None

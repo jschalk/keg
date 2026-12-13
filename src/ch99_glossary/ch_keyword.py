@@ -3878,9 +3878,11 @@ class Ch35Keywords(str, Enum):
 
 class Ch37Keywords(str, Enum):
     Emotion = "Emotion"
+    Goal = "Goal"
     ch37 = "ch37"
     day = "day"
     emotion = "emotion"
+    goal = "goal"
     src = "src"
     tann = "tann"
 
@@ -3936,6 +3938,7 @@ class Ch41Keywords(str, Enum):
     fact = "fact"
     five = "five"
     gift = "gift"
+    goal = "goal"
     god = "god"
     grateful = "grateful"
     gravity = "gravity"
@@ -4012,6 +4015,7 @@ class Ch42Keywords(str, Enum):
     financial = "financial"
     five = "five"
     gift = "gift"
+    goal = "goal"
     god = "god"
     grateful = "grateful"
     gut = "gut"
@@ -4217,6 +4221,7 @@ class Ch45Keywords(str, Enum):
     fall = "fall"
     filename = "filename"
     glossary = "glossary"
+    goal = "goal"
     home = "home"
     honor = "honor"
     idea = "idea"
@@ -4690,6 +4695,7 @@ class Ch95Keywords(str, Enum):
 
 
 class Ch97Keywords(str, Enum):
+    Goal = "Goal"
     ch00 = "ch00"
     ch01 = "ch01"
     ch02 = "ch02"

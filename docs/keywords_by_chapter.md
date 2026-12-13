@@ -35,7 +35,7 @@
 - ch33_pitch: Atla, Deal, Gift, Peer, PitchID, PitchUnit, Promise, PromiseUnit, atla, ch33, deal, gift, offer, peer, pitch, pitch_id, pitcher_name, pitchs, promise, request, ride, vow
 - ch34_finance: ch34, finance, financial
 - ch35_newz: Newz, ch35, newz
-- ch37_tann: Emotion, ch37, emotion, tann
+- ch37_tann: Emotion, Goal, ch37, emotion, goal, tann
 - ch40_article: Article, article, ch40
 - ch41_levinas: American, God, Home, Infinity, Pillar, Totality, Water, bearing, ch41, god, grateful, gravity, home, hose, infinity, invite, land, power, totality, water, welcome
 - ch42_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch42, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
