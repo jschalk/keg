@@ -3885,6 +3885,7 @@ class Ch37Keywords(str, Enum):
     Keyword = "Keyword"
     KnotTerm = "KnotTerm"
     RopeTerm = "RopeTerm"
+    ch05 = "ch05"
     ch37 = "ch37"
     ch99 = "ch99"
     day = "day"
@@ -3897,6 +3898,7 @@ class Ch37Keywords(str, Enum):
     keyword = "keyword"
     knot = "knot"
     semantic_type = "semantic_type"
+    shop = "shop"
     tann = "tann"
 
     def __str__(self):
