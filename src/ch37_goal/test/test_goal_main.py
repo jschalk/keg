@@ -1,30 +1,30 @@
-from src.ch37_goal.goal_main import EmotionUnit, GoalUnit
-
-# def test_EmotionUnit_Exists():
-#     # ESTABLISH / WHEN
-#     emotionunit = EmotionUnit()
-#     # THEN
-#     assert not emotionunit.desc
-#     assert not emotionunit.emotion
-#     assert set(emotionunit.__dict__.keys()) == {"huh"}
+from src.ch37_goal.goal_main import DirtUnit, EmotionUnit, GoalUnit
 
 
-# def test_EmotionUnit_Exists():
-#     # ESTABLISH / WHEN
-#     emotionunit = EmotionUnit()
-#     # THEN
-#     assert not emotionunit.desc
-#     assert not emotionunit.emotion
-#     assert set(emotionunit.__dict__.keys()) == {"huh"}
+def test_DirtUnit_Exists():
+    # ESTABLISH / WHEN
+    dirtunit = DirtUnit()
+    # THEN
+    assert not dirtunit.desc
+    assert set(dirtunit.__dict__.keys()) == {"desc"}
 
 
-# def test_GoalUnit_Exists():
-#     # ESTABLISH / WHEN
-#     goalunit = GoalUnit()
-#     # THEN
-#     assert not goalunit.desc
-#     assert not goalunit.emotions
-#     assert set(goalunit.__dict__.keys()) == {"huh"}
+def test_EmotionUnit_Exists():
+    # ESTABLISH / WHEN
+    emotionunit = EmotionUnit()
+    # THEN
+    assert not emotionunit.desc
+    assert not emotionunit.dirtunits
+    assert set(emotionunit.__dict__.keys()) == {"desc", "dirtunits"}
+
+
+def test_GoalUnit_Exists():
+    # ESTABLISH / WHEN
+    goalunit = GoalUnit()
+    # THEN
+    assert not goalunit.desc
+    assert not goalunit.emotionunits
+    assert set(goalunit.__dict__.keys()) == {"desc", "emotionunits"}
 
 
 # My notes on Self-Determination Theory

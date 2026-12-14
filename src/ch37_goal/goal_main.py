@@ -2,12 +2,17 @@ from dataclasses import dataclass
 
 
 @dataclass
+class DirtUnit:
+    desc: str = None
+
+
+@dataclass
 class EmotionUnit:
     desc: str = None
-    outcome_goals: dict[str,] = None
+    dirtunits: dict[str,] = None
 
 
 @dataclass
 class GoalUnit:
     desc: str = None
-    outcome_goals: dict[str,] = None
+    emotionunits: dict[str,] = None

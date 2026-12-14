@@ -3877,11 +3877,15 @@ class Ch35Keywords(str, Enum):
 
 
 class Ch37Keywords(str, Enum):
+    Dirt = "Dirt"
     Emotion = "Emotion"
+    EmotionUnit = "EmotionUnit"
     Goal = "Goal"
     ch37 = "ch37"
     day = "day"
+    dirt = "dirt"
     emotion = "emotion"
+    emotionunit = "emotionunit"
     goal = "goal"
     src = "src"
     tann = "tann"
@@ -4115,6 +4119,7 @@ class Ch44Keywords(str, Enum):
     close = "close"
     day = "day"
     days = "days"
+    dirt = "dirt"
     discipline = "discipline"
     drag = "drag"
     finance = "finance"
@@ -4313,6 +4318,7 @@ class Ch54Keywords(str, Enum):
     close = "close"
     day = "day"
     days = "days"
+    dirt = "dirt"
     god = "god"
     grateful = "grateful"
     home = "home"
