@@ -19,7 +19,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario0_EmptyDir(temp3_dir):
 def test_get_markdown_file_metadata_ReturnsDict_Scenario1_ValidMetadata(temp3_dir):
     # ESTABLISH
     temp_file_path = os_path_join(temp3_dir, "article.md")
-    temp_file_str = """# Big Clause Little Clause
+    temp_file_str = """# Thumbelina
 
 **Author:** Hans Christen Anderson<br>
 **Date:** 1844<br>
@@ -36,7 +36,7 @@ Article content.
         "article.md": {
             "author": "Hans Christen Anderson",
             "date": "1844",
-            "post": "Big Clause Little Clause",
+            "post": "Thumbelina",
         }
     }
     assert x_metadata == expected_metadata
@@ -47,7 +47,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario2_DifferentDateFormat(
 ):
     # ESTABLISH
     temp_file_path = os_path_join(temp3_dir, "article.md")
-    temp_file_str = """# Big Clause Little Clause
+    temp_file_str = """# Thumbelina
 **Author:** Jane Smith<br>
 **Date:** October 23, 2026<br>
 """
@@ -61,7 +61,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario2_DifferentDateFormat(
         "article.md": {
             "author": "Jane Smith",
             "date": "October 23, 2026",
-            "post": "Big Clause Little Clause",
+            "post": "Thumbelina",
         }
     }
     assert x_metadata == expected_metadata
@@ -99,7 +99,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario4_ExcludesCatalogue(
     article_file_path = os_path_join(temp3_dir, "article.md")
     catalogue_file_path = os_path_join(temp3_dir, "article_catalogue.md")
 
-    temp_file_str = """# Big Clause Little Clause
+    temp_file_str = """# Thumbelina
 
 **Author:** Jane Smith<br>
 **Date:** 2026-10-23<br>
@@ -115,7 +115,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario4_ExcludesCatalogue(
         "article.md": {
             "author": "Jane Smith",
             "date": "2026-10-23",
-            "post": "Big Clause Little Clause",
+            "post": "Thumbelina",
         }
     }
     assert x_metadata == expected_metadata
@@ -130,7 +130,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario5_OnlyFirstLevelFiles(
     os_makedirs(subdirectory_path)
 
     nested_file_path = os_path_join(subdirectory_path, "nested.md")
-    temp_file_str = """# Big Clause Little Clause
+    temp_file_str = """# Thumbelina
 
 
 **Author:** Jane Smith<br>
@@ -147,7 +147,7 @@ def test_get_markdown_file_metadata_ReturnsDict_Scenario5_OnlyFirstLevelFiles(
         "article.md": {
             "author": "Jane Smith",
             "date": "2026",
-            "post": "Big Clause Little Clause",
+            "post": "Thumbelina",
         }
     }
     assert x_metadata == expected_metadata
@@ -178,10 +178,10 @@ def test_create_markdown_table_of_contents_ReturnsStr_Scenario0_Empty():
 def test_create_markdown_table_of_contents_ReturnsStr_Scenario1_OneArticle():
     # ESTABLISH
     metadata = {
-        "big_clause.md": {
+        "thumbelina.md": {
             "author": "Hans Christen Anderson",
             "date": "1844",
-            "post": "Big Clause Little Clause",
+            "post": "Thumbelina",
         }
     }
 
@@ -191,7 +191,7 @@ def test_create_markdown_table_of_contents_ReturnsStr_Scenario1_OneArticle():
     # THEN
     expected_markdown = """# Table of Contents
 
-**[Big Clause Little Clause](./big_clause.md)** Hans Christen Anderson - 1844<br>
+**[Thumbelina](./thumbelina.md)** Hans Christen Anderson - 1844<br>
 
 ---
 
@@ -216,7 +216,7 @@ def test_create_markdown_table_of_contents_ReturnsStr_Scenario2_MultipleArticles
         "apple_article.md": {
             "author": "John Doe",
             "date": "2025-01-15",
-            "post": "Big Clause",
+            "post": "Thumbelina",
         },
     }
 
@@ -228,7 +228,7 @@ def test_create_markdown_table_of_contents_ReturnsStr_Scenario2_MultipleArticles
 
 **[A Little Clause](./zebra_article.md)** Jane Smith - October 23, 2026<br>
 
-**[Big Clause](./apple_article.md)** John Doe - 2025-01-15<br>
+**[Thumbelina](./apple_article.md)** John Doe - 2025-01-15<br>
 
 ---
 

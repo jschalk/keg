@@ -21,9 +21,9 @@ def validate_pool_num(x_pool_num: PoolNum = None) -> PoolNum:
     return max(get_1_if_None(x_pool_num), default_grain_num_if_None())
 
 
-def valid_allotment_ratio(big_number: float, grain_num: float) -> bool:
-    """Checks that big_number is wholly divisible by grain_num"""
-    return (big_number % grain_num) == 0
+def valid_allotment_ratio(large_number: float, grain_num: float) -> bool:
+    """Checks that large_number is wholly divisible by grain_num"""
+    return (large_number % grain_num) == 0
 
 
 class MissingBaseResidualError(Exception):

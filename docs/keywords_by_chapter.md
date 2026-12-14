@@ -35,10 +35,10 @@
 - ch33_pitch: Atla, Deal, Gift, Peer, PitchID, PitchUnit, Promise, PromiseUnit, atla, ch33, deal, gift, offer, peer, pitch, pitch_id, pitcher_name, pitchs, promise, request, ride, vow
 - ch34_finance: ch34, finance, financial
 - ch35_newz: Newz, ch35, newz
-- ch37_goal: Dirt, DirtUnit, Emotion, EmotionUnit, Goal, ch37, dirt, dirtunit, emotion, emotionunit, goal, tann
+- ch37_goal: Dirt, DirtUnit, Emotion, EmotionUnit, Goal, big, ch37, dirt, dirtunit, emotion, emotionunit, goal, tann
 - ch40_article: Article, article, ch40
 - ch41_levinas: American, God, Home, Infinity, Pillar, Totality, Water, bearing, ch41, god, grateful, gravity, home, hose, infinity, invite, land, power, totality, water, welcome
-- ch42_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch42, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
+- ch42_kazani: Big, Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch42, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
 - ch43_pop_phil: ch43
 - ch44_spring: Kegology, Monopoly, Rise, Shot, Winning, Winter, ch44, climb, discipline, drag, heart, jump, kegology, pump, revenge, shot, soldier, spring, winter
 - ch45_wheel: Climb, Discipline, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch45, cling, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers

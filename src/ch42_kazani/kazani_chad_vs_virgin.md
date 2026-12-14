@@ -49,7 +49,7 @@ Now why would that be? Why would Stalin’s successor be so worse looking, so le
 
 That is a great question
 
-Okay, now let’s look at another photo. Here you see Stalin in a company of the big chiefs of the Soviet Union, powerful and important people, deciding the matters of life and death for millions and millions.
+Okay, now let’s look at another photo. Here you see Stalin in a company of the important chiefs of the Soviet Union, powerful and important people, deciding the matters of life and death for millions and millions.
 
 <div align="center"><img src="images/stalin_ugly_crew.webp" alt="Stalin and crew, all are ugly." width="500"></div>
 
@@ -95,13 +95,13 @@ By that point, you may have already grasped my point. Which is:
 
 Why?
 
-Because big people, the people in government are not elected. They are selected by the Big Daddy. And when the Big Daddy is choosing people, he is selecting people who he will be feeling safe and comfortable around. He will be selecting people who look worse, talk worse, have a weaker vibe, are less imposing and less charismatic.
+Because important people, the people in government are not elected. They are selected by the Tall Daddy. And when the Tall Daddy is choosing people, he is selecting people who he will be feeling safe and comfortable around. He will be selecting people who look worse, talk worse, have a weaker vibe, are less imposing and less charismatic.
 
 He is systematically choosing virgins, and putting them on all the positions of power
 
 Now what happens next?
 
-Well, Big Daddy is powerful, all powerful even. But he is not immortal. One day he must grow old, and one day he must die. There is no way around that. And by the point he dies, virgins he has selected, and whom he has selected for not being able to outshine him in any way whatsoever will occupy all positions of power over the vast country. And one of this virgins, will inherit the power, and be the next king
+Well, Tall Daddy is powerful, all powerful even. But he is not immortal. One day he must grow old, and one day he must die. There is no way around that. And by the point he dies, virgins he has selected, and whom he has selected for not being able to outshine him in any way whatsoever will occupy all positions of power over the vast country. And one of this virgins, will inherit the power, and be the next king
 
 <div align="center"><img src="images/khruschev_corn.webp" alt="Really bad picture of Khruschev (looks ugly)" width="600"></div>
 
@@ -146,7 +146,7 @@ I think this is a great, and a very precise observation
 
 Because, indeed, Yeltsin looks nothing like a “normal” Russian politician, of a type we see on TV. In fact, I have a much time imagining him as a republican politician from a flyover state rather than as something who could make a career now, in Putin’s Russia.
 
-Just look at Yeltsin. He is fucking big
+Just look at Yeltsin. He is fucking tall
 
 <div align="center"><img src="images/putin_yelstin1.webp" alt="Picture of Yelstin standing with Putin" width="600"></div>
 
@@ -162,7 +162,7 @@ Well, because he was an exception. He was not appointed into power, was not sele
 
 And in America, you have elements of Russian style succession
 
-I mean selection of the next leader by his cheif, where the big daddy chooses some uncharismatic virgin to domineer, and to feel safe around. And then, when the bid daddy goes, the virgin he has selected inherits all the power, more or less through the sheer power of precedence.
+I mean selection of the next leader by his cheif, where the tall daddy chooses some uncharismatic virgin to domineer, and to feel safe around. And then, when the bid daddy goes, the virgin he has selected inherits all the power, more or less through the sheer power of precedence.
 
 One good example would be Biden
 

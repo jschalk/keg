@@ -2,6 +2,7 @@ key,question_tier,chs
 Alien,10,
 Apex,10,
 Axle,10,
+BigGoal,10,
 Booster,10,
 Cling,10,
 Closer,10,
@@ -50,6 +51,7 @@ Winner,10,
 Yard,10,
 apex,10,
 axle,10,
+bigGoal,10,
 booster,10,
 closer,10,
 crawl,10,
@@ -873,6 +875,7 @@ DirtUnit,0,37
 Emotion,0,"37, 41"
 EmotionUnit,0,37
 Goal,0,37
+big,0,"37, 41, 42, 44, 45, 54"
 dirt,0,"37, 44, 54"
 dirtunit,0,37
 emotion,0,"37, 41"
@@ -901,6 +904,7 @@ power,0,"41, 42, 43, 44, 45"
 totality,0,41
 water,0,"41, 42, 44, 46"
 welcome,0,"41, 44, 45"
+Big,0,42
 Empire,0,42
 Faction,0,42
 Hayek,0,"42, 44"

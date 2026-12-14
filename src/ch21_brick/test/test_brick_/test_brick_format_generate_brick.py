@@ -166,10 +166,10 @@ def test_make_persondelta_Arg_bk00002_planunit_v0_0_0():
 
 
 def test_create_brick_df_Arg_bk00002_planunit_v0_0_0_Scenario_personunit_v001(
-    run_big_tests,
+    run_long_tests,
 ):
     # sourcery skip: no-conditionals-in-tests
-    if run_big_tests:
+    if run_long_tests:
         # ESTABLISH / WHEN
         x_brick_name = BrickFormatsEnum.bk00002_planunit_v0_0_0
 
