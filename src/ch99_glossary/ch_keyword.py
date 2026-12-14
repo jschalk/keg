@@ -3878,16 +3878,25 @@ class Ch35Keywords(str, Enum):
 
 class Ch37Keywords(str, Enum):
     Dirt = "Dirt"
+    DirtUnit = "DirtUnit"
     Emotion = "Emotion"
     EmotionUnit = "EmotionUnit"
     Goal = "Goal"
+    Keyword = "Keyword"
+    KnotTerm = "KnotTerm"
+    RopeTerm = "RopeTerm"
     ch37 = "ch37"
+    ch99 = "ch99"
     day = "day"
     dirt = "dirt"
+    dirtunit = "dirtunit"
     emotion = "emotion"
     emotionunit = "emotionunit"
+    glossary = "glossary"
     goal = "goal"
-    src = "src"
+    keyword = "keyword"
+    knot = "knot"
+    semantic_type = "semantic_type"
     tann = "tann"
 
     def __str__(self):

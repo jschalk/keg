@@ -138,7 +138,6 @@ Did you read that the keyword_definition of 'ch98' is 'Linter for repo.'.
 Did you read that the keyword_definition of 'April' is 'Example key with value 'April' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'August' is 'Example key with value 'August' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'December' is 'Example key with value 'December' used for tests throughout codebase.'.
-Did you read that the keyword_definition of 'DirtUnit' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
 Did you read that the keyword_definition of 'February' is 'Example key with value 'February' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'Friday' is 'Example key with value 'Friday' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'January' is 'Example key with value 'January' used for tests throughout codebase.'.
@@ -168,7 +167,6 @@ Did you read that the keyword_definition of 'class' is 'Used so often in Python 
 Did you read that the keyword_definition of 'clean' is 'Example key with value 'clean' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'cuisine' is 'Example key with value 'cuisine' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'dash' is 'Example key with value '-' used for tests throughout codebase.'.
-Did you read that the keyword_definition of 'dirtunit' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
 Did you read that the keyword_definition of 'ep8' is 'Example key with value ';ep8;' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'global' is 'Used so often in Python that it cannot be a kegology keyword.'.
 Did you read that the keyword_definition of 'hn_blu' is 'Example key with value ';herenow_blu;' used for tests throughout codebase.'.
@@ -877,10 +875,12 @@ Did you read that the keyword_definition of 'financial' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Newz' is 'Definition needed.'.
 Did you read that the keyword_definition of 'newz' is 'Definition needed.'.
 "Did you read that the keyword_definition of 'Dirt' is 'Used in Goal Module to express the most basic of goals, things completely under control.'."
+Did you read that the keyword_definition of 'DirtUnit' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
 Did you read that the keyword_definition of 'Emotion' is 'Definition needed.'.
 Did you read that the keyword_definition of 'EmotionUnit' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Goal' is 'Defintion needed. Perhaps something like 'What is wanted from the Land' or 'when there is contemplation'.'.
 "Did you read that the keyword_definition of 'dirt' is 'Used in Goal Module to express the most basic of goals, things completely under control.'."
+Did you read that the keyword_definition of 'dirtunit' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
 Did you read that the keyword_definition of 'emotion' is 'Definition needed.'.
 Did you read that the keyword_definition of 'emotionunit' is 'Definition needed.'.
 Did you read that the keyword_definition of 'goal' is 'Defintion needed. Perhaps something like 'What is wanted from the Land' or 'when there is contemplation'.'.

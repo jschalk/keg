@@ -1,30 +1,47 @@
-from src.ch37_goal.goal_main import DirtUnit, EmotionUnit, GoalUnit
+from ch37_goal.goal_main import DirtUnit, EmotionUnit, GoalUnit
+from ch99_glossary.ch_keyword import Ch37Keywords as kw
 
 
 def test_DirtUnit_Exists():
     # ESTABLISH / WHEN
     dirtunit = DirtUnit()
     # THEN
+    assert not dirtunit.dirt_rope
+    assert not dirtunit.knot
     assert not dirtunit.desc
-    assert set(dirtunit.__dict__.keys()) == {"desc"}
+    assert set(dirtunit.__dict__.keys()) == {"dirt_rope", "knot", "desc"}
 
 
 def test_EmotionUnit_Exists():
     # ESTABLISH / WHEN
     emotionunit = EmotionUnit()
     # THEN
+    assert not emotionunit.emotion_rope
+    assert not emotionunit.knot
     assert not emotionunit.desc
     assert not emotionunit.dirtunits
-    assert set(emotionunit.__dict__.keys()) == {"desc", "dirtunits"}
+    assert set(emotionunit.__dict__.keys()) == {
+        "emotion_rope",
+        "knot",
+        "desc",
+        "dirtunits",
+    }
 
 
 def test_GoalUnit_Exists():
     # ESTABLISH / WHEN
     goalunit = GoalUnit()
     # THEN
+    assert not goalunit.goal_rope
+    assert not goalunit.knot
     assert not goalunit.desc
     assert not goalunit.emotionunits
-    assert set(goalunit.__dict__.keys()) == {"desc", "emotionunits"}
+    assert set(goalunit.__dict__.keys()) == {
+        "goal_rope",
+        "knot",
+        "desc",
+        "emotionunits",
+    }
 
 
 # My notes on Self-Determination Theory
