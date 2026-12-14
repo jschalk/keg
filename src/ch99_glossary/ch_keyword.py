@@ -3877,10 +3877,12 @@ class Ch35Keywords(str, Enum):
 
 
 class Ch37Keywords(str, Enum):
+    Big = "Big"
+    BigGoal = "BigGoal"
     Dirt = "Dirt"
-    DirtUnit = "DirtUnit"
+    DirtGoal = "DirtGoal"
     Emotion = "Emotion"
-    EmotionUnit = "EmotionUnit"
+    EmotionGoal = "EmotionGoal"
     Goal = "Goal"
     Keyword = "Keyword"
     KnotTerm = "KnotTerm"
@@ -3891,9 +3893,9 @@ class Ch37Keywords(str, Enum):
     ch99 = "ch99"
     day = "day"
     dirt = "dirt"
-    dirtunit = "dirtunit"
+    dirtgoal = "dirtgoal"
     emotion = "emotion"
-    emotionunit = "emotionunit"
+    emotiongoal = "emotiongoal"
     glossary = "glossary"
     goal = "goal"
     keyword = "keyword"

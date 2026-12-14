@@ -2,7 +2,6 @@ key,question_tier,chs
 Alien,10,
 Apex,10,
 Axle,10,
-BigGoal,10,
 Booster,10,
 Cling,10,
 Closer,10,
@@ -870,16 +869,18 @@ finance,0,"34, 35, 42, 44"
 financial,0,"34, 35, 42"
 Newz,0,35
 newz,0,35
+Big,0,"37, 42"
+BigGoal,0,37
 Dirt,0,37
-DirtUnit,0,37
+DirtGoal,0,37
 Emotion,0,"37, 41"
-EmotionUnit,0,37
+EmotionGoal,0,37
 Goal,0,37
 big,0,"37, 41, 42, 44, 45, 54"
 dirt,0,"37, 44, 54"
-dirtunit,0,37
+dirtgoal,0,37
 emotion,0,"37, 41"
-emotionunit,0,37
+emotiongoal,0,37
 goal,0,"37, 41, 42, 45"
 tann,0,37
 Article,0,"40, 42, 44, 45, 46"
@@ -904,7 +905,6 @@ power,0,"41, 42, 43, 44, 45"
 totality,0,41
 water,0,"41, 42, 44, 46"
 welcome,0,"41, 44, 45"
-Big,0,42
 Empire,0,42
 Faction,0,42
 Hayek,0,"42, 44"

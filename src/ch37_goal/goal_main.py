@@ -4,38 +4,38 @@ from dataclasses import dataclass
 
 
 @dataclass
-class DirtUnit:
+class DirtGoal:
     dirt_rope: RopeTerm = None
     knot: KnotTerm = None
     desc: str = None
 
 
-def dirtunit_shop(dirt_rope: RopeTerm, knot: KnotTerm = None) -> DirtUnit:
+def dirtgoal_shop(dirt_rope: RopeTerm, knot: KnotTerm = None) -> DirtGoal:
     knot = default_knot_if_None(knot)
-    return DirtUnit(dirt_rope, knot)
+    return DirtGoal(dirt_rope, knot)
 
 
 @dataclass
-class EmotionUnit:
+class EmotionGoal:
     emotion_rope: RopeTerm = None
     knot: KnotTerm = None
     desc: str = None
-    dirtunits: dict[str,] = None
+    dirtgoals: dict[str,] = None
 
 
-def emotionunit_shop(emotion_rope: RopeTerm, knot: KnotTerm = None) -> EmotionUnit:
+def emotiongoal_shop(emotion_rope: RopeTerm, knot: KnotTerm = None) -> EmotionGoal:
     knot = default_knot_if_None(knot)
-    return EmotionUnit(emotion_rope, knot, dirtunits={})
+    return EmotionGoal(emotion_rope, knot, dirtgoals={})
 
 
 @dataclass
-class GoalUnit:
+class BigGoal:
     goal_rope: RopeTerm = None
     knot: KnotTerm = None
     desc: str = None
-    emotionunits: dict[str,] = None
+    emotiongoals: dict[str,] = None
 
 
-def goalunit_shop(goal_rope: RopeTerm, knot: KnotTerm = None) -> GoalUnit:
+def biggoal_shop(goal_rope: RopeTerm, knot: KnotTerm = None) -> BigGoal:
     knot = default_knot_if_None()
-    return GoalUnit(goal_rope=goal_rope, knot=knot, emotionunits={})
+    return BigGoal(goal_rope=goal_rope, knot=knot, emotiongoals={})

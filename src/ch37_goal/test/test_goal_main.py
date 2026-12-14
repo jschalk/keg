@@ -1,105 +1,105 @@
 from ch05_rope.rope import create_rope, default_knot_if_None
 from ch37_goal.goal_main import (
-    DirtUnit,
-    EmotionUnit,
-    GoalUnit,
-    dirtunit_shop,
-    emotionunit_shop,
-    goalunit_shop,
+    BigGoal,
+    DirtGoal,
+    EmotionGoal,
+    biggoal_shop,
+    dirtgoal_shop,
+    emotiongoal_shop,
 )
 from ch99_glossary.ch_keyword import Ch37Keywords as kw, ExampleStrs as exx
 
 
-def test_DirtUnit_Exists():
+def test_DirtGoal_Exists():
     # ESTABLISH / WHEN
-    dirtunit = DirtUnit()
+    dirtgoal = DirtGoal()
     # THEN
-    assert not dirtunit.dirt_rope
-    assert not dirtunit.knot
-    assert not dirtunit.desc
-    assert set(dirtunit.__dict__.keys()) == {"dirt_rope", kw.knot, "desc"}
+    assert not dirtgoal.dirt_rope
+    assert not dirtgoal.knot
+    assert not dirtgoal.desc
+    assert set(dirtgoal.__dict__.keys()) == {"dirt_rope", kw.knot, "desc"}
 
 
-def test_dirtunit_shop_ReturnsOb_Scenario0_knotIsNone():
+def test_dirtgoal_shop_ReturnsOb_Scenario0_knotIsNone():
     # ESTABLISH
     clean_rope = create_rope(exx.a23, exx.clean)
 
     # WHEN
-    dirtunit = dirtunit_shop(clean_rope)
+    dirtgoal = dirtgoal_shop(clean_rope)
     # THEN
-    assert dirtunit.dirt_rope == clean_rope
-    assert dirtunit.knot == default_knot_if_None()
-    assert not dirtunit.desc
+    assert dirtgoal.dirt_rope == clean_rope
+    assert dirtgoal.knot == default_knot_if_None()
+    assert not dirtgoal.desc
 
 
-def test_dirtunit_shop_ReturnsOb_Scenario1_With_knot():
+def test_dirtgoal_shop_ReturnsOb_Scenario1_With_knot():
     # ESTABLISH
     clean_rope = create_rope(exx.a23_dash, exx.clean, exx.dash)
 
     # WHEN
-    clean_dirtunit = dirtunit_shop(clean_rope, exx.dash)
+    clean_dirtgoal = dirtgoal_shop(clean_rope, exx.dash)
     # THEN
-    assert clean_dirtunit.dirt_rope == clean_rope
-    assert clean_dirtunit.knot == exx.dash
-    assert not clean_dirtunit.desc
+    assert clean_dirtgoal.dirt_rope == clean_rope
+    assert clean_dirtgoal.knot == exx.dash
+    assert not clean_dirtgoal.desc
 
 
-def test_EmotionUnit_Exists():
+def test_EmotionGoal_Exists():
     # ESTABLISH / WHEN
-    emotionunit = EmotionUnit()
+    emotiongoal = EmotionGoal()
     # THEN
-    assert not emotionunit.emotion_rope
-    assert not emotionunit.knot
-    assert not emotionunit.desc
-    assert not emotionunit.dirtunits
-    assert set(emotionunit.__dict__.keys()) == {
+    assert not emotiongoal.emotion_rope
+    assert not emotiongoal.knot
+    assert not emotiongoal.desc
+    assert not emotiongoal.dirtgoals
+    assert set(emotiongoal.__dict__.keys()) == {
         "emotion_rope",
         kw.knot,
         "desc",
-        "dirtunits",
+        "dirtgoals",
     }
 
 
-def test_emotionunit_shop_ReturnsOb_Scenario0_knotIsNone():
+def test_emotiongoal_shop_ReturnsOb_Scenario0_knotIsNone():
     # ESTABLISH
     clean_rope = create_rope(exx.a23, exx.clean)
 
     # WHEN
-    clean_emotionunit = emotionunit_shop(clean_rope)
+    clean_emotiongoal = emotiongoal_shop(clean_rope)
     # THEN
-    assert clean_emotionunit.emotion_rope == clean_rope
-    assert clean_emotionunit.knot == default_knot_if_None()
-    assert clean_emotionunit.desc is None
-    assert clean_emotionunit.dirtunits == {}
+    assert clean_emotiongoal.emotion_rope == clean_rope
+    assert clean_emotiongoal.knot == default_knot_if_None()
+    assert clean_emotiongoal.desc is None
+    assert clean_emotiongoal.dirtgoals == {}
 
 
-def test_GoalUnit_Exists():
+def test_BigGoal_Exists():
     # ESTABLISH / WHEN
-    goalunit = GoalUnit()
+    biggoal = BigGoal()
     # THEN
-    assert not goalunit.goal_rope
-    assert not goalunit.knot
-    assert not goalunit.desc
-    assert not goalunit.emotionunits
-    assert set(goalunit.__dict__.keys()) == {
+    assert not biggoal.goal_rope
+    assert not biggoal.knot
+    assert not biggoal.desc
+    assert not biggoal.emotiongoals
+    assert set(biggoal.__dict__.keys()) == {
         "goal_rope",
         kw.knot,
         "desc",
-        "emotionunits",
+        "emotiongoals",
     }
 
 
-def test_goalunit_shop_ReturnsOb_Scenario0_knotIsNone():
+def test_biggoal_shop_ReturnsOb_Scenario0_knotIsNone():
     # ESTABLISH
     clean_rope = create_rope(exx.a23, exx.clean)
 
     # WHEN
-    clean_goalunit = goalunit_shop(clean_rope)
+    clean_biggoal = biggoal_shop(clean_rope)
     # THEN
-    assert clean_goalunit.goal_rope == clean_rope
-    assert clean_goalunit.knot == default_knot_if_None()
-    assert clean_goalunit.desc is None
-    assert clean_goalunit.emotionunits == {}
+    assert clean_biggoal.goal_rope == clean_rope
+    assert clean_biggoal.knot == default_knot_if_None()
+    assert clean_biggoal.desc is None
+    assert clean_biggoal.emotiongoals == {}
 
 
 # My notes on Self-Determination Theory
