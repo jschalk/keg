@@ -15,7 +15,7 @@ def main():
     src_dir = os_getcwd()
     find_str = input("Find string:    ").strip()
     replace_str = input("Replace string: ").strip()
-    print(f"Goal is to move '{find_str}' to '{replace_str}'.")
+    print(f"Intention is to move '{find_str}' to '{replace_str}'.")
 
     if os_path_isdir(src_dir) is False:
         print("Error: directory does not exist.")

@@ -4712,7 +4712,6 @@ class Ch95Keywords(str, Enum):
 
 
 class Ch97Keywords(str, Enum):
-    Goal = "Goal"
     ch00 = "ch00"
     ch01 = "ch01"
     ch02 = "ch02"

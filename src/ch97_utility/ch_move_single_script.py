@@ -35,7 +35,7 @@ def move_chapters_given_ints(src_chxx_int, dst_chxx_int):
     dst_chxx_prefix = f"ch{dst_chxx_int:02}"
     src_uppercase_chxx = f"Ch{src_chxx_int:02}"
     dst_uppercase_chxx = f"Ch{dst_chxx_int:02}"
-    print(f"Goal is to move {src_chxx_prefix} to {dst_chxx_prefix}")
+    print(f"Intention is to move {src_chxx_prefix} to {dst_chxx_prefix}")
 
     # Sanity checks
     dst_chxx_dir_prefix = os_path_join("src", dst_chxx_prefix)

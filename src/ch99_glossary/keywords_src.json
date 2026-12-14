@@ -59,7 +59,7 @@
   }, 
   "Geo": {"valid_ch": "14, 23, 41, 42, 45"}, 
   "Gift": {"valid_ch": "33"}, 
-  "Goal": {"valid_ch": "37, 97"}, 
+  "Goal": {"valid_ch": "37"}, 
   "God": {"valid_ch": "41, 42, 44, 54"}, 
   "GrainNum": {"semantic_type": "float", "valid_ch": "2, 3, 5, 95"}, 
   "Grateful": {"valid_ch": ""}, 
