@@ -283,7 +283,7 @@ Responding to a tweet concerning political representation in a democracy:
 Responding to a tweet concerning how much opportunity a globally average person has: <br>
 > I am genuinely puzzled regarding what I would do, were I a 17 year old today
 > 
-> Many of the laders I've tried cliimbing simply do not exist anymore
+> Many of the laders I've tried clmbing simply do not exist anymore
 > 
 > Looks like the youth that is starting from the relatively below, without much resources on their hands, is fucked
 

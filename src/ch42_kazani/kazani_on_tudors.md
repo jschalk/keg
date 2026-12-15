@@ -8,7 +8,7 @@
 
 ---
 
-<div align="center"><img src="images/tudor_henry_viii.webp" alt="Henry the 8th with big calves" width="300"></div>
+<div align="center"><img src="images/tudor_henry_8th.webp" alt="Henry the 8th with big calves" width="300"></div>
 
 My English friend once shared with me, how narrow, and how selective the standard school course of history feels, in England. For there are two topics really, two topics most students get acquainted with, and these two topics are:
 

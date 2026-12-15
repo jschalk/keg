@@ -26,7 +26,7 @@ Here's the problem I have with 'Phenomenology'
 
 I'm terrible at spelling it, other people are too. This is not a new thing. Whenever I bring it up with my philosopher friends it always gets a chuckle, never a derisive 'Well you should just learn how to spell.'. This is actually an indication that I have cool friends cause lots of people in the world would just say 'spell it correctly or you just don't care'. 
 
-Emmanuel Levinas named his philosophy "Ethics as First Philosophy" which is defiinitely easiler to spell. But it's not a single word, it's got spaces and that makes it unclear. Many resources that discuss Levinas online use the term "Metaethics" with I understand and will use but I don't like. 
+Emmanuel Levinas named his philosophy "Ethics as First Philosophy" which is defnitely easiler to spell. But it's not a single word, it's got spaces and that makes it unclear. Many resources that discuss Levinas online use the term "Metaethics" with I understand and will use but I don't like. 
 
 ## Naming this project
  
