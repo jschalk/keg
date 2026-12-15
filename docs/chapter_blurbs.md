@@ -46,7 +46,7 @@ What does each one do?
 - **ch45_wheel**: Essays pop_phil
 - **ch46_mirth**: Articles about the implications of KegWheel Theory
 - **ch47_gab**: Archive of Gab
-- **ch54_fable**: Short stories
+- **ch70_fable**: Short stories
 - **ch73_person_viewer**: Tools for Visualizing PersonUnits
 - **ch90_puncher_app**: ETL app to create day punches from excel files.
 - **ch94_exam**: Exams that return KPIs of Kegology knowledge.

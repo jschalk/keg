@@ -4327,12 +4327,12 @@ class Ch47Keywords(str, Enum):
         return self.value
 
 
-class Ch54Keywords(str, Enum):
+class Ch70Keywords(str, Enum):
     God = "God"
     Purpil = "Purpil"
     big = "big"
     boss = "boss"
-    ch54 = "ch54"
+    ch70 = "ch70"
     close = "close"
     day = "day"
     days = "days"
@@ -4771,7 +4771,7 @@ class Ch98Keywords(str, Enum):
     ch23 = "ch23"
     ch32 = "ch32"
     ch40 = "ch40"
-    ch54 = "ch54"
+    ch70 = "ch70"
     ch95 = "ch95"
     ch97 = "ch97"
     ch98 = "ch98"

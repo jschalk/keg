@@ -44,7 +44,7 @@
 - ch45_wheel: Climb, Discipline, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch45, cling, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
 - ch46_mirth: ch46
 - ch47_gab: ch47
-- ch54_fable: Purpil, ch54
+- ch70_fable: Purpil, ch70
 - ch73_person_viewer: ch73
 - ch90_puncher_app: Puncher, Team, ch90, puncher, team
 - ch94_exam: ch94
