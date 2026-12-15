@@ -45,7 +45,7 @@
 - ch46_mirth: ch46
 - ch47_gab: ch47
 - ch54_fable: Purpil, ch54
-- ch63_person_viewer: ch63
+- ch73_person_viewer: ch73
 - ch90_puncher_app: Puncher, Team, ch90, puncher, team
 - ch94_exam: ch94
 - ch95_docs_builder: ch95

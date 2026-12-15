@@ -4353,7 +4353,7 @@ class Ch54Keywords(str, Enum):
         return self.value
 
 
-class Ch63Keywords(str, Enum):
+class Ch73Keywords(str, Enum):
     Keyword = "Keyword"
     LaborHeir = "LaborHeir"
     Mikayla = "Mikayla"
@@ -4379,7 +4379,7 @@ class Ch63Keywords(str, Enum):
     ch08 = "ch08"
     ch14 = "ch14"
     ch22 = "ch22"
-    ch63 = "ch63"
+    ch73 = "ch73"
     ch99 = "ch99"
     close = "close"
     contact_cred_mass = "contact_cred_mass"
