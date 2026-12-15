@@ -554,3 +554,32 @@ In response to L @benghazi_ebooks<br>
 
 Different thread:
 > <div align="center"><img src="images/pray_to_be_with_the_victorious.webp" alt="Quote from book about praying to be on the victorious side because of the benefits." width="300"></div>
+
+
+**December 14, 2026**<br>
+> When brought to its extremes, practicality is indistinguishable from imbecility
+
+Other thread in response to Antoine Levy @LevyAntoine<br>
+*Context for my non-French speaking friends:*
+*a. France has a nationwide public system of ~960 "university restaurants" that offer discounted 3-course meals to all students*
+*b. The ("discounted") price used to be 3.3€/meal vs average marginal production cost of about 9€*
+> That is, some very good news:
+> 
+> 1. Redistribution from the old to the young is good, and society needs more of it
+> 2. Communal feasts are a great thing and society needs more of them
+> 
+> Bean counting, mean-spirited “means testing” despoils the very idea of a community
+> The very idea of “means testing” in this regard is totally braindead & cancerous
+> 
+> Like why on earth would I want to contribute to communal spending, when I am excluded from all its benefits. What the hell
+> 
+> Everyone who talks of mean testing is a scum & must be ostracized
+
+
+Other thread in response to Bruno Maçães @MacaesBruno<br>
+*I find the new libertarianism (Millei, Badenoch, Feijoo, Lisnard) has nothing in common with the old one. The old: objective rules. The new: rules are for suckers, no patience for anything like rules, everyone should do whatever they feel like*
+> Yes, but that happens all across the political spectrum
+> 
+> Left or right, belief in any kind of objective rules applying to everyone is out of fashion. Rules, is just something that applies to "them", never to "us"
+> 
+> Naturally, this makes any sort of self governance impossible
