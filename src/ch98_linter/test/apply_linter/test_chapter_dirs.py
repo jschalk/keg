@@ -54,6 +54,7 @@ def test_Chapters_NonTestPythonFilesDoNotHavePrintOrAssertStrs():
         "ch_move_tool.py",
         "ch_move_single_script.py",
         "ch_move_many_script.py",
+        "create_dirt_goals_script.py",
         "create_notebook_script.py",
         "glossary_definition.py",
         "image_converter_script.py",
