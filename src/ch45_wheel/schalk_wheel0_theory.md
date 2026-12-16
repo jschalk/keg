@@ -101,6 +101,7 @@ Ok, we now know Families exist and where they come from: Individuals having deci
 In a low trust society model power purely from FamilyUnits and Land.
 
 <div align="center"><img src="images/wheel_fig1_00.svg" alt="wheel fig1_00" width="60%"></div>   
+<div align="center"><img src="images/tower_familyunit_lifting.gif" alt="tower_lift fig1_00" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_01.svg" alt="wheel fig1_01" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_02.svg" alt="wheel fig1_02" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_03.svg" alt="wheel fig1_03" width="60%"></div>   

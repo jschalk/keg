@@ -3,7 +3,9 @@
 **Author:** Kamil Kazani<br>
 **Date:** 2025-08-02<br>
 **Source:** https://x.com/kamilkazani viewed from Emmanuel Schalk's twitter login.<br>
+**Notes:** Archive of smaller Kamil Kazani tweet threads. Longer ones may be turned into articles.<br>
 **Copied to Keg:** 2026-06-09<br>
+
 
 
 **Mar 14, 2024**<br>
@@ -281,7 +283,7 @@ Responding to a tweet concerning political representation in a democracy:
 Responding to a tweet concerning how much opportunity a globally average person has: <br>
 > I am genuinely puzzled regarding what I would do, were I a 17 year old today
 > 
-> Many of the laders I've tried cliimbing simply do not exist anymore
+> Many of the laders I've tried clmbing simply do not exist anymore
 > 
 > Looks like the youth that is starting from the relatively below, without much resources on their hands, is fucked
 
@@ -532,3 +534,52 @@ In response to Stocko @_Stocko_<br>
 > sell them for scrap metal, wire the money to your foreign bank account, emigrate
 > 
 > many such cases
+
+
+**December 11, 2026**<br>
+In response to L @benghazi_ebooks<br>
+*I think the “I understand why Stalin and Lenin killed everyone” rhetoric is very funny in times like these because the people who say this very much do not mean it regarding violent crime. You know, any of the stuff that matters*
+
+> People advocating for unlimited violence against an outgroup can never possibly imagine how they themselves may (= that means will) be an outgroup, and on the receiving end of it all
+> 
+> It *always* comes as a surprise
+
+
+**December 12, 2026**<br>
+> What the Russian example shows is that:
+> 
+> 1. The rule of intelligence & security services causes a deeply degenerative effect, on state and on society, and in most unforeseeable ways.
+> 
+> 2. Security services can be either a slave of a state, or its master. There is no middle ground
+
+Different thread:
+> <div align="center"><img src="images/pray_to_be_with_the_victorious.webp" alt="Quote from book about praying to be on the victorious side because of the benefits." width="300"></div>
+
+
+**December 14, 2026**<br>
+> When brought to its extremes, practicality is indistinguishable from imbecility
+
+Other thread in response to Antoine Levy @LevyAntoine<br>
+*Context for my non-French speaking friends:*
+*a. France has a nationwide public system of ~960 "university restaurants" that offer discounted 3-course meals to all students*
+*b. The ("discounted") price used to be 3.3€/meal vs average marginal production cost of about 9€*
+> That is, some very good news:
+> 
+> 1. Redistribution from the old to the young is good, and society needs more of it
+> 2. Communal feasts are a great thing and society needs more of them
+> 
+> Bean counting, mean-spirited “means testing” despoils the very idea of a community
+> The very idea of “means testing” in this regard is totally braindead & cancerous
+> 
+> Like why on earth would I want to contribute to communal spending, when I am excluded from all its benefits. What the hell
+> 
+> Everyone who talks of mean testing is a scum & must be ostracized
+
+
+Other thread in response to Bruno Maçães @MacaesBruno<br>
+*I find the new libertarianism (Millei, Badenoch, Feijoo, Lisnard) has nothing in common with the old one. The old: objective rules. The new: rules are for suckers, no patience for anything like rules, everyone should do whatever they feel like*
+> Yes, but that happens all across the political spectrum
+> 
+> Left or right, belief in any kind of objective rules applying to everyone is out of fashion. Rules, is just something that applies to "them", never to "us"
+> 
+> Naturally, this makes any sort of self governance impossible

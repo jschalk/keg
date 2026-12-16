@@ -1,0 +1,177 @@
+# Introduction to Kegology: Fatherhood
+
+**Author:** Emmanuel Schalk<br>
+**Date:** 2026-11-01<br>
+**Status:** Currently just a draft<br>
+**Date complete:** <br>
+
+> Ahhh What? How?
+
+---
+
+I learned to be a man in El Paso, TX, New York City, and Versailles France. <br>
+In El Paso I learned that being a man meant being a father and drinking beer. <br>
+In New York I learned that being a man meant having lots of lovers and drinking beer. <br>
+In France I learned that being a man mean being a father, having lots of lovers, and drinking wine. 
+
+All these different cultures...
+
+Note on humor: Comedy is a truly wonderful art form. I won't talk more about why it's wonderful, it just is.
+
+
+
+add to brick config_dict
+    "speech_label": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 2, 
+    "jkeys": {"iux_label": {}, "speech_audie": {}, "speech_num": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_label": {}, "iux_knot": {}}
+  }, 
+  "speech_name": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 0, 
+    "jkeys": {"iux_name": {}, "speech_audie": {}, "speech_num": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_name": {}, "iux_knot": {}}
+  }, 
+  "speech_rope": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 3, 
+    "jkeys": {"iux_rope": {}, "speech_audie": {}, "speech_num": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_rope": {}, "iux_knot": {}}
+  }, 
+  "speech_title": {
+    "allowed_crud": "insert_one_time", 
+    "brick_category": "speech", 
+    "build_order": 1, 
+    "jkeys": {"iux_title": {}, "speech_audie": {}, "speech_num": {}, "spark_face": {}, "spark_num": {}}, 
+    "jvalues": {"aux_knot": {}, "aux_title": {}, "iux_knot": {}}
+  }, 
+
+
+
+def get_brick_categorys():
+    return {"person", "moment", "jargon", "tash"}
+
+old definition:
+Associated dimens: jargon_label, jargon_name, jargon_rope, jargon_title, moment_epoch_hour, moment_epoch_month, moment_epoch_weekday, momentunit, tash_fundnum, tash_timenum'
+
+def test_get_brick_config_dict_ReturnsObj_Scenario0_IsFullyPopulated():
+    # ESTABLISH / WHEN
+    x_brick_config = get_brick_config_dict()
+
+    # THEN
+    assert x_brick_config
+    brick_config_dimens = set(x_brick_config.keys())
+    assert kw.momentunit in brick_config_dimens
+    assert kw.moment_budunit in brick_config_dimens
+    assert kw.moment_ceckbook in brick_config_dimens
+    assert kw.moment_epoch_hour in brick_config_dimens
+    assert kw.moment_epoch_month in brick_config_dimens
+    assert kw.moment_epoch_weekday in brick_config_dimens
+    assert kw.moment_timeoffi in brick_config_dimens
+    assert kw.person_contact_membership in brick_config_dimens
+    assert kw.person_contactunit in brick_config_dimens
+    assert kw.person_plan_awardunit in brick_config_dimens
+    assert kw.person_plan_factunit in brick_config_dimens
+    assert kw.person_plan_laborunit in brick_config_dimens
+    assert kw.person_plan_healerunit in brick_config_dimens
+    assert kw.person_plan_reason_caseunit in brick_config_dimens
+    assert kw.person_plan_reasonunit in brick_config_dimens
+    assert kw.person_planunit in brick_config_dimens
+    assert kw.personunit in brick_config_dimens
+    assert kw.tash_timenum in brick_config_dimens
+    assert kw.jargon_name in brick_config_dimens
+    assert kw.jargon_title in brick_config_dimens
+    assert kw.jargon_label in brick_config_dimens
+    assert kw.jargon_rope in brick_config_dimens
+    assert "speech_name" in brick_config_dimens
+    assert "speech_title" in brick_config_dimens
+    assert "speech_label" in brick_config_dimens
+    assert "speech_rope" in brick_config_dimens
+    assert get_person_dimens().issubset(brick_config_dimens)
+    assert get_moment_dimens().issubset(brick_config_dimens)
+    assert get_tash_dimens().issubset(brick_config_dimens)
+    assert get_jargon_dimens().issubset(brick_config_dimens)
+    assert get_speech_dimens().issubset(brick_config_dimens)
+    gen_all_dimens = get_person_dimens()
+    gen_all_dimens.update(get_moment_dimens())
+    gen_all_dimens.update(get_tash_dimens())
+    gen_all_dimens.update(get_jargon_dimens())
+    gen_all_dimens.update(get_speech_dimens())
+    assert gen_all_dimens == brick_config_dimens
+    assert len(x_brick_config) == 27
+    _validate_brick_config(x_brick_config)
+
+
+def _validate_brick_config(x_brick_config: dict):
+    # sourcery skip: low-code-quality
+    atom_config_dict = get_atom_config_dict()
+    moment_config_dict = get_moment_config_dict()
+    tash_config_dict = get_tash_config_dict()
+    jargon_config_dict = get_jargon_config_dict()
+    speech_config_dict = get_speech_config_dict()
+    # for every brick_format file there exists a unique brick_type with leading zeros to make 5 digits
+    for brick_dimen, brick_dict in x_brick_config.items():
+        print(f"{brick_dimen=}")
+        assert brick_dict.get(kw.brick_category) in get_brick_categorys()
+        assert brick_dict.get(kw.jkeys) is not None
+        assert brick_dict.get(kw.jvalues) is not None
+        assert brick_dict.get(kw.allowed_crud) is not None
+        assert brick_dict.get(kw.UPDATE) is None
+        assert brick_dict.get(kw.INSERT) is None
+        assert brick_dict.get(kw.DELETE) is None
+        assert brick_dict.get(kw.normal_specs) is None
+        if brick_dict.get(kw.brick_category) == kw.jargon:
+            sub_dimen = jargon_config_dict.get(brick_dimen)
+        elif brick_dict.get(kw.brick_category) == kw.moment:
+            sub_dimen = moment_config_dict.get(brick_dimen)
+        elif brick_dict.get(kw.brick_category) == kw.person:
+            sub_dimen = atom_config_dict.get(brick_dimen)
+        elif brick_dict.get(kw.brick_category) == kw.tash:
+            sub_dimen = tash_config_dict.get(brick_dimen)
+        elif brick_dict.get(kw.brick_category) == kw.speech:
+            sub_dimen = speech_config_dict.get(brick_dimen)
+
+        assert brick_dict.get(kw.allowed_crud) in get_allowed_curds()
+
+        UPDATE_dimen = sub_dimen.get(kw.UPDATE)
+        INSERT_dimen = sub_dimen.get(kw.INSERT)
+        DELETE_dimen = sub_dimen.get(kw.DELETE)
+        brick_allowed_crud = brick_dict.get(kw.allowed_crud)
+        # print(
+        #     f"{brick_dimen=} {UPDATE_dimen} {INSERT_dimen} {DELETE_dimen=} {brick_allowed_crud=}"
+        # )
+        if brick_dimen in {
+            kw.moment_epoch_hour,
+            kw.moment_epoch_month,
+            kw.moment_epoch_weekday,
+            kw.momentunit,
+            "map_otx2inx",
+            kw.tash_timenum,
+            kw.tash_fundnum,
+            kw.jargon_title,
+            kw.jargon_name,
+            kw.jargon_label,
+            kw.jargon_rope,
+            "speech_title",
+            "speech_name",
+            "speech_label",
+            "speech_rope",
+        }:
+
+
+def test_save_brick_mds_CreatesFiles(temp3_fs):
+    """brittle sanity test to make function saves correct number of files"""
+    # ESTABLISH
+    temp_dir = str(temp3_fs)
+    assert count_dirs_files(temp_dir) == 0
+
+    # WHEN
+    save_brick_mds(temp_dir)
+
+    # THEN
+    assert count_dirs_files(temp_dir) >= 45
+    assert count_dirs_files(temp_dir) <= 100

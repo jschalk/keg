@@ -474,8 +474,8 @@ def test_get_keywords_definitions_ReturnsObj_get_brick_config_dict():
             cruds_dimen.get(curr_allowed_crud).add(brick_dimen)
         else:
             cruds_dimen[curr_allowed_crud] = {brick_dimen}
-    print(f"{allowed_cruds}")
-    print(f"{cruds_dimen}")
+    # print(f"{allowed_cruds}")
+    # print(f"{cruds_dimen}")
     delete_insert_update_desc = ", ".join(
         sorted(cruds_dimen.get(kw.delete_insert_update))
     )
@@ -497,7 +497,7 @@ def test_get_keywords_definitions_ReturnsObj_get_brick_config_dict():
 
     # THEN
     for allowed_crud, expected_str in expected_crud_dimens.items():
-        print(f"{allowed_crud=}")
+        # print(f"{allowed_crud=}")
         crud_description = keywords_definitions.get(allowed_crud)
         print(f"{crud_description=}")
         print(f"    {expected_str=}")

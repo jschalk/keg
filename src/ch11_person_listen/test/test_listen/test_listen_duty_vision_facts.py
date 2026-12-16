@@ -390,18 +390,18 @@ def test_listen_to_facts_duty_vision_ConfirmNoFactfact_stateedFromPersonsSpeaker
 #     situation_str = "situation"
 #     situation_rope = sue_speaker.make_rope(casa_rope, situation_str)
 #     a23_clean_rope = sue_speaker.make_rope(situation_rope, exx.clean)
-#     dirty_str = "dirty"
-#     dirty_rope = sue_speaker.make_rope(situation_rope, dirty_str)
+#     messy_str = "messy"
+#     messy_rope = sue_speaker.make_rope(situation_rope, messy_str)
 #
 #     sweep_rope = sue_speaker.make_rope(casa_rope, exx.sweep)
 
 #     sue_speaker.add_contactunit(exx.yao)
 #     sue_speaker.set_contact_respect(20)
 #     sue_speaker.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-#     sue_speaker.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+#     sue_speaker.set_plan_obj(planunit_shop(messy_str), situation_rope)
 #     sue_speaker.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
 #     sue_speaker.edit_plan_attr(
-#         sweep_rope, reason_context=situation_rope, reason_case=dirty_rope
+#         sweep_rope, reason_context=situation_rope, reason_case=messy_rope
 #     )
 #     sweep_plan = sue_speaker.get_plan_obj(sweep_rope)
 #     sweep_plan.workforceunit.add_labor(exx.yao)
@@ -439,8 +439,8 @@ def test_listen_to_facts_duty_vision_ConfirmNoFactfact_stateedFromPersonsSpeaker
 #     situation_str = "situation"
 #     situation_rope = yao_duty.make_rope(casa_rope, situation_str)
 #     a23_clean_rope = yao_duty.make_rope(situation_rope, exx.clean)
-#     dirty_str = "dirty"
-#     dirty_rope = yao_duty.make_rope(situation_rope, dirty_str)
+#     messy_str = "messy"
+#     messy_rope = yao_duty.make_rope(situation_rope, messy_str)
 #
 #     sweep_rope = yao_duty.make_rope(casa_rope, exx.sweep)
 #     fridge_str = "fridge"
@@ -450,18 +450,18 @@ def test_listen_to_facts_duty_vision_ConfirmNoFactfact_stateedFromPersonsSpeaker
 
 #     yao_duty.set_plan_obj(planunit_shop(running_str), fridge_rope)
 #     yao_duty.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-#     yao_duty.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+#     yao_duty.set_plan_obj(planunit_shop(messy_str), situation_rope)
 #     yao_duty.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
 #     yao_duty.edit_plan_attr(
-#         sweep_rope, reason_context=situation_rope, reason_case=dirty_rope
+#         sweep_rope, reason_context=situation_rope, reason_case=messy_rope
 #     )
 #     yao_duty.edit_plan_attr(
 #         sweep_rope, reason_context=fridge_rope, reason_case=running_rope
 #     )
 #     assert len(yao_duty.get_missing_fact_reason_contexts()) == 2
-#     yao_duty.add_fact(situation_rope, dirty_rope)
+#     yao_duty.add_fact(situation_rope, messy_rope)
 #     assert len(yao_duty.get_missing_fact_reason_contexts()) == 1
-#     assert yao_duty.get_fact(situation_rope).fact_state == dirty_rope
+#     assert yao_duty.get_fact(situation_rope).fact_state == messy_rope
 
 #     # WHEN
 #     yao_vision = personunit_shop(exx.yao)
@@ -473,6 +473,6 @@ def test_listen_to_facts_duty_vision_ConfirmNoFactfact_stateedFromPersonsSpeaker
 #     # THEN
 #     assert len(yao_duty.get_missing_fact_reason_contexts()) == 0
 #     # did not grab speaker's factunit
-#     assert yao_duty.get_fact(situation_rope).fact_state == dirty_rope
+#     assert yao_duty.get_fact(situation_rope).fact_state == messy_rope
 #     # grabed speaker's factunit
 #     assert yao_duty.get_fact(fridge_rope).fact_state == running_rope

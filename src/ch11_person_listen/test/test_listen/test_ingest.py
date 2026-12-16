@@ -33,15 +33,15 @@ def test_generate_perspective_agenda_GrabsAgendacase_tasks():
     situation_str = "situation"
     situation_rope = yao_speaker.make_rope(casa_rope, situation_str)
     clean_rope = yao_speaker.make_rope(situation_rope, exx.clean)
-    dirty_str = "dirty"
-    dirty_rope = yao_speaker.make_rope(situation_rope, dirty_str)
+    messy_str = "messy"
+    messy_rope = yao_speaker.make_rope(situation_rope, messy_str)
 
     sweep_rope = yao_speaker.make_rope(casa_rope, exx.sweep)
     yao_speaker.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-    yao_speaker.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+    yao_speaker.set_plan_obj(planunit_shop(messy_str), situation_rope)
     yao_speaker.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
     yao_speaker.edit_plan_attr(
-        sweep_rope, reason_context=situation_rope, reason_case=dirty_rope
+        sweep_rope, reason_context=situation_rope, reason_case=messy_rope
     )
     yao_speaker.add_fact(situation_rope, clean_rope)
     assert len(yao_speaker.get_agenda_dict()) == 0

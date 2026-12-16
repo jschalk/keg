@@ -34,8 +34,8 @@ def sanitation_str() -> str:
     return "sanitation"
 
 
-def dirty_str() -> str:
-    return "dirty"
+def messy_str() -> str:
+    return "messy"
 
 
 def casa_rope() -> RopeTerm:
@@ -66,8 +66,8 @@ def clean_rope() -> RopeTerm:
     return create_rope(sanitation_rope(), exx.clean)
 
 
-def dirty_rope() -> RopeTerm:
-    return create_rope(sanitation_rope(), dirty_str())
+def messy_rope() -> RopeTerm:
+    return create_rope(sanitation_rope(), messy_str())
 
 
 def sweep_rope() -> RopeTerm:
@@ -115,10 +115,10 @@ def get_example_yao_vision2_speaker() -> PersonUnit:
     yao_speaker.add_fact(eat_rope(), hungry_rope())
 
     yao_speaker.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope())
-    yao_speaker.set_plan_obj(planunit_shop(dirty_str()), sanitation_rope())
+    yao_speaker.set_plan_obj(planunit_shop(messy_str()), sanitation_rope())
     yao_speaker.set_plan_obj(planunit_shop(exx.clean), sanitation_rope())
-    yao_speaker.edit_reason(sweep_rope(), sanitation_rope(), dirty_rope())
-    yao_speaker.add_fact(sweep_rope(), dirty_rope())
+    yao_speaker.edit_reason(sweep_rope(), sanitation_rope(), messy_rope())
+    yao_speaker.add_fact(sweep_rope(), messy_rope())
     return yao_speaker
 
 
@@ -127,10 +127,10 @@ def get_example_yao_vision3_speaker() -> PersonUnit:
     yao_speaker.del_plan_obj(run_rope())
     yao_speaker.set_contact_respect(10)
     yao_speaker.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope())
-    yao_speaker.set_plan_obj(planunit_shop(dirty_str()), sanitation_rope())
+    yao_speaker.set_plan_obj(planunit_shop(messy_str()), sanitation_rope())
     yao_speaker.set_plan_obj(planunit_shop(exx.clean), sanitation_rope())
-    yao_speaker.edit_reason(sweep_rope(), sanitation_rope(), dirty_rope())
-    yao_speaker.add_fact(sweep_rope(), dirty_rope())
+    yao_speaker.edit_reason(sweep_rope(), sanitation_rope(), messy_rope())
+    yao_speaker.add_fact(sweep_rope(), messy_rope())
     return yao_speaker
 
 

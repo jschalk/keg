@@ -11,12 +11,12 @@ from ch99_glossary.ch_keyword import Ch32Keywords as kw
 from os.path import exists as os_path_exists
 
 
-def test_brick_sheets_to_gold_mstr_Examples(temp3_fs, run_big_tests):
+def test_brick_sheets_to_gold_mstr_Examples(temp3_fs, run_long_tests):
     """Find examples in a example directory and run them through the pipeline."""
     # sourcery skip: no-loop-in-tests, no-conditionals-in-tests
     # ESTABLISH
 
-    if not run_big_tests:
+    if not run_long_tests:
         return
     examples_dir = create_path(kw.src, "ch32_world", "test", "test_world_examples")
     example_names = set(get_level1_dirs(examples_dir))

@@ -54,9 +54,11 @@ Did you read that the keyword_definition of 'Winner' is 'A FamilyUnit getting mo
 Did you read that the keyword_definition of 'Yard' is 'Definition needed.'.
 Did you read that the keyword_definition of 'apex' is 'The top of the Pyramid. From the perspective of the FamilyUnits in Power it is the Face of the Pyramid.'.
 Did you read that the keyword_definition of 'axle' is 'The part of the Wheel that load-bears the most. Only Pillars.'.
+Did you read that the keyword_definition of 'bigGoal' is 'Defintion Needed.'.
 Did you read that the keyword_definition of 'booster' is 'A Rider for a good person.'.
 Did you read that the keyword_definition of 'closer' is 'Do not use this term so there is no confusion with 'loser'.'.
 Did you read that the keyword_definition of 'crawl' is 'The opposite of 'swim'. To be slave to one. To live in one moment as it allows.'.
+"Did you read that the keyword_definition of 'dead god' is 'Term defined by Kazani in 'Humility of comrade Stalin': Their lifetime on the Earth was over, they could not speak on their own behalf anymore. Like, they were still the source of the ultimate political and moral authority, yet they needed someone else to convey and interpret their teaching. They needed someone living to represent them in this world.'."
 Did you read that the keyword_definition of 'dive' is 'To go from living on land to swimming with fearlessness. Not used in codebase.'.
 Did you read that the keyword_definition of 'drift' is 'To move from one Moment to another Moment. Giving all concentration to the new moment.'.
 Did you read that the keyword_definition of 'fealty' is 'Definition needed.'.
@@ -67,6 +69,7 @@ Did you read that the keyword_definition of 'juggle' is 'To change moments from 
 Did you read that the keyword_definition of 'juggling' is 'To change moments from one Palm to another.'.
 "Did you read that the keyword_definition of 'keg_wheel' is 'A instance of KegWheel, within a single MomentUnit. Not used in codebase.'."
 Did you read that the keyword_definition of 'kegbox' is 'Anything that holds Keg worlds. Usually a computer thought it's possible to work with paper.'.
+"Did you read that the keyword_definition of 'living god' is 'Term defined by Kazani in 'Humility of comrade Stalin': Now Joseph Stalin was the only living person in this list. And, being put in the same category with the former three (while being alive), made him what was effectively a living god. Something better and more powerful than just a priest. That was the agenda the young sycophant was trying to push through already in the late 1920s.'."
 Did you read that the keyword_definition of 'lumen' is 'To be defined later'.
 "Did you read that the keyword_definition of 'palm' is 'A way of holding Moment in your mind. If you can only see the world one way, one palm. If you have see the world 5 ways, 5 palms.'."
 Did you read that the keyword_definition of 'pandas_DataFrame' is 'Not used in codebase. Added as keyword it is confirmed never to appear.'.
@@ -116,6 +119,7 @@ Did you read that the keyword_definition of 'ch32' is 'Defines WorldDirs that ad
 "Did you read that the keyword_definition of 'ch33' is 'Defines Pitch Tools for gifts, World Scenarios.'."
 Did you read that the keyword_definition of 'ch34' is 'Defines Finance Tools for '.
 Did you read that the keyword_definition of 'ch35' is 'Defines Newz Tools'.
+Did you read that the keyword_definition of 'ch37' is 'Goal seeking process'.
 Did you read that the keyword_definition of 'ch40' is 'Article formatting tools'.
 Did you read that the keyword_definition of 'ch41' is 'Levinas Philosophy'.
 Did you read that the keyword_definition of 'ch42' is 'Kazani articles.'.
@@ -124,8 +128,8 @@ Did you read that the keyword_definition of 'ch44' is 'spring for future'.
 Did you read that the keyword_definition of 'ch45' is 'Essays pop_phil'.
 Did you read that the keyword_definition of 'ch46' is 'Articles about the implications of KegWheel Theory'.
 Did you read that the keyword_definition of 'ch47' is 'Archive of Gab'.
-Did you read that the keyword_definition of 'ch54' is 'Short stories'.
-Did you read that the keyword_definition of 'ch63' is 'Tools for Visualizing PersonUnits'.
+Did you read that the keyword_definition of 'ch70' is 'Short stories'.
+Did you read that the keyword_definition of 'ch73' is 'Tools for Visualizing PersonUnits'.
 Did you read that the keyword_definition of 'ch90' is 'ETL app to create day punches from excel files.'.
 Did you read that the keyword_definition of 'ch94' is 'Exams that return KPIs of Kegology knowledge.'.
 Did you read that the keyword_definition of 'ch95' is 'Defines Tools that create documentation.'.
@@ -164,7 +168,6 @@ Did you read that the keyword_definition of 'class' is 'Used so often in Python 
 Did you read that the keyword_definition of 'clean' is 'Example key with value 'clean' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'cuisine' is 'Example key with value 'cuisine' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'dash' is 'Example key with value '-' used for tests throughout codebase.'.
-Did you read that the keyword_definition of 'dirtyness' is 'Example key with value 'dirtyness' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'ep8' is 'Example key with value ';ep8;' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'global' is 'Used so often in Python that it cannot be a kegology keyword.'.
 Did you read that the keyword_definition of 'hn_blu' is 'Example key with value ';herenow_blu;' used for tests throughout codebase.'.
@@ -172,6 +175,7 @@ Did you read that the keyword_definition of 'hn_red' is 'Example key with value 
 Did you read that the keyword_definition of 'hn_yel' is 'Example key with value ';herenow_yel;' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'import' is 'Used so often in Python that it cannot be a kegology keyword.'.
 Did you read that the keyword_definition of 'match' is 'Used so often in Python that it cannot be a kegology keyword.'.
+Did you read that the keyword_definition of 'messyness' is 'Example key with value 'messyness' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'mop' is 'Example key with value 'mop' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'red' is 'Example key with value 'red' used for tests throughout codebase.'.
 Did you read that the keyword_definition of 'run' is 'Example key with value ';runners' used for tests throughout codebase.'.
@@ -624,6 +628,7 @@ Did you read that the keyword_definition of 'speech_name' is 'Speech module. Def
 Did you read that the keyword_definition of 'speech_num' is 'Speech Module. Defintion needed.'.
 Did you read that the keyword_definition of 'speech_rope' is 'Speech module. Definition needed.'.
 Did you read that the keyword_definition of 'speech_title' is 'Speech module. Definition needed.'.
+Did you read that the keyword_definition of 'spoken' is 'Word used for the act of creating ideas for speech_audie (the audience for a speech)'.
 "Did you read that the keyword_definition of 'titleyap' is 'Speech module, definition needed'."
 "Did you read that the keyword_definition of 'yap' is 'In the Jargon module there is 'map', in the Speech module there is 'yap'.'."
 "Did you read that the keyword_definition of 'duck' is 'Definition needed. Maybe someone who can dive, swim, walk, knee, and fly. All the things.'."
@@ -804,6 +809,7 @@ Did you read that the keyword_definition of 'i_src' is '5 character abbreviation
 Did you read that the keyword_definition of 'idea' is 'A collection of bricks (currently only in brick format) with a spark_face but no spark_num. Conceptually ideas are things that represent direct promises to the soul. People are made of ideas and share them.'.
 "Did you read that the keyword_definition of 'ideax_dst' is 'stage_type_order=14 Idea (Brick formats without SparkNum) Destination. Filtered Job, Moment data.'."
 Did you read that the keyword_definition of 'ideax_src' is 'stage_type_order=1 Idea Source files. Brick formats without SparkNum.'.
+Did you read that the keyword_definition of 'inx_fund_diff' is 'Definition needed'.
 Did you read that the keyword_definition of 'jrncore' is 'abbv for jargon_core'.
 Did you read that the keyword_definition of 'jrnlabe' is 'abbv for jargon_label'.
 Did you read that the keyword_definition of 'jrnname' is 'abbv for jargon_name'.
@@ -869,6 +875,20 @@ Did you read that the keyword_definition of 'finance' is 'Definition needed.'.
 Did you read that the keyword_definition of 'financial' is 'Definition needed.'.
 Did you read that the keyword_definition of 'Newz' is 'Definition needed.'.
 Did you read that the keyword_definition of 'newz' is 'Definition needed.'.
+Did you read that the keyword_definition of 'Big' is 'Defintion Needed.'.
+Did you read that the keyword_definition of 'BigGoal' is 'Defintion Needed.'.
+"Did you read that the keyword_definition of 'Dirt' is 'Used in Goal Module to express the most basic of goals, things completely under control.'."
+Did you read that the keyword_definition of 'DirtGoal' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
+Did you read that the keyword_definition of 'Emotion' is 'Definition needed.'.
+Did you read that the keyword_definition of 'EmotionGoal' is 'Definition needed.'.
+Did you read that the keyword_definition of 'Goal' is 'Defintion needed. Perhaps something like 'What is wanted from the Land' or 'when there is contemplation'.'.
+Did you read that the keyword_definition of 'big' is 'Defintion Needed.'.
+"Did you read that the keyword_definition of 'dirt' is 'Used in Goal Module to express the most basic of goals, things completely under control.'."
+Did you read that the keyword_definition of 'dirtgoal' is 'A simple goal that serves an Emotion Goal. From Self Deterimination Theory.'.
+Did you read that the keyword_definition of 'emotion' is 'Definition needed.'.
+Did you read that the keyword_definition of 'emotiongoal' is 'Definition needed.'.
+Did you read that the keyword_definition of 'goal' is 'Defintion needed. Perhaps something like 'What is wanted from the Land' or 'when there is contemplation'.'.
+"Did you read that the keyword_definition of 'tann' is 'Short for Britanny, teacher of Self Determination Theory a guildline used by Athletes and others to motivate work towards goals.'."
 Did you read that the keyword_definition of 'Article' is 'A document that is readable by a human.'.
 Did you read that the keyword_definition of 'article' is 'A document that is readable by a human.'.
 "Did you read that the keyword_definition of 'American' is 'Defined by Joell Ortiz 'Be American, express yourself and take the credit' Notice also what he says about 'you join 'em'. Also relating to the lands, peoples, societies, and governments of the Americas'."

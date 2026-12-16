@@ -171,11 +171,11 @@ def example_casa_patio_clean_factunit() -> FactUnit:
     return factunit_shop(patio_rope, clean_rope)
 
 
-def example_casa_patio_dirty_factunit() -> FactUnit:
+def example_casa_patio_messy_factunit() -> FactUnit:
     casa_rope = create_rope(exx.a23, "casa")
     patio_rope = create_rope(casa_rope, "patio situation")
-    dirty_rope = create_rope(patio_rope, "dirty")
-    return factunit_shop(patio_rope, dirty_rope)
+    messy_rope = create_rope(patio_rope, "messy")
+    return factunit_shop(patio_rope, messy_rope)
 
 
 def _example_empty_bob_personunit() -> PersonUnit:
@@ -185,16 +185,16 @@ def _example_empty_bob_personunit() -> PersonUnit:
 def get_bob_mop_without_reason_personunit_example() -> PersonUnit:
     bob_person = _example_empty_bob_personunit()
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
     clean_rope = bob_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.add_plan(casa_rope, 1)
     bob_person.add_plan(patio_rope, 1)
     bob_person.add_plan(clean_rope, 1)
-    bob_person.add_plan(dirty_rope, 1)
+    bob_person.add_plan(messy_rope, 1)
     bob_person.add_plan(mop_rope, 1, pledge=True)
     return bob_person
 
@@ -203,13 +203,13 @@ def get_bob_mop_with_reason_personunit_example() -> PersonUnit:
     """person_name: bob, moment_rope: amy23"""
     bob_person = get_bob_mop_without_reason_personunit_example()
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = bob_person.make_l1_rope(exx.casa)
     patio_rope = bob_person.make_rope(casa_rope, patio_str)
-    dirty_rope = bob_person.make_rope(patio_rope, dirty_str)
+    messy_rope = bob_person.make_rope(patio_rope, messy_str)
     mop_rope = bob_person.make_rope(casa_rope, exx.mop)
     bob_person.edit_plan_attr(
-        mop_rope, reason_context=patio_rope, reason_case=dirty_rope
+        mop_rope, reason_context=patio_rope, reason_case=messy_rope
     )
     return bob_person
 

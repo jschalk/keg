@@ -160,10 +160,10 @@ def test_PersonUnit_set_plan_CreatesPlanUnitsUsedBy_reasonunits():
     buildings_rope = sue_person.make_l1_rope(buildings_str)
     cuisine_room_str = "cuisine"
     cuisine_room_rope = sue_person.make_rope(buildings_rope, cuisine_room_str)
-    cuisine_dirty_str = "dirty"
-    cuisine_dirty_rope = sue_person.make_rope(cuisine_room_rope, cuisine_dirty_str)
+    cuisine_messy_str = "messy"
+    cuisine_messy_rope = sue_person.make_rope(cuisine_room_rope, cuisine_messy_str)
     cuisine_reasonunit = reasonunit_shop(reason_context=cuisine_room_rope)
-    cuisine_reasonunit.set_case(case=cuisine_dirty_rope)
+    cuisine_reasonunit.set_case(case=cuisine_messy_rope)
     clean_cuisine_plan.set_reasonunit(cuisine_reasonunit)
 
     assert sue_person.plan_exists(buildings_rope) is False

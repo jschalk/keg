@@ -14,10 +14,10 @@ def example_casa_clean_factunit() -> FactUnit:
     return factunit_shop(casa_rope, clean_rope)
 
 
-def example_casa_dirty_factunit() -> FactUnit:
+def example_casa_messy_factunit() -> FactUnit:
     casa_rope = create_rope(exx.a23, "casa")
-    dirty_rope = create_rope(casa_rope, "dirty")
-    return factunit_shop(casa_rope, dirty_rope)
+    messy_rope = create_rope(casa_rope, "messy")
+    return factunit_shop(casa_rope, messy_rope)
 
 
 def example_casa_grimy_factunit() -> FactUnit:

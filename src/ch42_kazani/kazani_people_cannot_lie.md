@@ -32,7 +32,7 @@ But if he is attached, and has strong opinion about the conflict, he will find i
 
 Now forget about Ukraine and imagine that the conversation is switching to the problems of his native Slovetsia. You will immediately notice that the whole fabric of conversation changes. That is because he is attached to Slovetsia, and attached deeply. He remembers all the towns & fortresses annexed from Slovetsia by the hostile Bulbustan, back in the 17th c, and will never forget nor truly forgive that horrible injustice.
 
-The whole conversation becomes more emotional and much less strategic
+The whole conversation becomes more passionate and much less strategic
 
 That is because when it comes to the dear, beloved Slovetsia a politician cannot lie.
 

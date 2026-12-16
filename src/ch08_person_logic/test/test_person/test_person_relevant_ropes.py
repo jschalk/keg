@@ -112,8 +112,8 @@ def test_PersonUnit_get_relevant_ropes_ReturnsReasonUnitreason_contextAndDescend
     moderately_str = "moderately"
     moderately_rope = x_person.make_rope(clean_rope, moderately_str)
 
-    dirty_str = "dirty"
-    dirty_rope = x_person.make_rope(situation_rope, dirty_str)
+    messy_str = "messy"
+    messy_rope = x_person.make_rope(situation_rope, messy_str)
 
     # WHEN
     patio_dict = {patio_rope}
@@ -123,7 +123,7 @@ def test_PersonUnit_get_relevant_ropes_ReturnsReasonUnitreason_contextAndDescend
     print(f"{relevant_ropes=}")
     assert len(relevant_ropes) == 8
     assert clean_rope in relevant_ropes
-    assert dirty_rope in relevant_ropes
+    assert messy_rope in relevant_ropes
     assert moderately_rope in relevant_ropes
     assert very_much_rope in relevant_ropes
     assert relevant_ropes == {
@@ -132,7 +132,7 @@ def test_PersonUnit_get_relevant_ropes_ReturnsReasonUnitreason_contextAndDescend
         situation_rope,
         patio_rope,
         clean_rope,
-        dirty_rope,
+        messy_rope,
         very_much_rope,
         moderately_rope,
     }

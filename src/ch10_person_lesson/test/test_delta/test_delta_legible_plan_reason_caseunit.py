@@ -13,7 +13,7 @@ def test_create_legible_list_ReturnsObj_plan_reason_caseunit_INSERT_WithOutNumbe
     rope_value = sue_person.make_rope(casa_rope, "clean fridge")
     casa_rope = sue_person.make_l1_rope("casa")
     reason_context_value = sue_person.make_rope(casa_rope, "fridge situation")
-    reason_state_value = sue_person.make_rope(reason_context_value, "dirty")
+    reason_state_value = sue_person.make_rope(reason_context_value, "messy")
     bowl_personatom = personatom_shop(dimen, kw.INSERT)
     bowl_personatom.set_arg(kw.plan_rope, rope_value)
     bowl_personatom.set_arg(kw.reason_context, reason_context_value)
@@ -39,7 +39,7 @@ def test_create_legible_list_ReturnsObj_plan_reason_caseunit_INSERT_WithNumberAr
     rope_value = sue_person.make_rope(casa_rope, "clean fridge")
     casa_rope = sue_person.make_l1_rope("casa")
     reason_context_value = sue_person.make_rope(casa_rope, "fridge situation")
-    reason_state_value = sue_person.make_rope(reason_context_value, "dirty")
+    reason_state_value = sue_person.make_rope(reason_context_value, "messy")
     reason_divisor_value = 7
     reason_upper_value = 13
     reason_lower_value = 17
@@ -71,7 +71,7 @@ def test_create_legible_list_ReturnsObj_plan_reason_caseunit_UPDATE_WithOutNumbe
     rope_value = sue_person.make_rope(casa_rope, "clean fridge")
     casa_rope = sue_person.make_l1_rope("casa")
     reason_context_value = sue_person.make_rope(casa_rope, "fridge situation")
-    reason_state_value = sue_person.make_rope(reason_context_value, "dirty")
+    reason_state_value = sue_person.make_rope(reason_context_value, "messy")
     bowl_personatom = personatom_shop(dimen, kw.UPDATE)
     bowl_personatom.set_arg(kw.plan_rope, rope_value)
     bowl_personatom.set_arg(kw.reason_context, reason_context_value)
@@ -97,7 +97,7 @@ def test_create_legible_list_ReturnsObj_plan_reason_caseunit_UPDATE_WithNumberAr
     rope_value = sue_person.make_rope(casa_rope, "clean fridge")
     casa_rope = sue_person.make_l1_rope("casa")
     reason_context_value = sue_person.make_rope(casa_rope, "fridge situation")
-    reason_state_value = sue_person.make_rope(reason_context_value, "dirty")
+    reason_state_value = sue_person.make_rope(reason_context_value, "messy")
     reason_divisor_value = 7
     reason_upper_value = 13
     reason_lower_value = 17
@@ -129,7 +129,7 @@ def test_create_legible_list_ReturnsObj_plan_reason_caseunit_DELETE():
     rope_value = sue_person.make_rope(casa_rope, "clean fridge")
     casa_rope = sue_person.make_l1_rope("casa")
     reason_context_value = sue_person.make_rope(casa_rope, "fridge situation")
-    reason_state_value = sue_person.make_rope(reason_context_value, "dirty")
+    reason_state_value = sue_person.make_rope(reason_context_value, "messy")
     bowl_personatom = personatom_shop(dimen, kw.DELETE)
     bowl_personatom.set_arg(kw.plan_rope, rope_value)
     bowl_personatom.set_arg(kw.reason_context, reason_context_value)

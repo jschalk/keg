@@ -50,5 +50,5 @@ def test_valid_allotment_ratio_ReturnsObj():
     assert valid_allotment_ratio(10, 3) is False
     assert valid_allotment_ratio(10.1, 1) is False
     assert valid_allotment_ratio(10.1, 0.1) is False
-    inspect_str = """Checks that big_number is wholly divisible by grain_num"""
+    inspect_str = """Checks that large_number is wholly divisible by grain_num"""
     assert inspect_getdoc(valid_allotment_ratio) == inspect_str

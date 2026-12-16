@@ -19,10 +19,6 @@
 from ch00_py.file_toolbox import create_path
 from ch20_db_tool.notebook_toolbox import save_marimo_notebook_from_test_file
 
-# HOW TO USE:
-# Open up CMD, change directory to repo
-# Enter this: python -m src.linter.create_notebook -x
-
 
 def create_notebook_main():
     print("jih")
@@ -40,14 +36,6 @@ def create_notebook_main():
     print("")
     print(f"marimo edit {dest_file_path}")
     save_marimo_notebook_from_test_file(test_file_path, test_name, dest_file_path)
-
-    # find_str = input("Find string: ").strip()
-    # replace_str = input("Replace string: ").strip()
-    # print(f"Goal is to move {find_str} to {replace_str}")
-
-    # if not os_path_isdir(src_dir):
-    #     print("Error: directory does not exist.")
-    #     return
 
 
 if __name__ == "__main__":

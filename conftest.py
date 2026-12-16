@@ -31,7 +31,7 @@ def pytest_collection_modifyitems(config: Config, items: set[Item]):
 
 def pytest_addoption(parser: Parser):
     parser.addoption("--graphics_bool", action="store", default=False)
-    parser.addoption("--run_big_tests", action="store", default=False)
+    parser.addoption("--run_long_tests", action="store", default=False)
     parser.addoption(
         "--tk_app",
         action="store_true",
@@ -77,10 +77,10 @@ def pytest_generate_tests(metafunc):
     graphics_bool_value = str(graphics_bool_value).lower() == "true"
     if "graphics_bool" in metafunc.fixturenames and graphics_bool_value is not None:
         metafunc.parametrize("graphics_bool", [graphics_bool_value])
-    run_big_tests_value = metafunc.config.option.run_big_tests
-    run_big_tests_value = run_big_tests_value == "True"
-    if "run_big_tests" in metafunc.fixturenames and run_big_tests_value is not None:
-        metafunc.parametrize("run_big_tests", [run_big_tests_value])
+    run_long_tests_value = metafunc.config.option.run_long_tests
+    run_long_tests_value = run_long_tests_value == "True"
+    if "run_long_tests" in metafunc.fixturenames and run_long_tests_value is not None:
+        metafunc.parametrize("run_long_tests", [run_long_tests_value])
 
 
 @pytest.fixture

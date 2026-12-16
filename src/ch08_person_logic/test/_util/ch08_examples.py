@@ -325,7 +325,7 @@ def get_mop_with_reason_personunit_example1():
     sue_person.set_plan_obj(planunit_shop(exx.clean), situation_rope)
     sue_person.set_plan_obj(planunit_shop("very_much"), clean_rope)
     sue_person.set_plan_obj(planunit_shop("moderately"), clean_rope)
-    sue_person.set_plan_obj(planunit_shop("dirty"), situation_rope)
+    sue_person.set_plan_obj(planunit_shop("messy"), situation_rope)
 
     patio_reason = reasonunit_shop(situation_rope)
     patio_reason.set_case(case=situation_rope)

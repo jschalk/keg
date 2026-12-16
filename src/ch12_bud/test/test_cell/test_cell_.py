@@ -8,8 +8,8 @@ from ch12_bud.cell_main import (
 )
 from ch12_bud.test._util.ch12_examples import (
     example_casa_clean_factunit as clean_factunit,
-    example_casa_dirty_factunit as dirty_factunit,
     example_casa_grimy_factunit as grimy_factunit,
+    example_casa_messy_factunit as messy_factunit,
     example_sky_blue_factunit as sky_blue_factunit,
 )
 from ch99_glossary.ch_keyword import Ch12Keywords as kw, ExampleStrs as exx
@@ -90,10 +90,10 @@ def test_cellunit_shop_ReturnsObj_Scenario1_WithParameters():
     bob_sue_person = personunit_shop(exx.sue)
     bob_sue_person.add_contactunit(exx.bob, 7, 13)
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sky_blue_fact = sky_blue_factunit()
     bob_sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    bob_sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    bob_sue_found_factunits = {messy_fact.fact_context: messy_fact}
     bob_sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
 
     # WHEN
@@ -522,10 +522,10 @@ def test_CellUnit_filter_facts_by_reason_contexts_ReturnsObj_Scenario1():
     sue_mana_grain2 = 2
     sue_quota300 = 300
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sky_blue_fact = sky_blue_factunit()
     sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    sue_found_factunits = {messy_fact.fact_context: messy_fact}
     sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     sue_cell = cellunit_shop(
         sue_bud_person,
@@ -641,12 +641,12 @@ def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario2():
     sue_mana_grain2 = 2
     sue_quota300 = 300
     casa_clean_fact = clean_factunit()
-    casa_dirty_fact = dirty_factunit()
+    casa_messy_fact = messy_factunit()
     clean_facts = {casa_clean_fact.fact_context: casa_clean_fact}
-    dirty_facts = {casa_dirty_fact.fact_context: casa_dirty_fact}
+    messy_facts = {casa_messy_fact.fact_context: casa_messy_fact}
     sue_person = personunit_shop(exx.sue, exx.a23)
     sue_person.add_plan(casa_clean_fact.fact_state)
-    sue_person.add_plan(casa_dirty_fact.fact_state)
+    sue_person.add_plan(casa_messy_fact.fact_state)
     sue_cell = cellunit_shop(
         sue_bud_person,
         sue_ancestors,
@@ -656,7 +656,7 @@ def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario2():
         sue_quota300,
         personadjust=sue_person,
         personspark_facts=clean_facts,
-        found_facts=dirty_facts,
+        found_facts=messy_facts,
     )
     assert sue_cell.personadjust.get_planroot_factunits_dict() == {}
 
@@ -667,7 +667,7 @@ def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario2():
     assert sue_cell.personadjust.get_planroot_factunits_dict() != {}
     sue_person_facts = sue_cell.personadjust.get_planroot_factunits_dict()
     sue_person_casa_fact_dict = sue_person_facts.get(CASA_ROPE)
-    assert sue_person_casa_fact_dict.get(kw.fact_state) == casa_dirty_fact.fact_state
+    assert sue_person_casa_fact_dict.get(kw.fact_state) == casa_messy_fact.fact_state
 
 
 def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario3():
@@ -679,14 +679,14 @@ def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario3():
     sue_mana_grain2 = 2
     sue_quota300 = 300
     casa_clean_fact = clean_factunit()
-    casa_dirty_fact = dirty_factunit()
+    casa_messy_fact = messy_factunit()
     casa_grimy_fact = grimy_factunit()
     clean_facts = {casa_clean_fact.fact_context: casa_clean_fact}
-    dirty_facts = {casa_dirty_fact.fact_context: casa_dirty_fact}
+    messy_facts = {casa_messy_fact.fact_context: casa_messy_fact}
     grimy_facts = {casa_grimy_fact.fact_context: casa_grimy_fact}
     sue_person = personunit_shop(exx.sue, exx.a23)
     sue_person.add_plan(casa_clean_fact.fact_state)
-    sue_person.add_plan(casa_dirty_fact.fact_state)
+    sue_person.add_plan(casa_messy_fact.fact_state)
     sue_person.add_plan(casa_grimy_fact.fact_state)
     sue_cell = cellunit_shop(
         sue_bud_person,
@@ -697,7 +697,7 @@ def test_CellUnit_set_personadjust_facts_ReturnsObj_Scenario3():
         sue_quota300,
         personadjust=sue_person,
         personspark_facts=clean_facts,
-        found_facts=dirty_facts,
+        found_facts=messy_facts,
         boss_facts=grimy_facts,
     )
     assert sue_cell.personadjust.get_planroot_factunits_dict() == {}
@@ -791,17 +791,17 @@ def test_CellUnit_calc_contact_mandate_ledger_ReturnsObj_Scenario0():
     sue_person.add_contactunit(exx.sue, 3, 5)
     sue_person.add_contactunit(exx.yao, 7, 2)
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sue_person.add_plan(clean_fact.fact_state)
-    sue_person.add_plan(dirty_fact.fact_state)
+    sue_person.add_plan(messy_fact.fact_state)
     sue_person.add_plan(MOP_ROPE, 1, pledge=True)
-    sue_person.edit_reason(MOP_ROPE, dirty_fact.fact_context, dirty_fact.fact_state)
+    sue_person.edit_reason(MOP_ROPE, messy_fact.fact_context, messy_fact.fact_state)
     sue_person.add_fact(
-        dirty_fact.fact_context, dirty_fact.fact_state, create_missing_plans=True
+        messy_fact.fact_context, messy_fact.fact_state, create_missing_plans=True
     )
     sky_blue_fact = sky_blue_factunit()
     sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    sue_found_factunits = {messy_fact.fact_context: messy_fact}
     sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     sue_cell = cellunit_shop(
         exx.yao,
@@ -926,7 +926,7 @@ def test_create_child_cellunits_ReturnsObj_Scenario2_boss_facts():
     yao_celldepth = 3
     yao_quota = 320
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     yao_person = personunit_shop(exx.yao, exx.a23)
     yao_person.add_contactunit(exx.sue, 3, 5)
     yao_person.add_contactunit(exx.yao, 7, 2)
@@ -935,12 +935,12 @@ def test_create_child_cellunits_ReturnsObj_Scenario2_boss_facts():
     yao_person.add_plan(CASA_ROPE, 1)
     yao_person.add_plan(MOP_ROPE, 1, pledge=True)
     yao_person.add_plan(clean_fact.fact_state)
-    yao_person.add_plan(dirty_fact.fact_state)
-    yao_person.edit_reason(MOP_ROPE, dirty_fact.fact_context, dirty_fact.fact_state)
+    yao_person.add_plan(messy_fact.fact_state)
+    yao_person.edit_reason(MOP_ROPE, messy_fact.fact_context, messy_fact.fact_state)
     yao_cell = cellunit_shop(
         exx.yao, celldepth=yao_celldepth, quota=yao_quota, personadjust=yao_person
     )
-    yao_cell.personspark_facts = {dirty_fact.fact_context: dirty_fact}
+    yao_cell.personspark_facts = {messy_fact.fact_context: messy_fact}
     # sue_cell.contact_mandate_ledger = {exx.yao: 210, exx.sue: 90, exx.bob: 0}
 
     # WHEN
@@ -951,12 +951,12 @@ def test_create_child_cellunits_ReturnsObj_Scenario2_boss_facts():
     sue_yao_cell = sue_child_cellunits[1]
     assert sue_yao_cell.personspark_facts == {}
     assert sue_yao_cell.found_facts == {}
-    assert sue_yao_cell.boss_facts == {dirty_fact.fact_context: dirty_fact}
+    assert sue_yao_cell.boss_facts == {messy_fact.fact_context: messy_fact}
 
     sue_sue_cell = sue_child_cellunits[0]
     assert sue_sue_cell.personspark_facts == {}
     assert sue_sue_cell.found_facts == {}
-    assert sue_sue_cell.boss_facts == {dirty_fact.fact_context: dirty_fact}
+    assert sue_sue_cell.boss_facts == {messy_fact.fact_context: messy_fact}
 
 
 def test_create_child_cellunits_ReturnsObj_Scenario3_StateOfCellAdjustIsReset():
@@ -970,17 +970,17 @@ def test_create_child_cellunits_ReturnsObj_Scenario3_StateOfCellAdjustIsReset():
     sue_person.add_contactunit(exx.sue, 3, 5)
     sue_person.add_contactunit(exx.yao, 7, 2)
     clean_fact = clean_factunit()
-    dirty_fact = dirty_factunit()
+    messy_fact = messy_factunit()
     sue_person.add_plan(clean_fact.fact_state)
-    sue_person.add_plan(dirty_fact.fact_state)
+    sue_person.add_plan(messy_fact.fact_state)
     sue_person.add_plan(MOP_ROPE, 1, pledge=True)
-    sue_person.edit_reason(MOP_ROPE, dirty_fact.fact_context, dirty_fact.fact_state)
+    sue_person.edit_reason(MOP_ROPE, messy_fact.fact_context, messy_fact.fact_state)
     sue_person.add_fact(
-        dirty_fact.fact_context, dirty_fact.fact_state, create_missing_plans=True
+        messy_fact.fact_context, messy_fact.fact_state, create_missing_plans=True
     )
     sky_blue_fact = sky_blue_factunit()
     sue_personspark_factunits = {clean_fact.fact_context: clean_fact}
-    sue_found_factunits = {dirty_fact.fact_context: dirty_fact}
+    sue_found_factunits = {messy_fact.fact_context: messy_fact}
     sue_boss_factunits = {sky_blue_fact.fact_context: sky_blue_fact}
     sue_cell = cellunit_shop(
         exx.yao,
@@ -1007,11 +1007,11 @@ def test_create_child_cellunits_ReturnsObj_Scenario3_StateOfCellAdjustIsReset():
     # sue_cell.calc_contact_mandate_ledger()
 
     # # THEN
-    assert sue_cell.reason_contexts == {dirty_fact.fact_context}
+    assert sue_cell.reason_contexts == {messy_fact.fact_context}
     assert sue_cell.boss_facts == {}
     assert sue_cell.personadjust.get_planroot_factunits_dict() != {}
     assert set(sue_cell.personadjust.get_planroot_factunits_dict().keys()) == {
-        dirty_fact.fact_context
+        messy_fact.fact_context
     }
     # plan_dict = sue_cell.personadjust.get_plan_dict()
     # for plan_rope, plan_obj in plan_dict.items():
@@ -1024,11 +1024,11 @@ def test_create_child_cellunits_ReturnsObj_Scenario3_StateOfCellAdjustIsReset():
     sue_yao_cell = sue_child_cellunits[1]
     assert sue_yao_cell.personspark_facts == {}
     assert sue_yao_cell.found_facts == {}
-    assert sue_yao_cell.boss_facts == {dirty_fact.fact_context: dirty_fact}
+    assert sue_yao_cell.boss_facts == {messy_fact.fact_context: messy_fact}
     assert sue_yao_cell.mandate == 311
 
     sue_sue_cell = sue_child_cellunits[0]
     assert sue_sue_cell.personspark_facts == {}
     assert sue_sue_cell.found_facts == {}
-    assert sue_sue_cell.boss_facts == {dirty_fact.fact_context: dirty_fact}
+    assert sue_sue_cell.boss_facts == {messy_fact.fact_context: messy_fact}
     assert sue_sue_cell.mandate == 133

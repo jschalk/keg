@@ -10,11 +10,16 @@ from ch26_heard.test.heard.test_heard_agg__update_moment_time_mxhap0 import (
     mxhap0_insert_tshtime,
     mxhap0_select_mmtoffi,
 )
+from ch26_heard.test.heard.test_heard_agg__update_z_fundnum_qxhap0 import (
+    qxhap0_insert_mmtceck,
+    qxhap0_insert_mmtunit,
+    qxhap0_insert_tshfund,
+    qxhap0_select_mmtceck,
+)
 from ch99_glossary.ch_keyword import Ch26Keywords as kw, ExampleStrs as exx
 from sqlite3 import Cursor
 
 
-# TODO create tests for update_heard_agg_tashable_columns one for TimeNum, one for FundNum
 def test_update_heard_agg_tashable_columns_SQLTEST_Scenario0_TwoRecordsAndDoesModularMath(
     cursor0: Cursor,
 ):
@@ -65,3 +70,34 @@ def test_update_heard_agg_tashable_columns_SQLTEST_Scenario0_TwoRecordsAndDoesMo
         (1, exx.a23, 200, 189),
         (3, exx.a23, 2000, 1850),
     ]
+
+
+def test_update_heard_agg_tashable_columns_SQLTEST_Scenario1_TashableColumns(
+    cursor0: Cursor,
+):
+    # ESTABLISH
+    create_sound_and_heard_tables(cursor0)
+    spark3 = 3
+    s7_otx_fund, s7_inx_fund = (44, 55)
+    tshfund_vals = [[spark3, exx.a23, s7_otx_fund, s7_inx_fund]]
+    qxhap0_insert_tshfund(cursor0, tshfund_vals)
+    spark7 = 7
+    s7_amount_otx = 200
+    mmtceck_vals = [[spark7, exx.a23, s7_amount_otx]]
+    qxhap0_insert_mmtceck(cursor0, mmtceck_vals)
+    a23_c400_number = 8
+    mmtunit_vals = [[spark7, exx.a23, a23_c400_number]]
+    qxhap0_insert_mmtunit(cursor0, mmtunit_vals)
+
+    # BEFORE
+    assert qxhap0_select_mmtceck(cursor0) == [(spark7, exx.a23, s7_amount_otx, None)]
+
+    # WHEN
+    update_heard_agg_tashable_columns(cursor0)
+
+    # THEN
+    s7_amount_inx = s7_amount_otx + (s7_otx_fund - s7_inx_fund)
+    assert qxhap0_select_mmtceck(cursor0, True) == [
+        (spark7, exx.a23, s7_amount_otx, s7_amount_inx)
+    ]
+    assert qxhap0_select_mmtceck(cursor0) == [(7, exx.a23, 200, 189)]

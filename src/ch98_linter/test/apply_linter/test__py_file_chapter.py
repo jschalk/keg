@@ -106,7 +106,7 @@ def sample_file(tmp_path: pathlib_Path):
     content = """\
 import os
 import ch51_old_chapter
-from ch54_helpers import func
+from ch70_helpers import func
 import ch53_calendar_viewer
 from ch55_utils import helper
 from ch55_utils import helper as h

@@ -68,11 +68,11 @@ def test_FactUnit_set_fact_state_to_fact_context_SetsAttr_1():
     # ESTABLISH
     patio_str = "patio"
     patio_rope = create_rope(exx.a23, patio_str)
-    dirty_str = "dirty"
-    dirty_rope = create_rope(exx.a23, dirty_str)
-    patio_fact = factunit_shop(patio_rope, dirty_rope)
+    messy_str = "messy"
+    messy_rope = create_rope(exx.a23, messy_str)
+    patio_fact = factunit_shop(patio_rope, messy_rope)
     assert patio_fact.fact_context == patio_rope
-    assert patio_fact.fact_state == dirty_rope
+    assert patio_fact.fact_state == messy_rope
 
     # WHEN
     patio_fact.set_fact_state_to_fact_context()
@@ -86,9 +86,9 @@ def test_FactUnit_set_fact_state_to_fact_context_SetsAttr_2():
     # ESTABLISH
     patio_str = "patio"
     patio_rope = create_rope(exx.a23, patio_str)
-    dirty_str = "dirty"
-    dirty_rope = create_rope(exx.a23, dirty_str)
-    patio_fact = factunit_shop(patio_rope, dirty_rope, 1, 6)
+    messy_str = "messy"
+    messy_rope = create_rope(exx.a23, messy_str)
+    patio_fact = factunit_shop(patio_rope, messy_rope, 1, 6)
     assert patio_fact.fact_lower is not None
     assert patio_fact.fact_upper is not None
 

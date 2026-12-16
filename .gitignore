@@ -144,3 +144,4 @@ docs/essays/
 build/
 dist/
 src/*.egg-info/
+src/ch99_glossary/unstructured_workspace.txt

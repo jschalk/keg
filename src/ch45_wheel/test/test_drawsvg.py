@@ -58,10 +58,9 @@ def test_draw_contacts_row_SetsAttr_Scenario0_4People():
 
     # THEN
     assert drawing
-    # save_example_image(drawing)
 
 
-def test_draw_infinity_contact_SetsAttr_Scenario0_ContactWithFace(rebuild_docs):
+def test_draw_infinity_contact_SetsAttr_Scenario0_ContactWithFace():
     # ESTABLISH
     # drawing = Drawing(2 * x_margin + 2 * radius, 2 * y_margin + radius, origin=(0, 0))
     drawing = get_standard_drawing()
@@ -87,8 +86,6 @@ def test_draw_infinity_contact_SetsAttr_Scenario0_ContactWithFace(rebuild_docs):
 
     # THEN
     assert drawing.__dict__ != d0_old.__dict__
-    # if rebuild_docs:
-    #     save_example_image(drawing)
 
 
 def test_draw_trapezoid_shape_SetsAttr_Scenario0_No_height():
@@ -245,7 +242,6 @@ def test_draw_contact_rows_SetsAttr_Scenario0_2Rows():
     # THEN
     assert d0_curr.__dict__ != d0_old.__dict__
     assert _get_elements_count(d0_curr) != _get_elements_count(d0_old)
-    # save_example_image(drawing)
 
 
 def test_rebuild_markdown_wheel_theory_images_SpecialCreateImages(rebuild_docs):

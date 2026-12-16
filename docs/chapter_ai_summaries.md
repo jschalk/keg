@@ -171,7 +171,7 @@ Ch05 introduces no new numeric types, only new string-based structural types.
 - `get_ancestor_ropes(rope)` — returns the full list of ancestor paths from root to the given rope.
 - `is_sub_rope(ref_rope, sub_rope)` / `is_heir_rope(src, heir)` — test hierarchical containment relationships.
 - `rebuild_rope(subj_rope, old_rope, new_rope)` / `replace_knot(rope, old_knot, new_knot)` — support structural reorganization of the tree.
-- `get_unique_short_ropes(ropes_set, knot)` — produces the shortest unambiguous label suffix for each rope in a set (useful for display).
+- `get_unique_short_ropes(ropes_set, knot)` — produces the shortest unmistakable label suffix for each rope in a set (useful for display).
 - `rope_is_valid_dir_path(rope, knot)` — checks if a rope can be mapped to a valid OS file path, enabling the file-system-backed persistence used in later chapters.
 
 The rope system is the backbone of every subsequent chapter. A tree structure navigations can/will be done entirely through rope operations.
@@ -1606,20 +1606,21 @@ As of the cloned repository state on 5-26-2026, this chapter has not been implem
 
 
 
-# ch63_person_viewer — Chapter Summary
+
+# ch73_person_viewer — Chapter Summary
 
 *This summary is authored by AI 5-26-2026.*
 
 ## 1. Title and Summary Declaration
 
-**Chapter 63 — `ch63_person_viewer`**
+**Chapter 73 — `ch73_person_viewer`**
 **"Person Viewer — a Flask web app that renders a PersonUnit's plan tree and contacts as an interactive, checkbox-driven HTML visualization"**
 
 ---
 
 ## 2. Prompt Used to Build This
 
-From `ch63_ref.json`:
+From `ch73_ref.json`:
 > "Tools for Visualizing PersonUnits."
 
 Ontology note:
@@ -1636,13 +1637,13 @@ Ontology note:
 - **ch08_person_logic**: `PersonUnit` — the root object visualized.
 - **ch14_time**: `get_fact_state_readable_str`, `get_reason_case_readable_str` — convert numeric time-based fact/reason values into human-understandable calendar strings (e.g. "Monday 8am–10am" rather than raw `TimeNum` integers).
 
-`ch63_semantic_types.py` re-exports through ch22 with no additions.
+`ch73_semantic_types.py` re-exports through ch22 with no additions.
 
 ---
 
 ## 4. Summary of What This Chapter Does
 
-`ch63_person_viewer` provides two outputs: a Python dict representation of a `PersonUnit` suitable for JSON serialization (`person_viewer_tool.py`) and a Flask web application that renders that dict as an interactive HTML page (`person_viewer_app.py`).
+`ch73_person_viewer` provides two outputs: a Python dict representation of a `PersonUnit` suitable for JSON serialization (`person_viewer_tool.py`) and a Flask web application that renders that dict as an interactive HTML page (`person_viewer_app.py`).
 
 **`person_objs_asdict(obj, current_person, current_reason)`** — the core recursive serialization function in `person_viewer_tool.py`. It walks any keg dataclass using Python's `dataclasses.fields` introspection and converts the full object graph to a nested dict. For each recognized type it appends a `"readable"` key with a human-friendly HTML snippet:
 - `PlanUnit` → `set_readable_plan_values` adds fund percentages (`fund_give`/`fund_take` as `readable_percent`), active status, pledge flag, and descendant pledge count.

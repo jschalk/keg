@@ -251,15 +251,15 @@ def test_get_contact_mandate_ledger_ReturnsObj_Scenario5_Zero_fund_agenda_give()
     sue_fund_pool = 800
     sue_person.set_fund_pool(sue_fund_pool)
     patio_str = "patio situation"
-    dirty_str = "dirty"
+    messy_str = "messy"
     casa_rope = sue_person.make_l1_rope(exx.casa)
     patio_rope = sue_person.make_rope(casa_rope, patio_str)
     clean_rope = sue_person.make_rope(patio_rope, exx.clean)
-    dirty_rope = sue_person.make_rope(patio_rope, dirty_str)
+    messy_rope = sue_person.make_rope(patio_rope, messy_str)
     mop_rope = sue_person.make_rope(casa_rope, exx.mop)
     sue_person.add_plan(patio_rope)
     sue_person.add_plan(clean_rope)
-    sue_person.add_plan(dirty_rope)
+    sue_person.add_plan(messy_rope)
     sue_person.add_plan(mop_rope, pledge=True)
     sue_person.edit_plan_attr(
         mop_rope, reason_context=patio_rope, reason_case=clean_rope

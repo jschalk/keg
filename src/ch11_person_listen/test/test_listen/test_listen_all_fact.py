@@ -112,18 +112,18 @@ def test_set_listen_to_speaker_fact_SetsFact():
     situation_str = "situation"
     situation_rope = yao_listener.make_rope(casa_rope, situation_str)
     clean_rope = yao_listener.make_rope(situation_rope, exx.clean)
-    dirty_str = "dirty"
-    dirty_rope = yao_listener.make_rope(situation_rope, dirty_str)
+    messy_str = "messy"
+    messy_rope = yao_listener.make_rope(situation_rope, messy_str)
 
     sweep_rope = yao_listener.make_rope(casa_rope, exx.sweep)
 
     yao_listener.add_contactunit(exx.yao)
     yao_listener.set_contact_respect(20)
     yao_listener.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-    yao_listener.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+    yao_listener.set_plan_obj(planunit_shop(messy_str), situation_rope)
     yao_listener.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
     yao_listener.edit_plan_attr(
-        sweep_rope, reason_context=situation_rope, reason_case=dirty_rope
+        sweep_rope, reason_context=situation_rope, reason_case=messy_rope
     )
     missing_fact_fact_contexts = list(
         yao_listener.get_missing_fact_reason_contexts().keys()
@@ -149,8 +149,8 @@ def test_set_listen_to_speaker_fact_DoesNotChangeFact():
     situation_str = "situation"
     situation_rope = yao_listener.make_rope(casa_rope, situation_str)
     clean_rope = yao_listener.make_rope(situation_rope, exx.clean)
-    dirty_str = "dirty"
-    dirty_rope = yao_listener.make_rope(situation_rope, dirty_str)
+    messy_str = "messy"
+    messy_rope = yao_listener.make_rope(situation_rope, messy_str)
 
     sweep_rope = yao_listener.make_rope(casa_rope, exx.sweep)
     fridge_str = "fridge"
@@ -160,18 +160,18 @@ def test_set_listen_to_speaker_fact_DoesNotChangeFact():
 
     yao_listener.set_plan_obj(planunit_shop(running_str), fridge_rope)
     yao_listener.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-    yao_listener.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+    yao_listener.set_plan_obj(planunit_shop(messy_str), situation_rope)
     yao_listener.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
     yao_listener.edit_plan_attr(
-        sweep_rope, reason_context=situation_rope, reason_case=dirty_rope
+        sweep_rope, reason_context=situation_rope, reason_case=messy_rope
     )
     yao_listener.edit_plan_attr(
         sweep_rope, reason_context=fridge_rope, reason_case=running_rope
     )
     assert len(yao_listener.get_missing_fact_reason_contexts()) == 2
-    yao_listener.add_fact(situation_rope, dirty_rope)
+    yao_listener.add_fact(situation_rope, messy_rope)
     assert len(yao_listener.get_missing_fact_reason_contexts()) == 1
-    assert yao_listener.get_fact(situation_rope).fact_state == dirty_rope
+    assert yao_listener.get_fact(situation_rope).fact_state == messy_rope
 
     # WHEN
     yao_speaker = personunit_shop(exx.yao)
@@ -185,7 +185,7 @@ def test_set_listen_to_speaker_fact_DoesNotChangeFact():
     # THEN
     assert len(yao_listener.get_missing_fact_reason_contexts()) == 0
     # did not grab speaker's factunit
-    assert yao_listener.get_fact(situation_rope).fact_state == dirty_rope
+    assert yao_listener.get_fact(situation_rope).fact_state == messy_rope
     # grabed speaker's factunit
     assert yao_listener.get_fact(fridge_rope).fact_state == running_rope
 
@@ -197,8 +197,8 @@ def test_migrate_all_facts_AddsPlanUnitsAndSetsFactUnits():
     situation_str = "situation"
     situation_rope = yao_src.make_rope(casa_rope, situation_str)
     clean_rope = yao_src.make_rope(situation_rope, exx.clean)
-    dirty_str = "dirty"
-    dirty_rope = yao_src.make_rope(situation_rope, dirty_str)
+    messy_str = "messy"
+    messy_rope = yao_src.make_rope(situation_rope, messy_str)
 
     sweep_rope = yao_src.make_rope(casa_rope, exx.sweep)
     weather_str = "weather"
@@ -211,9 +211,9 @@ def test_migrate_all_facts_AddsPlanUnitsAndSetsFactUnits():
     yao_src.add_contactunit(exx.yao)
     yao_src.set_contact_respect(20)
     yao_src.set_plan_obj(planunit_shop(exx.clean), situation_rope)
-    yao_src.set_plan_obj(planunit_shop(dirty_str), situation_rope)
+    yao_src.set_plan_obj(planunit_shop(messy_str), situation_rope)
     yao_src.set_plan_obj(planunit_shop(exx.sweep, pledge=True), casa_rope)
-    yao_src.edit_reason(sweep_rope, situation_rope, dirty_rope)
+    yao_src.edit_reason(sweep_rope, situation_rope, messy_rope)
     # missing_fact_fact_contexts = list(yao_src.get_missing_fact_reason_contexts().keys())
     yao_src.set_plan_obj(planunit_shop(rain_str), weather_rope)
     yao_src.set_plan_obj(planunit_shop(snow_str), weather_rope)
@@ -223,7 +223,7 @@ def test_migrate_all_facts_AddsPlanUnitsAndSetsFactUnits():
 
     yao_dst = personunit_shop(exx.yao)
     assert yao_dst.plan_exists(clean_rope) is False
-    assert yao_dst.plan_exists(dirty_rope) is False
+    assert yao_dst.plan_exists(messy_rope) is False
     assert yao_dst.plan_exists(rain_rope) is False
     assert yao_dst.plan_exists(snow_rope) is False
     assert yao_dst.get_fact(weather_rope) is None
@@ -234,7 +234,7 @@ def test_migrate_all_facts_AddsPlanUnitsAndSetsFactUnits():
 
     # THEN
     assert yao_dst.plan_exists(clean_rope)
-    assert yao_dst.plan_exists(dirty_rope)
+    assert yao_dst.plan_exists(messy_rope)
     assert yao_dst.plan_exists(rain_rope)
     assert yao_dst.plan_exists(snow_rope)
     assert yao_dst.get_fact(weather_rope) is not None

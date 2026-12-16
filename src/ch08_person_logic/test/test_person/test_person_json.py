@@ -183,7 +183,7 @@ def test_PersonUnit_to_dict_ReturnsObj_Scenario4_planunit_WithLevels():
     assert x_planroot.problem_bool
 
 
-def test_PersonUnit_to_dict_ReturnsJSON_Scenario5_BigExample():
+def test_PersonUnit_to_dict_ReturnsJSON_Scenario5_LargeExample():
     # ESTABLISH
     yao_person = personunit_v001()
     hr_number_str = "hr_number"

@@ -10,6 +10,10 @@
 
 **[AI and Bureaucracy](./kazani_ai_and_bureaucracy.md)** Kamil Kazani - 2025-06-12<br>
 
+**[Ancient historians were right](./kazani_ancient_historians_were_right.md)** Kamil Kazani - 2025-06-21<br>
+
+**[Ancient historians were right](./kazani_what_is_china.md)** Kamil Kazani - 2024-10-28<br>
+
 **[Buonaparte](./kazani_buonaparte.md)** Kamil Kazani - 2025-08-21<br>
 
 **[Chad vs Virgin](./kazani_chad_vs_virgin.md)** Kamil Kazani - 2025-09-16<br>
@@ -19,6 +23,8 @@
 **[How to get power](./kazani_how_to_get_power.md)** Kamil Kazani - 2026-07-20<br>
 
 **[How to make a coup](./kazani_how_to_make_a_coup.md)** Kamil Kazani - 2026-10-16<br>
+
+**[How to read sources](./kazani_how_to_read_sources.md)** Kamil Kazani - 2026-12-11<br>
 
 **[How to study politics?](./kazani_how_to_study_politics.md)** Kamil Kazani - 2026-06-26<br>
 
@@ -46,7 +52,11 @@
 
 **[Power and Glory](./kazani_power_glory.md)** Kamil Kazani - 2026-11-20<br>
 
+**[Read widely, not deeply](./kazani_read_widely_not_deeply.md)** Kamil Kazani - 2025-11-14<br>
+
 **[Suffering from success](./kazani_suffering_from_success.md)** Kamil Kazani - 2026-02-27<br>
+
+**[Tech Bros of the late USSR](./kazani_ussr_tech_bros.md)** Kamil Kazani - 2022-7-7<br>
 
 **[The Able Family](./kazani_the_able_family.md)** Kamil Kazani - 2024-09-07<br>
 
@@ -69,6 +79,8 @@
 **[Why does Russia attack?](./kazani_why_does_russia_attack.md)** Kamil Kazani - 2026-02-08<br>
 
 **[Why honor matters](./kazani_why_honor_matters.md)** Kamil Kazani - 2023-09-02<br>
+
+**[Why mass casualties are logical](./kazani_black_box_management.md)** Kamil Kazani - 2023-5-1<br>
 
 **[Why sanctions produce the opposite effect to what they had intended](./kazani_sanctions_effect.md)** Kamil Kazani - 2026-11-13<br>
 

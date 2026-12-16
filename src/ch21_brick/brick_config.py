@@ -24,6 +24,10 @@ def get_brick_config_dict(brick_categorys: set[str] = None) -> dict:
         return brick_config_dict
 
 
+def get_brick_categorys():
+    return {"person", "moment", "jargon", "tash"}
+
+
 def get_allowed_curds() -> set[str]:
     return {
         "insert_one_time",
@@ -312,6 +316,7 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "spark_face_inx": "TEXT",
         "spark_face_otx": "TEXT",
         "spark_num": "INTEGER",
+        "speech_num": "INTEGER",
         "stop_calc": "REAL",
         "stop_want": "REAL",
         "sum_healerunit_plans_fund_total": "REAL",

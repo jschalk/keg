@@ -48,7 +48,7 @@ The first step to making connections is to define the knot. Then label things th
 Example RopeTerms with knot ";":
 apple_moon_rope = ";apple;orchard;things Sue loves;moon;"
 vacuum_rope = ";amy;casa;clean;vacuum;"
-dirty_rope = ";amy;casa;appearance;dirty;"
+messy_rope = ";amy;casa;appearance;messy;"
 usa_texas_rope = ";UN;USA;Texas;"
 un_texas_rope = ";UN;Texas;"
 - **FirstLabel**: The first label in a RopeTerm. Example "UN" in ";UN;USA;Texas;"

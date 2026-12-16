@@ -42,6 +42,7 @@ from ch21_brick.brick_config import (
     BrickFormatsEnum,
     brick_config_path,
     get_allowed_curds,
+    get_brick_categorys,
     get_brick_config_dict,
     get_brick_dimen_ref,
     get_brick_format_filename,
@@ -492,6 +493,8 @@ def test_get_brick_sqlite_types_ReturnsObj():
     sqlite_types = get_brick_sqlite_types()
 
     # THEN
+    x_delete_keys = get_all_person_dimen_delete_keys()
+
     tash_args = get_tash_args()
     tashable_args = get_tashable_args()
     tashable_otx_cols = {f"{tash_arg}_otx": "INTEGER" for tash_arg in tashable_args}
@@ -503,6 +506,14 @@ def test_get_brick_sqlite_types_ReturnsObj():
     for tashable_inx_col, expected_inx_data_type in tashable_inx_cols.items():
         inx_data_type = sqlite_types.get(tashable_inx_col)
         assert inx_data_type, tashable_inx_col
+
+    # speech args
+    speech_args = set(get_speech_args_dimen_mapping().keys())
+    speechable_iux_cols = {f"{trl_arg}_iux" for trl_arg in get_speechable_args()}
+    speechable_aux_cols = {f"{trl_arg}_aux" for trl_arg in get_speechable_args()}
+    for speech_arg in speech_args:
+        sqlite_data_type = sqlite_types.get(speech_arg)
+        assert sqlite_data_type, speech_arg
 
     nabu_args = get_nabu_args()
     types_args = sqlite_types.keys()
@@ -773,6 +784,7 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.spark_face_inx) == "TEXT"
     assert sqlite_types.get(kw.spark_face_otx) == "TEXT"
     assert sqlite_types.get(kw.spark_num) == "INTEGER"
+    assert sqlite_types.get(kw.speech_num) == "INTEGER"
     assert sqlite_types.get(kw.stop_calc) == "REAL"
     assert sqlite_types.get(kw.stop_want) == "REAL"
     assert sqlite_types.get(kw.sum_healerunit_plans_fund_total) == "REAL"
@@ -819,6 +831,17 @@ def test_brick_config_path_ReturnsObj_Brick() -> str:
     # ESTABLISH / WHEN / THEN
     chapter_dir = create_path(kw.src, "ch21_brick")
     assert brick_config_path() == create_path(chapter_dir, "brick_config.json")
+
+
+def test_get_brick_categorys_ReturnsObj():
+    # ESTABLISH / WHEN
+    brick_categorys = get_brick_categorys()
+    # THEN
+    assert brick_categorys == {kw.person, kw.moment, kw.jargon, kw.tash}
+    expected_brick_categorys = set()
+    for brick_dimen_dict in get_brick_config_dict().values():
+        expected_brick_categorys.add(brick_dimen_dict.get(kw.brick_category))
+    assert expected_brick_categorys == brick_categorys
 
 
 def test_brick_config_UsesAliasedImport():
@@ -903,10 +926,6 @@ def test_get_brick_config_dict_ReturnsObj_Scenario0_IsFullyPopulated():
     assert gen_all_dimens == brick_config_dimens
     assert len(x_brick_config) == 23
     _validate_brick_config(x_brick_config)
-
-
-def get_brick_categorys():
-    return {kw.person, kw.moment, kw.jargon, kw.tash}
 
 
 def _validate_brick_config(x_brick_config: dict):
