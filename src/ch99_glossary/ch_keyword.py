@@ -4748,6 +4748,7 @@ class Ch97Keywords(str, Enum):
     inx_epoch_diff = "inx_epoch_diff"
     keyword = "keyword"
     prncase = "prncase"
+    question_tier = "question_tier"
     semantic_type = "semantic_type"
     src = "src"
     time = "time"
