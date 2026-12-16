@@ -44,7 +44,7 @@ What does each one do?
 - **ch43_pop_phil**: Popular Philsophy
 - **ch44_schalk0**: spring for future
 - **ch45_wheel**: Essays pop_phil
-- **ch46_mirth**: Articles about the implications of KegWheel Theory
+- **ch46_schalk2**: Articles about the implications of KegWheel Theory
 - **ch47_gab**: Archive of Gab
 - **ch70_fable**: Short stories
 - **ch73_person_viewer**: Tools for Visualizing PersonUnits
