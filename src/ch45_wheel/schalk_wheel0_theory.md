@@ -24,7 +24,7 @@ Kazani says my dad and his ilk can't theorize well. He using entertaining and ha
 </div>
 
 <!--Go: -->
-I'll present the political theory of [Kegology](../ch44_spring/schalk_kegology_name_origin.md). My Dad was a better scholar than me so if I can create a political theory that is good then he would have had one that was even better.  
+I'll present the political theory of [Kegology](../ch44_schalk0/schalk_kegology_name_origin.md). My Dad was a better scholar than me so if I can create a political theory that is good then he would have had one that was even better.  
 
 <!--Search: TODO. -->
 ## Kegology Political Theory
@@ -244,7 +244,7 @@ These are the mechanics of the the KegWheel. Next part will address what it's go
 
 ## Footnotes
 
-[^1]: [Historian Ellery Schalk Obituary](../ch44_spring/hacket_ellery_schalk_obit.md)
+[^1]: [Historian Ellery Schalk Obituary](../ch44_schalk0/hacket_ellery_schalk_obit.md)
 
 [^2]: Reality is infinitely complex. Any model of reality will be wrong. But some models are better than others. KegWheel Theory is a model of understanding power and predicting how to affect change. 
 

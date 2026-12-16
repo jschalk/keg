@@ -42,7 +42,7 @@ What does each one do?
 - **ch41_levinas**: Levinas Philosophy
 - **ch42_kazani**: Kazani articles.
 - **ch43_pop_phil**: Popular Philsophy
-- **ch44_spring**: spring for future
+- **ch44_schalk0**: spring for future
 - **ch45_wheel**: Essays pop_phil
 - **ch46_mirth**: Articles about the implications of KegWheel Theory
 - **ch47_gab**: Archive of Gab
