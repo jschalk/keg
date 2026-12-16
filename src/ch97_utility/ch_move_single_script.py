@@ -8,7 +8,10 @@ from ch01_keyword.keyword_class_builder import (
     create_src_keywords_src_path,
     get_keywords_src_config,
 )
-from ch95_docs_builder._ref.ch95_path import create_ai_summary_path
+from ch95_docs_builder._ref.ch95_path import (
+    create_ai_summary_path,
+    create_question_tier_path,
+)
 from ch95_docs_builder.glossary_ranking import create_keg_exam_questions_path
 from ch97_utility.ch_move_tool import (
     delete_if_empty_or_pycache_only,
@@ -59,7 +62,7 @@ def move_chapters_given_ints(src_chxx_int, dst_chxx_int):
 
     # file contents
     change_ref_json("src", src_chxx_prefix, x_prefix_dir, dst_chxx_int)
-    replace_in_tracked_python_files(src_chxx_prefix, replace_text=dst_chxx_prefix)
+    replace_in_tracked_python_files(src_chxx_prefix, dst_chxx_prefix)
     replace_in_tracked_python_files(src_uppercase_chxx, dst_uppercase_chxx)
     change_ai_summary_md("src", src_chxx_int, dst_chxx_int)
     # change file paths
@@ -67,6 +70,8 @@ def move_chapters_given_ints(src_chxx_int, dst_chxx_int):
     update_keywords_source_valid_ch(src_chxx_int, dst_chxx_int)
     update_keg_questions_csv(src_chxx_prefix, dst_chxx_prefix)
     update_keg_questions_csv(src_uppercase_chxx, dst_uppercase_chxx)
+    update_question_tier_csv(src_chxx_prefix, dst_chxx_prefix)
+    update_question_tier_csv(src_uppercase_chxx, dst_uppercase_chxx)
     print("✅ Replacement complete.")
 
 
@@ -140,6 +145,11 @@ def replace_valid_ch(config_dict: dict, src_num: int | str, dst_num: int | str) 
 
 def update_keg_questions_csv(old_string, new_string):
     keg_path = create_keg_exam_questions_path("src")
+    replace_string_in_csv(keg_path, old_string, new_string)
+
+
+def update_question_tier_csv(old_string, new_string):
+    keg_path = create_question_tier_path("src")
     replace_string_in_csv(keg_path, old_string, new_string)
 
 
