@@ -943,7 +943,7 @@ trooper,0,42
 winner,0,"42, 44, 45, 46"
 winning,0,"42, 45"
 Kegology,0,"44, 45, 46, 94, 95"
-Monopoly,0,"44, 45, 46, 90"
+Monopoly,0,"44, 46, 90"
 Rise,0,44
 Shot,0,44
 Winning,0,"44, 45"
@@ -961,7 +961,6 @@ soldier,0,44
 spring,0,44
 winter,0,44
 Climb,0,45
-Discipline,0,"45, 46"
 Fall,0,45
 Honor,0,45
 KegWheel,0,"45, 46"
@@ -985,6 +984,7 @@ tower,0,45
 valor,0,45
 wheel,0,"45, 98"
 wheelers,0,45
+Discipline,0,46
 Purpil,0,70
 Puncher,0,90
 Team,0,90

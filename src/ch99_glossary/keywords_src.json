@@ -32,7 +32,7 @@
   "Deal": {"valid_ch": "33, 44"}, 
   "Dirt": {"valid_ch": "37"}, 
   "DirtGoal": {"valid_ch": "37"}, 
-  "Discipline": {"valid_ch": "45, 46"}, 
+  "Discipline": {"valid_ch": "46"}, 
   "Drag": {"valid_ch": ""}, 
   "Drift": {"valid_ch": ""}, 
   "Duck": {"valid_ch": ""}, 
@@ -121,7 +121,7 @@
     "semantic_type": "str", 
     "valid_ch": "10, 11, 12, 13, 15, 16, 21, 23, 26, 27, 31, 95"
   }, 
-  "Monopoly": {"valid_ch": "44, 45, 46, 90"}, 
+  "Monopoly": {"valid_ch": "44, 46, 90"}, 
   "Nabu": {"valid_ch": "17"}, 
   "NameTerm": {
     "semantic_type": "str", 
