@@ -20,6 +20,8 @@
 
 **[On Tubes](./schalk_on_tubes.md)** Emmanuel Schalk - 2026-09-29<br>
 
+**[On understanding the experience of Others](./schalk_understanding_others.md)** Emmanuel Schalk - 2026-12-16<br>
+
 **[On Writing Slogans or Lectures or Books](./schalk_postage_to_phd.md)** Emmanuel Schalk - 2026-06-14<br>
 
 **[People cannot lie](./schalk_people_cannot_lie.md)** Emmanuel Schalk - 2026-10-22<br>
