@@ -6,6 +6,8 @@
 
 **[On Buying and Giving Baking Soda](./schalk_baking_soda_good.md)** Emmanuel Schalk - 2026-06-14<br>
 
+**[On Cynicism](./schalk_cynicism.md)** Emmanuel Schalk - 2026-10-05<br>
+
 ---
 
 **Author:** Algorithm<br>

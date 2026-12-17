@@ -24,7 +24,7 @@ Kazani says my dad and his ilk can't theorize well. He using entertaining and ha
 </div>
 
 <!--Go: -->
-I'll present the political theory of [Kegology](../ch44_spring/schalk_kegology_name_origin.md). My Dad was a better scholar than me so if I can create a political theory that is good then he would have had one that was even better.  
+I'll present the political theory of [Kegology](../ch44_schalk0/schalk_kegology_name_origin.md). My Dad was a better scholar than me so if I can create a political theory that is good then he would have had one that was even better.  
 
 <!--Search: TODO. -->
 ## Kegology Political Theory
@@ -221,12 +221,37 @@ Going back to the Wheel: as the wheel turns there are winners and losers and the
 
 <div align="center"><img src="images/wheel11_welcomes.webp" alt="5 ladders" width="600"></div>
 
-
 A family with prestige will only consider inviting another family into power if they have a "load-bearing" ladder. Something the prestigious family can climb. The welcoming family is climbing on top of the invited family and invited family is clinging to the welcoming family. Naturally this means that if you're trying to climb from out of power into power you can't go any higher then the welcoming family.  
 
 And it don't matter how load-bearing your ladder is, there's no guarentee of an invitation. 
 
 -- #TODO change ladder to pillar, pillars sometimes have a ladder on the side
+
+<!-- 
+<div align="center"><img src="images/wheel_fig1_00.svg" alt="wheel fig1_00_test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_01.svg" alt="wheel fig1_01_test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_02.svg" alt="wheel fig1_02_test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_03.svg" alt="wheel fig1_03_test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_04.svg" alt="wheel fig1_04_test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_05.svg" alt="wheel fig1_05_test" width="60%"></div>    -->
+<div align="center"><img src="images/wheel_fig1_06.svg" alt="wheel fig1_06 test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_07.svg" alt="wheel fig1_07 test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_08.svg" alt="wheel fig1_08 test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_09.svg" alt="wheel fig1_09 test" width="60%"></div>   
+<div align="center"><img src="images/wheel_fig1_10.svg" alt="wheel fig1_10 test" width="60%"></div>   
+
+
+<!--H@@ome: Implied background -->
+<!--N@@eed: Always wanted to be a good father. Stop climate change -->
+<!--R@@efusal of the call: Steve said "What am I supposed to do about it? -->
+<!--G@@o: Try to answer the question -->
+<!--S@@earch: I knew it would be hard. I didn't know it would be 30 years. -->
+<!--F@@ind: created Kegology - Ask your neighbors what they want (How to ask?) -->
+<!--T@@ake: What privledge will children lose? Am I a good father if I give them chaos -->
+<!--R@@eturn: I need to have more faith in my nieghbors -->
+<!--C@@hange: I have more faith in my neighbors -->
+
+
 
 
 <!--Find: -->
@@ -244,7 +269,7 @@ These are the mechanics of the the KegWheel. Next part will address what it's go
 
 ## Footnotes
 
-[^1]: [Historian Ellery Schalk Obituary](../ch44_spring/hacket_ellery_schalk_obit.md)
+[^1]: [Historian Ellery Schalk Obituary](../ch44_schalk0/hacket_ellery_schalk_obit.md)
 
 [^2]: Reality is infinitely complex. Any model of reality will be wrong. But some models are better than others. KegWheel Theory is a model of understanding power and predicting how to affect change. 
 

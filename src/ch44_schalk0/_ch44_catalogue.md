@@ -6,6 +6,8 @@
 
 **[All the Monolopy Game required parts](./monopoly_parts.md)** Emmanuel Schalk - 2026-06-21<br>
 
+**[Britany's Self Determination Theory](./schalk_self_determination_theory.md)** Emmanuel Schalk - 2026-12-17<br>
+
 **[Different philosophical disciplines](./schalk_philosophy_hill.md)** Emmanuel Schalk - 2026-09-19<br>
 
 **[Farm Dream](./schalk_farm_dream.md)** Emmanuel Schalk - 2026-08-27<br>
@@ -19,6 +21,8 @@
 **[On Systems of Thought and Apocalypes](./schalk_on_systems_and_apocalypses.md)** Emmanuel Schalk - 2026-11-03<br>
 
 **[On Tubes](./schalk_on_tubes.md)** Emmanuel Schalk - 2026-09-29<br>
+
+**[On understanding the experience of Others](./schalk_understanding_others.md)** Emmanuel Schalk - 2026-12-16<br>
 
 **[On Writing Slogans or Lectures or Books](./schalk_postage_to_phd.md)** Emmanuel Schalk - 2026-06-14<br>
 

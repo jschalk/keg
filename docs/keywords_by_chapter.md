@@ -40,9 +40,9 @@
 - ch41_levinas: American, God, Home, Infinity, Pillar, Totality, Water, bearing, ch41, god, grateful, gravity, home, hose, infinity, invite, land, power, totality, water, welcome
 - ch42_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch42, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
 - ch43_pop_phil: ch43
-- ch44_spring: Kegology, Monopoly, Rise, Shot, Winning, Winter, ch44, climb, discipline, drag, heart, jump, kegology, pump, revenge, shot, soldier, spring, winter
-- ch45_wheel: Climb, Discipline, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch45, cling, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
-- ch46_mirth: ch46
+- ch44_schalk0: Kegology, Monopoly, Rise, Shot, Winning, Winter, ch44, climb, discipline, drag, heart, jump, kegology, pump, revenge, shot, soldier, spring, winter
+- ch45_wheel: Climb, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch45, cling, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
+- ch46_schalk2: Discipline, ch46, dive, swim
 - ch47_gab: ch47
 - ch70_fable: Purpil, ch70
 - ch73_person_viewer: ch73

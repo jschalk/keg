@@ -9,7 +9,7 @@ Words can mean new things
 
 ### My Philosophical Background
 
-<div align="center"><img src="../ch44_spring/images/jules_simon1.webp" alt="Jules Simon on Philosophical Dialogues from La Frontera" width="50%"></div>
+<div align="center"><img src="../ch44_schalk0/images/jules_simon1.webp" alt="Jules Simon on Philosophical Dialogues from La Frontera" width="50%"></div>
 
 *Jules Simon, Philosopher at the University of Texas at El Paso*
 
