@@ -952,7 +952,6 @@ drag,0,"44, 45"
 heart,0,44
 jump,0,"44, 46"
 kegology,0,"44, 45, 95"
-loser,0,"44, 45"
 pump,0,44
 revenge,0,"44, 45"
 shot,0,44
@@ -976,6 +975,7 @@ fall,0,45
 kneeler,0,45
 lift,0,45
 linchpin,0,45
+loser,0,45
 pillar,0,45
 stable,0,45
 tower,0,45
