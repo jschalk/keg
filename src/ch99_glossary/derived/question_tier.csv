@@ -489,7 +489,7 @@ c400_number,0,"14, 15, 18, 19, 21, 22, 23, 26, 33"
 clock,0,"14, 31, 44"
 creg,0,"14, 15, 21, 23, 31, 32, 90"
 cumulative_day,0,"14, 15, 18, 19, 21, 22, 23, 25, 26, 33"
-day,0,"14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 26, 31, 32, 33, 37, 41, 42, 44, 45, 46, 70, 73, 90, 95"
+day,0,"14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 26, 31, 32, 33, 41, 42, 44, 45, 46, 70, 73, 90, 95"
 day_length,0,14
 dayly_duration_min,0,14
 dayly_lower_min,0,14
@@ -631,7 +631,7 @@ SheetName,0,"21, 22, 23, 24, 95"
 allowed_crud,0,"21, 33, 95"
 amount_inx,0,"21, 22, 26"
 amount_otx,0,"21, 22, 26"
-attributes,0,"21, 23, 24, 26, 33, 41, 42, 95"
+attributes,0,"21, 23, 24, 26, 33, 41, 42, 44, 95"
 awardee_title_ERASE_aux,0,21
 awardee_title_ERASE_inx,0,"21, 22"
 awardee_title_ERASE_iux,0,21
@@ -867,19 +867,19 @@ finance,0,"34, 35, 42, 44"
 financial,0,"34, 35, 42"
 Newz,0,35
 newz,0,35
-Big,0,"37, 42"
-BigGoal,0,37
-Dirt,0,37
-DirtGoal,0,37
-Emotion,0,"37, 41"
-EmotionGoal,0,37
-Goal,0,37
+Big,0,"37, 42, 44"
+BigGoal,0,"37, 44"
+Dirt,0,"37, 44"
+DirtGoal,0,"37, 44"
+Emotion,0,"37, 41, 44"
+EmotionGoal,0,"37, 44"
+Goal,0,"37, 44"
 big,0,"37, 41, 42, 44, 45, 70"
 dirt,0,"37, 44, 70, 97, 98"
 dirtgoal,0,37
 emotion,0,"37, 41"
 emotiongoal,0,37
-goal,0,"37, 41, 42, 45, 97, 98"
+goal,0,"37, 41, 42, 44, 45, 97, 98"
 tann,0,37
 Article,0,"40, 42, 44, 45, 46"
 article,0,"40, 41, 42, 44, 45, 95, 98"
@@ -952,6 +952,7 @@ drag,0,"44, 45"
 heart,0,44
 jump,0,"44, 46"
 kegology,0,"44, 45, 95"
+loser,0,"44, 45"
 pump,0,44
 revenge,0,"44, 45"
 shot,0,44
@@ -975,7 +976,6 @@ fall,0,45
 kneeler,0,45
 lift,0,45
 linchpin,0,45
-loser,0,45
 pillar,0,45
 stable,0,45
 tower,0,45
