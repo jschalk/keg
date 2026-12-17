@@ -241,15 +241,15 @@ And it don't matter how load-bearing your ladder is, there's no guarentee of an 
 <div align="center"><img src="images/wheel_fig1_10.svg" alt="wheel fig1_10 test" width="60%"></div>   
 
 
-<!--Home: Implied background -->
-<!--Need: Always wanted to be a good father. Stop climate change -->
-<!--Refusal of the call: Steve said "What am I supposed to do about it? -->
-<!--Go: Try to answer the question -->
-<!--Search: I knew it would be hard. I didn't know it would be 30 years. -->
-<!--Find: created Kegology - Ask your neighbors what they want (How to ask?) -->
-<!--Take: What privledge will children lose? Am I a good father if I give them chaos -->
-<!--Return: I need to have more faith in my nieghbors -->
-<!--Change: I have more faith in my neighbors -->
+<!--H@@ome: Implied background -->
+<!--N@@eed: Always wanted to be a good father. Stop climate change -->
+<!--R@@efusal of the call: Steve said "What am I supposed to do about it? -->
+<!--G@@o: Try to answer the question -->
+<!--S@@earch: I knew it would be hard. I didn't know it would be 30 years. -->
+<!--F@@ind: created Kegology - Ask your neighbors what they want (How to ask?) -->
+<!--T@@ake: What privledge will children lose? Am I a good father if I give them chaos -->
+<!--R@@eturn: I need to have more faith in my nieghbors -->
+<!--C@@hange: I have more faith in my neighbors -->
 
 
 
