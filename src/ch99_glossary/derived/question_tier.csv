@@ -55,7 +55,6 @@ booster,10,
 closer,10,
 crawl,10,
 dead god,10,
-dive,10,
 drift,10,
 fealty,10,
 flare,10,
@@ -75,7 +74,6 @@ rider,10,
 scaffold,10,
 song,10,
 stilt,10,
-swim,10,
 target,10,
 trek,10,
 tsar,10,
@@ -900,8 +898,8 @@ home,0,"41, 42, 44, 45, 70, 90"
 hose,0,"41, 42, 44, 70"
 infinity,0,"41, 45"
 invite,0,"41, 42, 44, 45"
-land,0,"41, 42, 44, 45"
-power,0,"41, 42, 43, 44, 45"
+land,0,"41, 42, 44, 45, 46"
+power,0,"41, 42, 43, 44, 45, 46"
 totality,0,41
 water,0,"41, 42, 44, 46"
 welcome,0,"41, 44, 45"
@@ -985,6 +983,8 @@ valor,0,45
 wheel,0,"45, 98"
 wheelers,0,45
 Discipline,0,46
+dive,0,46
+swim,0,46
 Purpil,0,70
 Puncher,0,90
 Team,0,90

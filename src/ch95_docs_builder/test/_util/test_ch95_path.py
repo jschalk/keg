@@ -67,6 +67,7 @@ def test_create_chapter_ref_path_HasDocString():
 
 def test_create_chapter_catalogue_path_ReturnsObj(temp3_dir):
     # ESTABLISH
+    # TODO change destination to _ref folder, populate, delete catalogue files not in _ref folder.
     src_dir = temp3_dir
     chapter_prefix = "ch05"
 
