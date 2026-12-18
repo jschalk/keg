@@ -40,12 +40,12 @@ What does each one do?
 - **ch37_goal**: Goal seeking process
 - **ch40_article**: Article formatting tools
 - **ch41_levinas**: Levinas Philosophy
-- **ch42_kazani**: Kazani articles.
-- **ch43_pop_phil**: Popular Philsophy
-- **ch44_schalk0**: spring for future
-- **ch45_wheel**: Essays pop_phil
-- **ch46_schalk2**: Articles about the implications of KegWheel Theory
-- **ch47_gab**: Archive of Gab
+- **ch43_kazani**: Kazani articles.
+- **ch44_pop_phil**: Popular Philsophy
+- **ch45_schalk0**: spring for future
+- **ch46_wheel**: Essays pop_phil
+- **ch47_schalk2**: Articles about the implications of KegWheel Theory
+- **ch48_gab**: Archive of Gab
 - **ch70_fable**: Short stories
 - **ch73_person_viewer**: Tools for Visualizing PersonUnits
 - **ch90_puncher_app**: ETL app to create day punches from excel files.
