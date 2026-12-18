@@ -37,7 +37,7 @@
 - ch35_newz: Newz, ch35, newz
 - ch37_goal: Big, BigGoal, Dirt, DirtGoal, Emotion, EmotionGoal, Goal, big, ch37, dirt, dirtgoal, emotion, emotiongoal, goal, tann
 - ch40_article: Article, article, ch40
-- ch41_levinas: God, Infinity, Totality, ch41, home, hose, infinity, invite, power, totality
+- ch41_levinas: God, Infinity, Totality, ch41, home, hose, infinity, invite, murder, power, totality
 - ch42_simon: American, Home, Pillar, Water, bearing, ch42, god, grateful, gravity, land, water, welcome
 - ch43_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch43, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
 - ch44_pop_phil: ch44

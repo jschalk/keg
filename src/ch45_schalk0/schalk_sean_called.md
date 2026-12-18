@@ -67,6 +67,8 @@ Because he could be paid to help me pick my investment strategy (no money) or he
 ### Somehow the AI companies are paying Sean to pump up their stock.
 </div>
 
+<!-- >TODO add image of pig in farm, prepped for slaughter <-->
+
 There are legal ways to pay brokers to violate their fundicary obligations to their clients. We've all seen Wolf of Wall Street[^3]. The AI companies are using all the tools they have to keep making money. Sean is one of those tools. The more Sean markets to people like me, even if I don't have any money others I talk with might. The constant lies are very simple: the more they lie the more money they make. 
 
 One day the crash will come. If I invest in AI stocks maybe I'll make $1000 this year he'll get $100. However when the crash comes I'll lose 9k and some of that 9k will go to Sean's bosses. That's how Sean's milking me. 

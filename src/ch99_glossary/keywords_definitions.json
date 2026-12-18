@@ -598,6 +598,7 @@
   "months_config": "Epoch config: List of lists that contain two elements: month name and the year's day when it ends. Last item list must contain year's day equal 365 because it is the last day of the year. [['March', 31], ['February', 365]]", 
   "mop": "Example key with value 'mop' used for tests throughout codebase.", 
   "morph": "bool that describes how to change parent range in calculations, Plan seed", 
+  "murder": "As described by Levinas, the act of turning away from the suffering Face.", 
   "Nabu": "Definition needed.", 
   "nabu": "Definition needed.", 
   "nabu_fundnum": "Definition needed.", 
