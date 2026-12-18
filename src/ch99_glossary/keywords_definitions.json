@@ -196,6 +196,8 @@
   "credor_pool": ", Contact thinkout, Member thinkout data", 
   "credor_respect": ", Person seed.", 
   "creg": "Gregorian time does not have year zero. It was necessary to have year zero so the default epoch technology is Cregorian time, Gregorian time with year 0.", 
+  "Cribb": "In Tower-Wheel Theory a Cribb is the top of a sub-Tower that has decided to be it's own Wheel.", 
+  "cribb": "In Tower-Wheel Theory a Cribb is the top of a sub-Tower that has decided to be it's own Wheel.", 
   "crud": "Create, Read, Update, Delete. The main things that can be done in a database.", 
   "CRUD_command": "str first used in ch09 that represents database CRUD commands", 
   "cuisine": "Example key with value 'cuisine' used for tests throughout codebase.", 
