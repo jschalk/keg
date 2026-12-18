@@ -40,6 +40,7 @@ What does each one do?
 - **ch37_goal**: Goal seeking process
 - **ch40_article**: Article formatting tools
 - **ch41_levinas**: Levinas Philosophy
+- **ch42_simon**: Jules Simon writings
 - **ch43_kazani**: Kazani articles.
 - **ch44_pop_phil**: Popular Philsophy
 - **ch45_schalk0**: spring for future
