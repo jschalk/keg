@@ -34,6 +34,8 @@
 
 **[Tea Party projects](./schalk_tea_party.md)** Emmanuel Schalk - 2026-12-12<br>
 
+**[The Murder Open Zone](./schalk_murder_open_zone.md)** Emmanuel Schalk - 2026-12-17<br>
+
 **[Untitled](./schalk_shaq_candy.md)** Emmanuel Schalk - 2026-06-17<br>
 
 **[Whats that Name](./schalk_whats_that_name.md)** Emmanuel Schalk - 2026-07-05<br>
