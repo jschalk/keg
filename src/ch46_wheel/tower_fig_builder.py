@@ -719,7 +719,7 @@ def get_standard_drawing(width: int = 800, height: int = 600) -> Drawing:
     return d
 
 
-def get_wheel_fig(fig_dict: dict[str,]) -> Drawing:
+def get_tower_fig(fig_dict: dict[str,]) -> Drawing:
     fig_width = fig_dict.get("fig_width")
     if fig_width is None:
         fig_width = 600
@@ -785,7 +785,7 @@ def add_sub_title_to_drawing(fig_dict, fig):
     add_title_to_drawing(fig, sub_title_str, font_size, sub_title_margin)
 
 
-def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
+def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
     t_str = "am i a good father?"
     low_trust_str = "Families on the Land"
     fig0_0_dict = {
@@ -966,21 +966,21 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
     smiths_str = "Smiths"
     duvals_str = "Duvals"
     gomezs_str = "Gomezs"
-    flores_str = "Fabelas"
+    fabelas_str = "Fabelas"
     fig1_02_dict = {
         "fig_title_str": low_trust_str,
-        "sub_title_str": "Flores lifts up the Gomezs and drags themselves down",
+        "sub_title_str": "Fabelas lifts up the Gomezs and drags themselves down",
         "sub_title_font_size": 20,
         "footer_str": "fig1_02",
         "fig_width": 700,
         "fig_height": 450,
         "trapunits": [
-            TrapeziodUnit(170, 130, 100, flores_str, 72),
+            TrapeziodUnit(170, 130, 100, fabelas_str, 72),
             TrapeziodUnit(140, 210, 150, gomezs_str, 72),
             TrapeziodUnit(120, 290, 90, smiths_str),
             TrapeziodUnit(220, 290, 90, duvals_str, 72),
             TrapeziodUnit(470, 130, 100, gomezs_str, 72),
-            TrapeziodUnit(440, 210, 150, flores_str, 72),
+            TrapeziodUnit(440, 210, 150, fabelas_str, 72),
             TrapeziodUnit(420, 290, 90, smiths_str),
             TrapeziodUnit(520, 290, 90, duvals_str, 72),
         ],
@@ -988,18 +988,18 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
     }
     fig1_03_dict = {
         "fig_title_str": low_trust_str,
-        "sub_title_str": f"""{gomezs_str} is lifted up because {flores_str} thinks things will be better""",
+        "sub_title_str": f"""{gomezs_str} is lifted up because {fabelas_str} thinks things will be better""",
         "sub_title_font_size": 20,
         "footer_str": "fig1_03",
         "fig_width": 800,
         "fig_height": 550,
         "trapunits": [
-            TrapeziodUnit(170, 160, 100, flores_str, 72),
+            TrapeziodUnit(170, 160, 100, fabelas_str, 72),
             TrapeziodUnit(140, 240, 150, gomezs_str, 72),
             TrapeziodUnit(120, 320, 90, smiths_str),
             TrapeziodUnit(220, 320, 90, duvals_str, 72),
             TrapeziodUnit(470, 120, 150, gomezs_str, 85),
-            TrapeziodUnit(440, 215, 210, flores_str, 85),
+            TrapeziodUnit(440, 215, 210, fabelas_str, 85),
             TrapeziodUnit(400, 310, 140, smiths_str, 85),
             TrapeziodUnit(550, 310, 140, duvals_str, 85),
         ],
@@ -1101,33 +1101,33 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         },
     }
     return {
-        "wheel_fig0_0": get_wheel_fig(fig0_0_dict),
-        "wheel_fig0_1": get_wheel_fig(fig0_1_dict),
-        "wheel_fig0_2": get_wheel_fig(fig0_2_dict),
-        "wheel_fig0_3": get_wheel_fig(fig0_3_dict),
-        "wheel_fig0_4": get_wheel_fig(fig0_4_dict),
-        "wheel_fig0_5": get_wheel_fig(fig0_5_dict),
-        "wheel_fig0_6": get_wheel_fig(fig0_6_dict),
-        "wheel_fig0_7": get_wheel_fig(fig0_7_dict),
-        "wheel_fig0_8": get_wheel_fig(fig0_8_dict),
-        "wheel_fig1_00": get_wheel_fig(fig1_00_dict),
-        "wheel_fig1_01": get_wheel_fig(fig1_01_dict),
-        "wheel_fig1_02": get_wheel_fig(fig1_02_dict),
-        "wheel_fig1_03": get_wheel_fig(fig1_03_dict),
-        "wheel_fig1_04": get_wheel_fig(fig1_04_dict),
-        "wheel_fig1_05": get_wheel_fig(fig1_05_dict),
-        "wheel_fig1_06": get_wheel_fig(fig1_06_dict),
-        "wheel_fig1_07": get_wheel_fig(fig1_07_dict),
-        "wheel_fig1_08": get_wheel_fig(fig1_08_dict),
-        "wheel_fig1_09": get_wheel_fig(fig1_09_dict),
-        "wheel_fig1_10": get_wheel_fig(fig1_10_dict),
-        "wheel_fig1_11": get_wheel_fig(fig1_11_dict),
+        "wheel_fig0_0": get_tower_fig(fig0_0_dict),
+        "wheel_fig0_1": get_tower_fig(fig0_1_dict),
+        "wheel_fig0_2": get_tower_fig(fig0_2_dict),
+        "wheel_fig0_3": get_tower_fig(fig0_3_dict),
+        "wheel_fig0_4": get_tower_fig(fig0_4_dict),
+        "wheel_fig0_5": get_tower_fig(fig0_5_dict),
+        "wheel_fig0_6": get_tower_fig(fig0_6_dict),
+        "wheel_fig0_7": get_tower_fig(fig0_7_dict),
+        "wheel_fig0_8": get_tower_fig(fig0_8_dict),
+        "wheel_fig1_00": get_tower_fig(fig1_00_dict),
+        "wheel_fig1_01": get_tower_fig(fig1_01_dict),
+        "wheel_fig1_02": get_tower_fig(fig1_02_dict),
+        "wheel_fig1_03": get_tower_fig(fig1_03_dict),
+        "wheel_fig1_04": get_tower_fig(fig1_04_dict),
+        "wheel_fig1_05": get_tower_fig(fig1_05_dict),
+        "wheel_fig1_06": get_tower_fig(fig1_06_dict),
+        "wheel_fig1_07": get_tower_fig(fig1_07_dict),
+        "wheel_fig1_08": get_tower_fig(fig1_08_dict),
+        "wheel_fig1_09": get_tower_fig(fig1_09_dict),
+        "wheel_fig1_10": get_tower_fig(fig1_10_dict),
+        "wheel_fig1_11": get_tower_fig(fig1_11_dict),
     }
 
 
-def rebuild_markdown_wheel_theory_images() -> list[str]:
+def rebuild_markdown_tower_images() -> list[str]:
     image_file_paths = []
-    for filebasename, drawing in get_markdown_wheel_theory_drawings().items():
+    for filebasename, drawing in get_markdown_tower_theory_drawings().items():
         image_file_path = save_to_images_dir(drawing, filebasename)
         image_file_paths.append(image_file_path)
     return image_file_paths

@@ -1,4 +1,4 @@
-from ch46_wheel.wheel_fig import (  # TowerBook,; Towerunit,
+from ch46_wheel.tower_fig_builder import (  # TowerBook,; Towerunit,
     TrapeziodUnit,
     draw_contact_rows,
     draw_contacts_row,
@@ -8,7 +8,7 @@ from ch46_wheel.wheel_fig import (  # TowerBook,; Towerunit,
     draw_trapezoid_stack,
     get_markdown_wheel_theory_drawings,
     get_standard_drawing,
-    rebuild_markdown_wheel_theory_images,
+    rebuild_markdown_tower_images,
     save_to_images_dir,
 )
 from copy import deepcopy as copy_deepcopy
@@ -244,11 +244,11 @@ def test_draw_contact_rows_SetsAttr_Scenario0_2Rows():
     assert _get_elements_count(d0_curr) != _get_elements_count(d0_old)
 
 
-def test_rebuild_markdown_wheel_theory_images_SpecialCreateImages(rebuild_docs):
+def test_rebuild_markdown_tower_images_SpecialCreateImages(rebuild_docs):
     # ESTABLISH / WHEN / THEN
     # sourcery skip: no-conditionals-in-tests
     if rebuild_docs:
-        svg_image_paths = rebuild_markdown_wheel_theory_images()
+        svg_image_paths = rebuild_markdown_tower_images()
         for svg_image_path in svg_image_paths:
             print(f"Saved {svg_image_path}")
         # assert False, f"Special Images Rebuilt {len(svg_image_paths)} images built."

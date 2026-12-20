@@ -42,7 +42,7 @@
 - ch43_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch43, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
 - ch44_pop_phil: ch44
 - ch45_schalk0: Kegology, Monopoly, Rise, Shot, Winning, Winter, ch45, climb, discipline, drag, heart, jump, kegology, pump, revenge, shot, soldier, spring, winter
-- ch46_wheel: Climb, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch46, cling, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
+- ch46_wheel: Climb, Cribb, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch46, cling, cribb, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
 - ch47_schalk2: Discipline, ch47, dive, swim
 - ch48_gab: ch48
 - ch70_fable: Purpil, ch70
