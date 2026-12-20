@@ -7,11 +7,11 @@
 *I'm letting go of what I can't be anymore*
 
 ---
-<!--Home: -->
+
 Being a philosopher is great. Always have interesting things to read and think about. Making theories for things is challenging and fun. It's also easier then being a historian. My Dad was an historian, reading primary sources and then figuring out how people thought a long time ago. Much harder than theory. But then I read my favorite writer Kamil Kazani and he says that [historians are bad at theory-making](../ch43_kazani/kazani_how_to_study_politics.md)
 
 > ...historians fail to deliver, because they (most of them) are simply not brilliant enough.
-<!--Need: -->
+
 Ouch! My dad was a historian. A pretty good one[^1]. Wrote a book and everything. 
 
 <div align="center"><img src="../ch46_wheel/images/valor_to_pedigree.webp" alt="From Valor to Pedigree by Ellery Schalk book cover" width="40%"></div>
@@ -23,10 +23,9 @@ Kazani says my dad and his ilk can't theorize well. He using entertaining and ha
 ### Family Honor!
 </div>
 
-<!--Go: -->
 I'll present the political theory of [Kegology](../ch45_schalk0/schalk_kegology_name_origin.md). My Dad was a better scholar than me so if I can create a political theory that is good then he would have had one that was even better.  
 
-<!--Search: TODO. -->
+
 ## Kegology Political Theory
 
 Here's a footnote describing the philosophical foundations of Kegology[^2]. Read it if you want. The gist is Levinas (died 1995) had an awesome philosophy of the Face built from biblical traditions. And by 
@@ -165,13 +164,7 @@ And it don't matter how load-bearing your ladder is, there's no guarentee of an 
 
 -- #TODO change ladder to pillar, pillars sometimes have a ladder on the side
 
-<!-- 
-<div align="center"><img src="images/wheel_fig1_00.svg" alt="wheel fig1_00_test" width="60%"></div>   
-<div align="center"><img src="images/wheel_fig1_01.svg" alt="wheel fig1_01_test" width="60%"></div>   
-<div align="center"><img src="images/wheel_fig1_02.svg" alt="wheel fig1_02_test" width="60%"></div>   
-<div align="center"><img src="images/wheel_fig1_03.svg" alt="wheel fig1_03_test" width="60%"></div>   
-<div align="center"><img src="images/wheel_fig1_04.svg" alt="wheel fig1_04_test" width="60%"></div>   
-<div align="center"><img src="images/wheel_fig1_05.svg" alt="wheel fig1_05_test" width="60%"></div>    -->
+
 <div align="center"><img src="images/wheel_fig1_06.svg" alt="wheel fig1_06 test" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_07.svg" alt="wheel fig1_07 test" width="60%"></div>   
 <div align="center"><img src="images/wheel_fig1_08.svg" alt="wheel fig1_08 test" width="60%"></div>   
@@ -179,25 +172,9 @@ And it don't matter how load-bearing your ladder is, there's no guarentee of an 
 <div align="center"><img src="images/wheel_fig1_10.svg" alt="wheel fig1_10 test" width="60%"></div>   
 
 
-<!--H@@ome: Implied background -->
-<!--N@@eed: Always wanted to be a good father. Stop climate change -->
-<!--R@@efusal of the call: Steve said "What am I supposed to do about it? -->
-<!--G@@o: Try to answer the question -->
-<!--S@@earch: I knew it would be hard. I didn't know it would be 30 years. -->
-<!--F@@ind: created Kegology - Ask your neighbors what they want (How to ask?) -->
-<!--T@@ake: What privledge will children lose? Am I a good father if I give them chaos -->
-<!--R@@eturn: I need to have more faith in my nieghbors -->
-<!--C@@hange: I have more faith in my neighbors -->
-
-
-
-
-<!--Find: -->
 ## The Wheel is Good Theory
 
 Obviously this isn't perfect but it's good theory. 
-
-<!--Take: Now I can never be a historian. The process of making this Theory has made me into an ideaologue. I'll never be able to be like my Dad. I will always see the world through Kegology, thats how I've trained myself. My dad was trained as a historian. He was trained to view the world with the least possible of idealogy possible.-->
 
 
 These are the mechanics of the the KegWheel. Next part will address what it's good for. 
@@ -284,9 +261,7 @@ Home: Where I'm comfortable beling a philosopher-without and audience. Just play
 Need: Kamil Kazani declares historians bad at Theory. They are terrible at it. I need to defend family honor. 
 
 
-<!--Return: I'm going to be a philosopher. I am publishing this Theory. I accept that I'm an ideaologue.-->
 
-<!--Change: I'm now aware of the places I can never go. Yet, maybe if I drink...-->
 ######
 - Take: There is now a distance between my dad and me. He didn't develop a generalized theory so that he could really listen, not fit everything into his categories. I will never get rid of Kegology, it's how I think now.
 - Return: I remember the things that he really cared about. The people in his life. I can do that.
