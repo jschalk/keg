@@ -1,5 +1,7 @@
 # Table of Contents
 
+**[Kegology Political Theory](./schalk_person.md)** Emmanuel Schalk - 2026-06-28<br>
+
 **[Kegology Political Theory](./schalk_wheel0_theory.md)** Emmanuel Schalk - 2026-06-28<br>
 
 **[Kegology Political Theory](./schalk_wheel1_implications.md)** Emmanuel Schalk - 2026-06-28<br>
