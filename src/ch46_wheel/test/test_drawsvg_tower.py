@@ -6,7 +6,7 @@ from ch46_wheel.tower_fig_builder import (  # TowerBook,; Towerunit,
     draw_land,
     draw_trapezoid_shape,
     draw_trapezoid_stack,
-    get_markdown_wheel_theory_drawings,
+    get_markdown_tower_theory_drawings,
     get_standard_drawing,
     rebuild_markdown_tower_images,
     save_to_images_dir,
@@ -264,9 +264,9 @@ def normalize_svg(svg: str, decimals: int = 8) -> str:
     return _NUMBER_RE.sub(repl, svg)
 
 
-def test_get_markdown_wheel_theory_drawings_ReturnsObj_HasExpectedKeys():
+def test_get_markdown_tower_theory_drawings_ReturnsObj_HasExpectedKeys():
     # ESTABLISH / WHEN
-    wheel_theory_filebasenames = set(get_markdown_wheel_theory_drawings().keys())
+    wheel_theory_filebasenames = set(get_markdown_tower_theory_drawings().keys())
     # THEN
     print(wheel_theory_filebasenames)
     expected_wheel_theory_filebasenames = {
@@ -295,9 +295,9 @@ def test_get_markdown_wheel_theory_drawings_ReturnsObj_HasExpectedKeys():
     assert wheel_theory_filebasenames == expected_wheel_theory_filebasenames
 
 
-def test_get_markdown_wheel_theory_drawings_ReturnsObj_MatcheStaticFiles():
+def test_get_markdown_tower_theory_drawings_ReturnsObj_MatcheStaticFiles():
     # ESTABLISH
-    for filebasename, drawing in get_markdown_wheel_theory_drawings().items():
+    for filebasename, drawing in get_markdown_tower_theory_drawings().items():
         project_dir = Path(__file__).resolve().parent.parent
         # Save the SVG
         output_file_path = project_dir / "images" / f"{filebasename}.svg"
