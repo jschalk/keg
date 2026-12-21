@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="700" height="900" viewBox="0 0 700 900">
+<defs>
+</defs>
+<rect x="0" y="0" width="700" height="900" fill="white" />
+<path d="M40,824.0 L660,824.0" stroke="black" stroke-width="3" />
+<text x="350.0" y="852.0" font-size="20" text-anchor="middle" dominant-baseline="middle">land</text>
+<circle cx="350.0" cy="350.0" r="220" fill="#D9E6F7" stroke="black" stroke-width="2" />
+<circle cx="350.0" cy="350.0" r="20" fill="white" stroke="black" stroke-width="2" />
+<text x="241.243065555602" y="400.7141914088839" font-size="18" text-anchor="middle" dominant-baseline="middle">Families In Power</text>
+<path d="M569.3264844628693,247.72638065875074 A242,242,0,0,1,569.3264844628693,452.27361934124923" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" />
+<path d="M561.6579691277338,467.32392809961357 L577.4728189530076,451.2774241258743 L564.6831825460113,445.5831111228131 Z" fill="black" stroke="black" />
+<path d="M130.67351553713067,452.2736193412492 A242,242,0,0,1,130.67351553713075,247.7263806587507" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" />
+<path d="M138.34203087226626,232.67607190038638 L122.52718104699233,248.72257587412585 L135.31681745398873,254.41688887718703 Z" fill="black" stroke="black" />
+<text x="80.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 80.0 350.0)">winning</text>
+<text x="620.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 620.0 350.0)">losing</text>
+</svg>

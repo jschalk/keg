@@ -1,7 +1,7 @@
 from ch46_wheel.tower_fig_builder import save_to_images_dir
 from dataclasses import dataclass
-from drawsvg import Circle, Drawing, Lines, Path, Text
-from math import cos, radians, sin
+from drawsvg import Circle, Drawing, Lines, Path, Rectangle, Text
+from math import atan2, cos, radians, sin
 
 
 @dataclass
@@ -9,6 +9,13 @@ class WheelUnit:
     family_title: str = None
     weight: float = 1.0  # share of the circle this family takes
     fill: str = None
+    # 0..1 along the land line, left to right; a list maps several land spots to this unit
+    land_position: float | list[float] = None
+
+
+def draw_background(d: Drawing, fill="white"):
+    """Call before drawing anything else so it sits behind the figure"""
+    d.append(Rectangle(0, 0, d.width, d.height, fill=fill))
 
 
 def polar_point(cx: float, cy: float, radius: float, angle_deg: float):
@@ -154,6 +161,204 @@ def draw_turn_arrow(
     d.append(Lines(*tip, *back_a, *back_b, close=True, fill=stroke, stroke=stroke))
 
 
+def draw_side_label(
+    d: Drawing,
+    x: float,
+    y: float,
+    text: str,
+    rotation: float,
+    font_size=20,
+):
+    d.append(
+        Text(
+            text,
+            font_size,
+            x,
+            y,
+            text_anchor="middle",
+            dominant_baseline="middle",
+            transform=f"rotate({rotation} {x} {y})",
+        )
+    )
+
+
+def draw_straight_arrow(
+    d: Drawing,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    stroke="black",
+    stroke_width=3,
+    head_size=16,
+):
+    """Line from (x0, y0) to (x1, y1) with the arrowhead tip at (x1, y1)"""
+    heading = atan2(y1 - y0, x1 - x0)
+    base_x = x1 - head_size * cos(heading)
+    base_y = y1 - head_size * sin(heading)
+    half_width = head_size / 2
+    left_x = base_x + half_width * sin(heading)
+    left_y = base_y - half_width * cos(heading)
+    right_x = base_x - half_width * sin(heading)
+    right_y = base_y + half_width * cos(heading)
+    d.append(
+        Lines(
+            x0,
+            y0,
+            base_x,
+            base_y,
+            stroke=stroke,
+            stroke_width=stroke_width,
+            stroke_linecap="round",
+        )
+    )
+    d.append(
+        Lines(
+            x1,
+            y1,
+            left_x,
+            left_y,
+            right_x,
+            right_y,
+            close=True,
+            fill=stroke,
+            stroke=stroke,
+        )
+    )
+
+
+def draw_land_line(
+    d: Drawing,
+    y: float,
+    x0: float,
+    x1: float,
+    label: str = None,
+    stroke="black",
+    stroke_width=3,
+    font_size=20,
+):
+    d.append(Lines(x0, y, x1, y, stroke=stroke, stroke_width=stroke_width))
+    if label:
+        d.append(
+            Text(
+                label,
+                font_size,
+                (x0 + x1) / 2,
+                y + font_size + 8,
+                text_anchor="middle",
+                dominant_baseline="middle",
+            )
+        )
+
+
+def get_bottom_arc_angles(angle0: float, angle1: float, attach_degrees: float = 16):
+    """Returns (lo, hi): the stretch of the sector's outer arc that sits lowest.
+    Centered on 180 (straight down) when the sector contains it, otherwise
+    pushed against the sector corner nearest the bottom."""
+    half_attach = min((angle1 - angle0) / 2, attach_degrees / 2)
+    bottom_angle = None
+    for turns in range(-2, 4):
+        candidate = 180 + 360 * turns
+        if angle0 <= candidate <= angle1:
+            bottom_angle = candidate
+    if bottom_angle is None:
+        if abs(angle0 % 360 - 180) <= abs(angle1 % 360 - 180):
+            bottom_angle = angle0
+        else:
+            bottom_angle = angle1
+    lo = bottom_angle - half_attach
+    hi = bottom_angle + half_attach
+    if lo < angle0:
+        hi += angle0 - lo
+        lo = angle0
+    if hi > angle1:
+        lo -= hi - angle1
+        hi = angle1
+    return max(lo, angle0), hi
+
+
+def draw_land_mappings(
+    d: Drawing,
+    cx: float,
+    cy: float,
+    hub_radius: float,
+    ring_outer: float,
+    stable_units: list[WheelUnit],
+    turning_units: list[WheelUnit],
+    turn_rotation: float,
+    land_y: float,
+    land_x0: float,
+    land_x1: float,
+    land_width: float = 0.08,
+    attach_degrees: float = 16,
+    fill="#E8E8E8",
+    fill_opacity=0.85,
+    stroke="black",
+    stroke_width=2,
+):
+    """For each WheelUnit with a land_position, draw a filled shape that starts on
+    the lowest part of the unit's outer arc and lands on the land line, centered
+    on land_position and land_width wide (both as fractions of the land line).
+    A list of land_positions draws one shape per spot, side by side on the unit.
+    Call after draw_wheel so the shapes sit on top of the sectors."""
+    wheel_parts = [
+        (stable_units, 0, hub_radius),
+        (turning_units, turn_rotation, ring_outer),
+    ]
+    land_span = land_x1 - land_x0
+    for units, start_angle, radius in wheel_parts:
+        for unit, angle0, angle1 in get_wheel_angles(units, start_angle=start_angle):
+            if unit.land_position is None:
+                continue
+            land_positions = unit.land_position
+            if not isinstance(land_positions, list):
+                land_positions = [land_positions]
+            land_positions = sorted(land_positions)
+            count = len(land_positions)
+
+            # split the unit's bottom stretch into one slot per land spot,
+            # slots and land spots both ordered left to right so shapes don't cross
+            lo, hi = get_bottom_arc_angles(angle0, angle1, attach_degrees * count)
+            step = (hi - lo) / count
+            slots = [(lo + i * step, lo + (i + 1) * step) for i in range(count)]
+            slots.sort(key=lambda slot: polar_point(cx, cy, radius, sum(slot) / 2)[0])
+
+            for (slot_lo, slot_hi), land_position in zip(slots, land_positions):
+                top_a = polar_point(cx, cy, radius, slot_lo)
+                top_b = polar_point(cx, cy, radius, slot_hi)
+                land_center = land_x0 + land_position * land_span
+                land_left = land_center - land_width * land_span / 2
+                land_right = land_center + land_width * land_span / 2
+                if top_a[0] <= top_b[0]:
+                    land_a, land_b = land_left, land_right
+                else:
+                    land_a, land_b = land_right, land_left
+                lead_a = (land_y - top_a[1]) * 0.5
+                lead_b = (land_y - top_b[1]) * 0.5
+                d.append(
+                    Path(
+                        fill=fill,
+                        fill_opacity=fill_opacity,
+                        stroke=stroke,
+                        stroke_width=stroke_width,
+                        stroke_linejoin="round",
+                    )
+                    .M(*top_a)
+                    .A(radius, radius, 0, 0, 1, *top_b)
+                    .C(
+                        top_b[0],
+                        top_b[1] + lead_b,
+                        land_b,
+                        land_y - lead_b,
+                        land_b,
+                        land_y,
+                    )
+                    .L(land_a, land_y)
+                    .C(land_a, land_y - lead_a, top_a[0], top_a[1] + lead_a, *top_a)
+                    .Z()
+                )
+
+
 def draw_wheel(
     d: Drawing,
     cx: float,
@@ -170,6 +375,8 @@ def draw_wheel(
     stroke_width=2,
     font_size=18,
     arrow_degrees: float = 50,
+    left_label: str = None,
+    right_label: str = None,
 ):
     """Stable hub in the center; turning ring around it, offset by turn_rotation"""
     ring_inner = hub_radius + gap
@@ -209,65 +416,135 @@ def draw_wheel(
         angle1=arrow_degrees / 2 + 90,
         stroke=stroke,
     )
+    draw_turn_arrow(
+        d=d,
+        cx=cx,
+        cy=cy,
+        radius=ring_outer + 22,
+        angle0=-arrow_degrees / 2 + 270,
+        angle1=arrow_degrees / 2 + 270,
+        stroke=stroke,
+    )
+    label_radius = ring_outer + 50
+    if left_label:
+        draw_side_label(d, cx - label_radius, cy, left_label, rotation=-90)
+    if right_label:
+        draw_side_label(d, cx + label_radius, cy, right_label, rotation=90)
 
 
-if __name__ == "__main__":
-    size = 700
+def get_wheel_fig(wheel_dict: dict) -> Drawing:
+    size = wheel_dict.get("size")
     cx = cy = size / 2
+    hub_radius = wheel_dict.get("hub_radius")
+    gap = wheel_dict.get("gap")
+    ring_width = wheel_dict.get("ring_width")
+    turn_rotation = wheel_dict.get("turn_rotation")
 
-    # Figure 1: hub in 3 families, ring in 5
-    d = Drawing(size, size)
+    d = Drawing(size, size + 200)
+    stable_units = []
+    for stable_dict in wheel_dict.get("stable_units"):
+        family_title = stable_dict.get("family_title")
+        weight = stable_dict.get("weight")
+        land_position = stable_dict.get("land_position")
+        stable_unit = WheelUnit(family_title, weight, land_position=land_position)
+        stable_units.append(stable_unit)
+    turning_units = []
+    for turning_dict in wheel_dict.get("turning_units"):
+        family_title = turning_dict.get("family_title")
+        weight = turning_dict.get("weight")
+        land_position = turning_dict.get("land_position")
+        turning_unit = WheelUnit(family_title, weight, land_position=land_position)
+        turning_units.append(turning_unit)
+    draw_background(d)
+    draw_land_line(d, y=cy + 384 + 90, x0=40, x1=size - 40, label="land")
     draw_wheel(
         d=d,
         cx=cx,
         cy=cy,
-        hub_radius=130,
-        gap=14,
-        ring_width=130,
-        stable_units=[
-            WheelUnit("Stable A", 2),
-            WheelUnit("Stable B", 1),
-            WheelUnit("Stable C", 1),
-        ],
-        turning_units=[
-            WheelUnit("Turn 1", 1),
-            WheelUnit("Turn 2", 2),
-            WheelUnit("Turn 3", 1),
-            WheelUnit("Turn 4", 1),
-            WheelUnit("Turn 5", 1),
-        ],
-        turn_rotation=20,
+        hub_radius=hub_radius,
+        gap=gap,
+        ring_width=ring_width,
+        stable_units=stable_units,
+        turning_units=turning_units,
+        turn_rotation=turn_rotation,
+        left_label="winning",
+        right_label="losing",
     )
-    d.save_svg("wheel_a.svg")
-
-    # Figure 2: same wheel, ring turned further
-    d = Drawing(size, size)
-    draw_wheel(
+    ring_outer = hub_radius + gap + ring_width
+    land_y = cy + ring_outer + 190
+    land_x0 = 40
+    land_x1 = size - 40
+    draw_land_mappings(
         d=d,
         cx=cx,
         cy=cy,
-        hub_radius=130,
-        gap=14,
-        ring_width=130,
-        stable_units=[
-            WheelUnit("Stable A", 2),
-            WheelUnit("Stable B", 1),
-            WheelUnit("Stable C", 1),
-        ],
-        turning_units=[
-            WheelUnit("Turn 1", 1),
-            WheelUnit("Turn 2", 2),
-            WheelUnit("Turn 3", 1),
-            WheelUnit("Turn 4", 1),
-            WheelUnit("Turn 5", 1),
-        ],
-        turn_rotation=65,
+        hub_radius=hub_radius,
+        ring_outer=ring_outer,
+        stable_units=stable_units,
+        turning_units=turning_units,
+        turn_rotation=turn_rotation,
+        land_y=land_y,
+        land_x0=land_x0,
+        land_x1=land_x1,
     )
-    d.save_svg("wheel_b.svg")
+    return d
 
 
 def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
-    return {}
+    fig2_00_dict = {
+        "size": 700,
+        "hub_radius": 10,
+        "gap": 10,
+        "ring_width": 200,
+        "stable_units": [],
+        "turning_units": [
+            {"family_title": "Families In Power", "weight": 1},
+        ],
+        "turn_rotation": 65,
+    }
+    fig2_01_dict = {
+        "size": 700,
+        "hub_radius": 130,
+        "gap": 14,
+        "ring_width": 130,
+        "stable_units": [
+            {"family_title": "Stable A", "weight": 2},
+            {"family_title": "Stable B", "weight": 1},
+            {"family_title": "Stable C", "weight": 1},
+        ],
+        "turning_units": [
+            {"family_title": "Turn 1", "weight": 1},
+            {"family_title": "Turn 2", "weight": 2},
+            {"family_title": "Turn 3", "weight": 1},
+            {"family_title": "Turn 4", "weight": 1},
+            {"family_title": "Turn 5", "weight": 1},
+        ],
+        "turn_rotation": 65,
+    }
+    fig2_02_dict = {
+        "size": 700,
+        "hub_radius": 130,
+        "gap": 14,
+        "ring_width": 130,
+        "stable_units": [
+            {"family_title": "Stable A", "weight": 2},
+            {"family_title": "Stable B", "weight": 1, "land_position": [0.3, 0.7]},
+            {"family_title": "Stable C", "weight": 1},
+        ],
+        "turning_units": [
+            {"family_title": "Turn 1", "weight": 1},
+            {"family_title": "Turn 2", "weight": 2, "land_position": [0.1, 0.2, 0.5]},
+            {"family_title": "Turn 3", "weight": 1},
+            {"family_title": "Turn 4", "weight": 1},
+            {"family_title": "Turn 5", "weight": 1},
+        ],
+        "turn_rotation": 65,
+    }
+    return {
+        "wheel_fig2_00": get_wheel_fig(fig2_00_dict),
+        "wheel_fig2_01": get_wheel_fig(fig2_01_dict),
+        "wheel_fig2_02": get_wheel_fig(fig2_02_dict),
+    }
 
 
 #     t_str = "am i a good father?"
