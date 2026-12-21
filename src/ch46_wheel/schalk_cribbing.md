@@ -71,8 +71,20 @@ What does it mean for a Family to move up or down? Up or down relative to what?
 #### Compared to other Families.
 </div>
 
+In fig 1_11 the Sue family is more powerful than the Fabelas family. Towers change height, families move up and down. The 'true height' of a family is difficult to know but since public image can have a large influence on actual power many powerful families present evidence of their influence to other important Families and sometimes even the general public.  
+
+<div align="center"><img src="images/wheel_fig1_11.svg" alt="fig1_11" width="60%"></div>   
+
+In Tower-Wheel Theory all the families with prestige, with real actual prestige and status, are in a wheel that turns. Presitige is zero-sum. If one family has it another family does not. The Wheel turns. Some families are winning, some families are losing. The towers that support the Families elevate the Wheel high above the Land.
+
 <div align="center"><img src="images/wheel_fig2_00.svg" alt="Intro to KegWheel with Power, Families, Prestige going up and down. TODO change this image" width="50%"></div>
+
+Within the Wheel sometimes there are stable families too. Here you see families A, B, C are stable while Families 1,2,3,4,5 are changing in status. 
+
 <div align="center"><img src="images/wheel_fig2_01.svg" alt="wheel_fig2_01" width="50%"></div>
+
+
+
 <div align="center"><img src="images/wheel_fig2_02.svg" alt="wheel_fig2_02" width="50%"></div>
 
 Any system of centralized power can be represented as a Wheel. A wheel that turns. Families go up in prestige, families go down in prestige. New famlies can enter power and gain maximum prestige and old families can exit power and lose all prestige. Most of the time the oligarchy is remarkable stable. The advantages of prestige are considerable. There is the endless multitude without prestige who will do absolutely any service for a chance of getting prestige[6]. And promises don't even have to be made, the implication is obvious.

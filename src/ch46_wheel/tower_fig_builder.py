@@ -1,3 +1,4 @@
+from ch99_glossary.ch_keyword import ExampleStrs as exx
 from dataclasses import dataclass
 from drawsvg import (
     Circle as drawsvg_Circle,
@@ -1093,12 +1094,22 @@ def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
     }
     fig1_11_dict = {
         "fig_title_str": low_trust_str,
-        "sub_title_str": "The King is supported by the Clergy, Nobles, Mercs, Bakers.",
-        "footer_str": "fig1_11",
-        "tower_attrs": {
-            "family_desc": "KingFamily",
-            "tower_descs": ["Clergy", "Nobles", "Mercs", "Bakers"],
-        },
+        "sub_title_str": f"""The {exx.sue} family is more powerful than the {fabelas_str} family.""",
+        "sub_title_font_size": 20,
+        "footer_str": "fig1_03",
+        "fig_width": 800,
+        "fig_height": 550,
+        "trapunits": [
+            TrapeziodUnit(170, 160, 100, fabelas_str, 72),
+            TrapeziodUnit(140, 240, 150, gomezs_str, 72),
+            TrapeziodUnit(120, 320, 90, smiths_str),
+            TrapeziodUnit(220, 320, 90, duvals_str, 72),
+            TrapeziodUnit(470, 120, 150, exx.sue, 85),
+            TrapeziodUnit(440, 215, 210, exx.yao, 85),
+            TrapeziodUnit(400, 310, 140, exx.bob, 85),
+            TrapeziodUnit(550, 310, 140, exx.xio, 85),
+        ],
+        "land_y0": 410,
     }
     return {
         "wheel_fig0_0": get_tower_fig(fig0_0_dict),
