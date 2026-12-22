@@ -1,7 +1,7 @@
 from ch46_wheel.tower_fig_builder import save_to_images_dir
 from dataclasses import dataclass
 from drawsvg import Circle, Drawing, Lines, Path, Rectangle, Text
-from math import atan2, cos, radians, sin
+from math import atan2, cos, hypot, radians, sin
 
 
 @dataclass
@@ -11,6 +11,16 @@ class WheelUnit:
     fill: str = None
     # 0..1 along the land line, left to right; a list maps several land spots to this unit
     land_position: float | list[float] = None
+
+
+LINK_COLORS = {"gray": "#8C8C8C", "red": "#D62728"}
+
+
+@dataclass
+class WheelLink:
+    from_unit: WheelUnit = None
+    to_unit: WheelUnit = None
+    color: str = "gray"  # "gray" or "red"
 
 
 def draw_background(d: Drawing, fill="white"):
@@ -359,6 +369,67 @@ def draw_land_mappings(
                 )
 
 
+def draw_unit_links(
+    d: Drawing,
+    cx: float,
+    cy: float,
+    hub_radius: float,
+    ring_outer: float,
+    stable_units: list[WheelUnit],
+    turning_units: list[WheelUnit],
+    turn_rotation: float,
+    links: list[WheelLink],
+    inset: float = 16,
+    stroke_width=3,
+    dot_radius=5,
+):
+    """Dotted curve between two WheelUnits (hub or ring), gray or red, with a dot
+    at each end. Units are matched by identity, so pass the same WheelUnit objects
+    that were given to draw_wheel. Call after draw_wheel."""
+    anchors = {}
+    wheel_parts = [
+        (stable_units, 0, hub_radius),
+        (turning_units, turn_rotation, ring_outer),
+    ]
+    for units, start_angle, radius in wheel_parts:
+        for unit, angle0, angle1 in get_wheel_angles(units, start_angle=start_angle):
+            anchors[id(unit)] = (
+                polar_point(cx, cy, radius - inset, (angle0 + angle1) / 2),
+                radius,
+            )
+
+    for link in links:
+        if link.color not in LINK_COLORS:
+            raise ValueError(f"link color must be one of {sorted(LINK_COLORS)}")
+        if link.from_unit is link.to_unit:
+            raise ValueError("a link needs two different WheelUnits")
+        if id(link.from_unit) not in anchors or id(link.to_unit) not in anchors:
+            raise ValueError("link units must be in stable_units or turning_units")
+        color = LINK_COLORS[link.color]
+        (from_x, from_y), from_radius = anchors[id(link.from_unit)]
+        (to_x, to_y), to_radius = anchors[id(link.to_unit)]
+        # pull the curve toward the wheel center, more the farther apart the ends are
+        chord = hypot(to_x - from_x, to_y - from_y)
+        pull = min(1.0, chord / (2 * max(from_radius, to_radius)))
+        mid_x = (from_x + to_x) / 2
+        mid_y = (from_y + to_y) / 2
+        control_x = mid_x + (cx - mid_x) * pull
+        control_y = mid_y + (cy - mid_y) * pull
+        d.append(
+            Path(
+                fill="none",
+                stroke=color,
+                stroke_width=stroke_width,
+                stroke_linecap="round",
+                stroke_dasharray=f"0.1 {stroke_width * 2.5}",
+            )
+            .M(from_x, from_y)
+            .Q(control_x, control_y, to_x, to_y)
+        )
+        d.append(Circle(from_x, from_y, dot_radius, fill=color))
+        d.append(Circle(to_x, to_y, dot_radius, fill=color))
+
+
 def draw_wheel(
     d: Drawing,
     cx: float,
@@ -545,54 +616,6 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "wheel_fig2_01": get_wheel_fig(fig2_01_dict),
         "wheel_fig2_02": get_wheel_fig(fig2_02_dict),
     }
-
-
-#     t_str = "am i a good father?"
-#     low_trust_str = "Families on the Land"
-#     fig0_0_dict = {
-#         "fig_title_str": t_str,
-#         "fig_title_font_size": 18,
-#         "fig_title_margin": 20,
-#         "footer_str": "fig0_0",
-#         "fig_width": 370,
-#         "fig_height": 180,
-#         "infinity_contacts": {
-#             0: {"x0": 120, "y0": 70, "contact_name": "son", "face_status": "Face"}
-#         },
-#     }
-#     fig0_1_dict = {
-#         "fig_title_str": t_str,
-#         "fig_title_font_size": 18,
-#         "footer_str": "fig0_1",
-#         "fig_height": 180,
-#         "infinity_contacts": {
-#             0: {"x0": 70, "y0": 50, "contact_name": "son     ", "face_status": "Face"},
-#             1: {"x0": 330, "y0": 50, "contact_name": "daughter", "face_status": "Face"},
-#         },
-#     }
-#     return {
-#         "wheel_fig0_0": get_wheel_fig(fig0_0_dict),
-#         "wheel_fig0_1": get_wheel_fig(fig0_1_dict),
-#         "wheel_fig0_2": get_wheel_fig(fig0_2_dict),
-#         "wheel_fig0_3": get_wheel_fig(fig0_3_dict),
-#         "wheel_fig0_4": get_wheel_fig(fig0_4_dict),
-#         "wheel_fig0_5": get_wheel_fig(fig0_5_dict),
-#         "wheel_fig0_6": get_wheel_fig(fig0_6_dict),
-#         "wheel_fig0_7": get_wheel_fig(fig0_7_dict),
-#         "wheel_fig0_8": get_wheel_fig(fig0_8_dict),
-#         "wheel_fig1_00": get_wheel_fig(fig1_00_dict),
-#         "wheel_fig1_01": get_wheel_fig(fig1_01_dict),
-#         "wheel_fig1_02": get_wheel_fig(fig1_02_dict),
-#         "wheel_fig1_03": get_wheel_fig(fig1_03_dict),
-#         "wheel_fig1_04": get_wheel_fig(fig1_04_dict),
-#         "wheel_fig1_05": get_wheel_fig(fig1_05_dict),
-#         "wheel_fig1_06": get_wheel_fig(fig1_06_dict),
-#         "wheel_fig1_07": get_wheel_fig(fig1_07_dict),
-#         "wheel_fig1_08": get_wheel_fig(fig1_08_dict),
-#         "wheel_fig1_09": get_wheel_fig(fig1_09_dict),
-#         "wheel_fig1_10": get_wheel_fig(fig1_10_dict),
-#         "wheel_fig1_11": get_wheel_fig(fig1_11_dict),
-#     }
 
 
 def rebuild_markdown_wheel_images() -> list[str]:
