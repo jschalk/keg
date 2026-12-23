@@ -1,4 +1,4 @@
-from ch46_wheel.tower_fig_builder import save_to_images_dir
+from ch46_wheel.tower_fig_builder import add_footer_to_drawing, save_to_images_dir
 from dataclasses import dataclass
 from drawsvg import Circle, Drawing, Lines, Path, Rectangle, Text
 from math import atan2, cos, hypot, radians, sin
@@ -558,11 +558,14 @@ def get_wheel_fig(wheel_dict: dict) -> Drawing:
         land_x0=land_x0,
         land_x1=land_x1,
     )
+    footer_txt = wheel_dict.get("figure_number")
+    add_footer_to_drawing(d, footer_txt, 12)
     return d
 
 
 def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
     fig2_00_dict = {
+        "figure_number": "fig2_00",
         "size": 700,
         "hub_radius": 10,
         "gap": 10,
@@ -574,6 +577,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 65,
     }
     fig2_01_dict = {
+        "figure_number": "fig2_01",
         "size": 700,
         "hub_radius": 130,
         "gap": 14,
@@ -593,6 +597,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 65,
     }
     fig2_02_dict = {
+        "figure_number": "fig2_02",
         "size": 700,
         "hub_radius": 130,
         "gap": 14,

@@ -15,4 +15,5 @@
 <path d="M138.34203087226626,232.67607190038638 L122.52718104699233,248.72257587412585 L135.31681745398873,254.41688887718703 Z" fill="black" stroke="black" />
 <text x="80.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 80.0 350.0)">winning</text>
 <text x="620.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 620.0 350.0)">losing</text>
+<text x="688" y="888" font-size="12" text-anchor="end" fill="black">fig2_00</text>
 </svg>
