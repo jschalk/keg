@@ -5,7 +5,7 @@ from math import atan2, cos, hypot, radians, sin
 
 
 @dataclass
-class WheelUnit:
+class WheelShape:
     family_title: str = None
     weight: float = 1.0  # share of the circle this family takes
     fill: str = None
@@ -18,8 +18,8 @@ LINK_COLORS = {"gray": "#8C8C8C", "red": "#D62728"}
 
 @dataclass
 class WheelLink:
-    from_unit: WheelUnit = None
-    to_unit: WheelUnit = None
+    from_unit: WheelShape = None
+    to_unit: WheelShape = None
     color: str = "gray"  # "gray" or "red"
 
 
@@ -34,7 +34,7 @@ def polar_point(cx: float, cy: float, radius: float, angle_deg: float):
     return cx + radius * sin(rad), cy - radius * cos(rad)
 
 
-def get_wheel_angles(units: list[WheelUnit], start_angle: float = 0):
+def get_wheel_angles(units: list[WheelShape], start_angle: float = 0):
     """Returns [(unit, angle0, angle1)] splitting 360 degrees by weight"""
     total_weight = sum(unit.weight for unit in units)
     angles = []
@@ -115,7 +115,7 @@ def draw_wheel_ring(
     cy: float,
     r_inner: float,
     r_outer: float,
-    units: list[WheelUnit],
+    units: list[WheelShape],
     rotation: float = 0,
     fill="#D9F2D9",
     stroke="black",
@@ -293,8 +293,8 @@ def draw_land_mappings(
     cy: float,
     hub_radius: float,
     ring_outer: float,
-    stable_units: list[WheelUnit],
-    turning_units: list[WheelUnit],
+    stable_units: list[WheelShape],
+    turning_units: list[WheelShape],
     turn_rotation: float,
     land_y: float,
     land_x0: float,
@@ -306,7 +306,7 @@ def draw_land_mappings(
     stroke="black",
     stroke_width=2,
 ):
-    """For each WheelUnit with a land_position, draw a filled shape that starts on
+    """For each WheelShape with a land_position, draw a filled shape that starts on
     the lowest part of the unit's outer arc and lands on the land line, centered
     on land_position and land_width wide (both as fractions of the land line).
     A list of land_positions draws one shape per spot, side by side on the unit.
@@ -375,16 +375,16 @@ def draw_unit_links(
     cy: float,
     hub_radius: float,
     ring_outer: float,
-    stable_units: list[WheelUnit],
-    turning_units: list[WheelUnit],
+    stable_units: list[WheelShape],
+    turning_units: list[WheelShape],
     turn_rotation: float,
     links: list[WheelLink],
     inset: float = 16,
     stroke_width=3,
     dot_radius=5,
 ):
-    """Dotted curve between two WheelUnits (hub or ring), gray or red, with a dot
-    at each end. Units are matched by identity, so pass the same WheelUnit objects
+    """Dotted curve between two WheelShapes (hub or ring), gray or red, with a dot
+    at each end. Units are matched by identity, so pass the same WheelShape objects
     that were given to draw_wheel. Call after draw_wheel."""
     anchors = {}
     wheel_parts = [
@@ -402,7 +402,7 @@ def draw_unit_links(
         if link.color not in LINK_COLORS:
             raise ValueError(f"link color must be one of {sorted(LINK_COLORS)}")
         if link.from_unit is link.to_unit:
-            raise ValueError("a link needs two different WheelUnits")
+            raise ValueError("a link needs two different WheelShapes")
         if id(link.from_unit) not in anchors or id(link.to_unit) not in anchors:
             raise ValueError("link units must be in stable_units or turning_units")
         color = LINK_COLORS[link.color]
@@ -437,8 +437,8 @@ def draw_wheel(
     hub_radius: float,
     gap: float,
     ring_width: float,
-    stable_units: list[WheelUnit],
-    turning_units: list[WheelUnit],
+    stable_units: list[WheelShape],
+    turning_units: list[WheelShape],
     turn_rotation: float = 0,
     stable_fill="#D9F2D9",
     turning_fill="#D9E6F7",
@@ -517,14 +517,14 @@ def get_wheel_fig(wheel_dict: dict) -> Drawing:
         family_title = stable_dict.get("family_title")
         weight = stable_dict.get("weight")
         land_position = stable_dict.get("land_position")
-        stable_unit = WheelUnit(family_title, weight, land_position=land_position)
+        stable_unit = WheelShape(family_title, weight, land_position=land_position)
         stable_units.append(stable_unit)
     turning_units = []
     for turning_dict in wheel_dict.get("turning_units"):
         family_title = turning_dict.get("family_title")
         weight = turning_dict.get("weight")
         land_position = turning_dict.get("land_position")
-        turning_unit = WheelUnit(family_title, weight, land_position=land_position)
+        turning_unit = WheelShape(family_title, weight, land_position=land_position)
         turning_units.append(turning_unit)
     draw_background(d)
     draw_land_line(d, y=cy + 384 + 90, x0=40, x1=size - 40, label="land")

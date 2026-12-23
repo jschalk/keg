@@ -1,7 +1,7 @@
 from ch46_wheel.wheel_fig_builder import (
     LINK_COLORS,
     WheelLink,
-    WheelUnit,
+    WheelShape,
     draw_annular_sector,
     draw_background,
     draw_land_line,
@@ -54,10 +54,10 @@ def test_polar_point_ReturnsObj_Scenario01_ZeroRadiusIsCenter():
 
 def test_get_wheel_angles_ReturnsObj_Scenario00_EqualWeightsSplitEvenly():
     # ESTABLISH
-    a_unit = WheelUnit("A")
-    b_unit = WheelUnit("B")
-    c_unit = WheelUnit("C")
-    c_unit_two = WheelUnit("D")
+    a_unit = WheelShape("A")
+    b_unit = WheelShape("B")
+    c_unit = WheelShape("C")
+    c_unit_two = WheelShape("D")
 
     # WHEN
     angles = get_wheel_angles([a_unit, b_unit, c_unit, c_unit_two])
@@ -72,9 +72,9 @@ def test_get_wheel_angles_ReturnsObj_Scenario00_EqualWeightsSplitEvenly():
 
 def test_get_wheel_angles_ReturnsObj_Scenario01_WeightsAreProportional():
     # ESTABLISH
-    a_unit = WheelUnit("A", weight=2)
-    b_unit = WheelUnit("B", weight=1)
-    c_unit = WheelUnit("C", weight=1)
+    a_unit = WheelShape("A", weight=2)
+    b_unit = WheelShape("B", weight=1)
+    c_unit = WheelShape("C", weight=1)
 
     # WHEN
     angles = get_wheel_angles([a_unit, b_unit, c_unit])
@@ -87,8 +87,8 @@ def test_get_wheel_angles_ReturnsObj_Scenario01_WeightsAreProportional():
 
 def test_get_wheel_angles_ReturnsObj_Scenario02_StartAngleShiftsAllUnits():
     # ESTABLISH
-    a_unit = WheelUnit("A")
-    b_unit = WheelUnit("B")
+    a_unit = WheelShape("A")
+    b_unit = WheelShape("B")
     start_angle = 20
 
     # WHEN
@@ -101,7 +101,7 @@ def test_get_wheel_angles_ReturnsObj_Scenario02_StartAngleShiftsAllUnits():
 
 def test_get_wheel_angles_ReturnsObj_Scenario03_SpansExactly360FromAnyStart():
     # ESTABLISH
-    units = [WheelUnit("A", 3), WheelUnit("B", 1), WheelUnit("C", 5)]
+    units = [WheelShape("A", 3), WheelShape("B", 1), WheelShape("C", 5)]
 
     for start_angle in [0, 20, 65, -30]:
         # WHEN
@@ -125,7 +125,7 @@ def test_get_wheel_angles_ReturnsObj_Scenario04_EmptyUnits():
 
 def test_get_wheel_angles_Raises_Scenario05_ZeroTotalWeight():
     # ESTABLISH
-    units = [WheelUnit("A", 0), WheelUnit("B", 0)]
+    units = [WheelShape("A", 0), WheelShape("B", 0)]
 
     # WHEN / THEN
     with raises(ZeroDivisionError):
@@ -316,8 +316,8 @@ def test_get_bottom_arc_angles_ReturnsObj_Scenario03_WorksAfterFullTurn():
 def test_draw_land_mappings_AddsNothing_Scenario00_NoLandPositions():
     # ESTABLISH
     d = Drawing(700, 820)
-    stable_units = [WheelUnit("Stable A"), WheelUnit("Stable B")]
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2")]
+    stable_units = [WheelShape("Stable A"), WheelShape("Stable B")]
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2")]
 
     # WHEN
     draw_land_mappings(
@@ -331,8 +331,8 @@ def test_draw_land_mappings_AddsNothing_Scenario00_NoLandPositions():
 def test_draw_land_mappings_AddsOneShapePerMappedUnit_Scenario01_HubAndRingUnits():
     # ESTABLISH
     d = Drawing(700, 820)
-    stable_units = [WheelUnit("Stable A", land_position=0.25), WheelUnit("Stable B")]
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2", land_position=0.75)]
+    stable_units = [WheelShape("Stable A", land_position=0.25), WheelShape("Stable B")]
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2", land_position=0.75)]
 
     # WHEN
     draw_land_mappings(
@@ -348,8 +348,8 @@ def test_draw_land_mappings_AddsOneShapePerMappedUnit_Scenario01_HubAndRingUnits
 def test_draw_land_mappings_LandsOnLandLine_Scenario02_PositionAndWidthMapToX():
     # ESTABLISH
     d = Drawing(700, 820)
-    stable_units = [WheelUnit("Stable A")]
-    turning_units = [WheelUnit("Turn 1", land_position=0.5)]
+    stable_units = [WheelShape("Stable A")]
+    turning_units = [WheelShape("Turn 1", land_position=0.5)]
     land_y = 714
     land_width = 0.1  # 0.1 * (660 - 40) = 62 wide, centered on 350
 
@@ -378,8 +378,8 @@ def test_draw_land_mappings_LandsOnLandLine_Scenario02_PositionAndWidthMapToX():
 def test_draw_land_mappings_AddsOneShapePerLandSpot_Scenario05_SameUnitManyLandSpots():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_units = [WheelUnit("Stable A")]
-    turning_units = [WheelUnit("Turn 1", land_position=[0.1, 0.5, 0.9])]
+    stable_units = [WheelShape("Stable A")]
+    turning_units = [WheelShape("Turn 1", land_position=[0.1, 0.5, 0.9])]
     land_y = 814
     land_width = 0.1  # 62 wide
 
@@ -409,8 +409,8 @@ def test_draw_land_mappings_AddsOneShapePerLandSpot_Scenario05_SameUnitManyLandS
 def test_draw_land_mappings_NoCrossing_Scenario06_SlotsOrderedLikeLandSpots():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_units = [WheelUnit("Stable A")]
-    turning_units = [WheelUnit("Turn 1", land_position=[0.9, 0.1, 0.5])]
+    stable_units = [WheelShape("Stable A")]
+    turning_units = [WheelShape("Turn 1", land_position=[0.9, 0.1, 0.5])]
     land_y = 814
 
     # WHEN
@@ -433,8 +433,8 @@ def test_draw_land_mappings_NoCrossing_Scenario06_SlotsOrderedLikeLandSpots():
 def test_draw_land_mappings_StartsAtBottomOfUnit_Scenario03_StartsBelowWheelCenter():
     # ESTABLISH
     d = Drawing(700, 820)
-    stable_units = [WheelUnit("Stable A")]
-    turning_units = [WheelUnit("Turn 1", land_position=0.5)]
+    stable_units = [WheelShape("Stable A")]
+    turning_units = [WheelShape("Turn 1", land_position=0.5)]
     cy = 350
     ring_outer = 274
 
@@ -451,11 +451,11 @@ def test_draw_land_mappings_StartsAtBottomOfUnit_Scenario03_StartsBelowWheelCent
 
 def test_draw_land_mappings_UsesTurnRotation_Scenario04_RingShapeMoves():
     # ESTABLISH
-    stable_units = [WheelUnit("Stable A")]
+    stable_units = [WheelShape("Stable A")]
     turning_units = [
-        WheelUnit("Turn 1", land_position=0.5),
-        WheelUnit("Turn 2"),
-        WheelUnit("Turn 3"),
+        WheelShape("Turn 1", land_position=0.5),
+        WheelShape("Turn 2"),
+        WheelShape("Turn 3"),
     ]
     d_zero = Drawing(700, 820)
     d_turned = Drawing(700, 820)
@@ -475,8 +475,8 @@ def test_draw_land_mappings_UsesTurnRotation_Scenario04_RingShapeMoves():
 def test_draw_unit_links_AddsDottedCurveAndTwoDots_Scenario00_OneLink():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_unit = WheelUnit("Stable A")
-    turning_unit = WheelUnit("Turn 1")
+    stable_unit = WheelShape("Stable A")
+    turning_unit = WheelShape("Turn 1")
     link = WheelLink(stable_unit, turning_unit, "gray")
 
     # WHEN
@@ -487,7 +487,7 @@ def test_draw_unit_links_AddsDottedCurveAndTwoDots_Scenario00_OneLink():
         130,
         274,
         [stable_unit],
-        [turning_unit, WheelUnit("Turn 2")],
+        [turning_unit, WheelShape("Turn 2")],
         0,
         [link],
     )
@@ -502,9 +502,9 @@ def test_draw_unit_links_AddsDottedCurveAndTwoDots_Scenario00_OneLink():
 
 def test_draw_unit_links_UsesColor_Scenario01_GrayAndRed():
     # ESTABLISH
-    stable_unit = WheelUnit("Stable A")
-    turning_unit = WheelUnit("Turn 1")
-    other_unit = WheelUnit("Turn 2")
+    stable_unit = WheelShape("Stable A")
+    turning_unit = WheelShape("Turn 1")
+    other_unit = WheelShape("Turn 2")
 
     for color in ["gray", "red"]:
         d = Drawing(700, 920)
@@ -524,10 +524,10 @@ def test_draw_unit_links_UsesColor_Scenario01_GrayAndRed():
 def test_draw_unit_links_AddsOneCurvePerLink_Scenario02_MixedColors():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_a = WheelUnit("Stable A")
-    stable_b = WheelUnit("Stable B")
-    turn_1 = WheelUnit("Turn 1")
-    turn_2 = WheelUnit("Turn 2")
+    stable_a = WheelShape("Stable A")
+    stable_b = WheelShape("Stable B")
+    turn_1 = WheelShape("Turn 1")
+    turn_2 = WheelShape("Turn 2")
     links = [
         WheelLink(stable_a, turn_1, "gray"),
         WheelLink(stable_b, turn_2, "red"),
@@ -549,8 +549,8 @@ def test_draw_unit_links_AddsOneCurvePerLink_Scenario02_MixedColors():
 
 def test_draw_unit_links_UsesTurnRotation_Scenario03_RingEndMoves():
     # ESTABLISH
-    stable_unit = WheelUnit("Stable A")
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2"), WheelUnit("Turn 3")]
+    stable_unit = WheelShape("Stable A")
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2"), WheelShape("Turn 3")]
     link = WheelLink(stable_unit, turning_units[0], "red")
     d_zero = Drawing(700, 920)
     d_turned = Drawing(700, 920)
@@ -568,8 +568,8 @@ def test_draw_unit_links_UsesTurnRotation_Scenario03_RingEndMoves():
 def test_draw_unit_links_Raises_Scenario04_UnknownColor():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_unit = WheelUnit("Stable A")
-    turning_unit = WheelUnit("Turn 1")
+    stable_unit = WheelShape("Stable A")
+    turning_unit = WheelShape("Turn 1")
     link = WheelLink(stable_unit, turning_unit, "blue")
 
     # WHEN / THEN
@@ -580,8 +580,8 @@ def test_draw_unit_links_Raises_Scenario04_UnknownColor():
 def test_draw_unit_links_Raises_Scenario05_SameUnitOnBothEnds():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_unit = WheelUnit("Stable A")
-    turning_unit = WheelUnit("Turn 1")
+    stable_unit = WheelShape("Stable A")
+    turning_unit = WheelShape("Turn 1")
     link = WheelLink(turning_unit, turning_unit, "gray")
 
     # WHEN / THEN
@@ -592,9 +592,9 @@ def test_draw_unit_links_Raises_Scenario05_SameUnitOnBothEnds():
 def test_draw_unit_links_Raises_Scenario06_UnitNotInWheel():
     # ESTABLISH
     d = Drawing(700, 920)
-    stable_unit = WheelUnit("Stable A")
-    turning_unit = WheelUnit("Turn 1")
-    stranger = WheelUnit("Turn 1")  # equal title, different object
+    stable_unit = WheelShape("Stable A")
+    turning_unit = WheelShape("Turn 1")
+    stranger = WheelShape("Turn 1")  # equal title, different object
     link = WheelLink(stable_unit, stranger, "gray")
 
     # WHEN / THEN
@@ -605,8 +605,8 @@ def test_draw_unit_links_Raises_Scenario06_UnitNotInWheel():
 def test_draw_wheel_AddsAllFamilies_Scenario00_TitlesPresent():
     # ESTABLISH
     d = Drawing(700, 700)
-    stable_units = [WheelUnit("Stable A", 2), WheelUnit("Stable B", 1)]
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2"), WheelUnit("Turn 3")]
+    stable_units = [WheelShape("Stable A", 2), WheelShape("Stable B", 1)]
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2"), WheelShape("Turn 3")]
 
     # WHEN
     draw_wheel(d, 350, 350, 130, 14, 130, stable_units, turning_units)
@@ -621,8 +621,8 @@ def test_draw_wheel_AddsSideLabels_Scenario03_LeftAndRightLabels():
     # ESTABLISH
     d_labeled = Drawing(700, 700)
     d_unlabeled = Drawing(700, 700)
-    stable_units = [WheelUnit("Stable A")]
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2")]
+    stable_units = [WheelShape("Stable A")]
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2")]
 
     # WHEN
     draw_wheel(
@@ -649,8 +649,8 @@ def test_draw_wheel_AddsSideLabels_Scenario03_LeftAndRightLabels():
 
 def test_draw_wheel_KeepsStableSvgFixed_Scenario01_TurnRotationOnlyMovesRing():
     # ESTABLISH
-    stable_units = [WheelUnit("Stable A", 2), WheelUnit("Stable B", 1)]
-    turning_units = [WheelUnit("Turn 1"), WheelUnit("Turn 2"), WheelUnit("Turn 3")]
+    stable_units = [WheelShape("Stable A", 2), WheelShape("Stable B", 1)]
+    turning_units = [WheelShape("Turn 1"), WheelShape("Turn 2"), WheelShape("Turn 3")]
     d_zero = Drawing(700, 700)
     d_turned = Drawing(700, 700)
 
