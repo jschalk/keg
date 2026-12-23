@@ -85,7 +85,7 @@ Within the Wheel sometimes there are stable families too. Here you see families 
 
 <div align="center"><img src="images/wheel_fig2_01.svg" alt="wheel_fig2_01" width="50%"></div>
 
-TODO: change graphic for the land towers are more vertical in first example
+TODO: change graphic for the land towers more up and down in first example
 
 
 <div align="center"><img src="images/wheel_fig2_02.svg" alt="wheel_fig2_02" width="50%"></div>
