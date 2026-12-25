@@ -12,7 +12,6 @@ from ch46_wheel.wheel_fig_builder import (
     get_bottom_arc_angles,
     get_wheel_angles,
     polar_point,
-    rebuild_markdown_wheel_images,
 )
 from drawsvg import Drawing
 from pytest import approx, raises
@@ -674,13 +673,3 @@ def _get_text_xy(svg: str, title: str):
     x = tag.split(' x="')[1].split('"')[0]
     y = tag.split(' y="')[1].split('"')[0]
     return x, y
-
-
-def test_rebuild_markdown_wheel_images_SpecialCreateImages(rebuild_docs):
-    # ESTABLISH / WHEN / THEN
-    # sourcery skip: no-conditionals-in-tests
-    if rebuild_docs:
-        svg_image_paths = rebuild_markdown_wheel_images()
-        for svg_image_path in svg_image_paths:
-            print(f"Saved {svg_image_path}")
-        # assert False, f"Special Images Rebuilt {len(svg_image_paths)} images built."

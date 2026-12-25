@@ -558,14 +558,14 @@ def get_wheel_fig(wheel_dict: dict) -> Drawing:
         land_x0=land_x0,
         land_x1=land_x1,
     )
-    footer_txt = wheel_dict.get("figure_number")
-    add_footer_to_drawing(d, footer_txt, 12)
+    footer_str = wheel_dict.get("footer_str")
+    add_footer_to_drawing(d, footer_str, 12)
     return d
 
 
-def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
+def get_wheel_theory_drawing_configs() -> dict:
     fig2_00_dict = {
-        "figure_number": "fig2_00",
+        "footer_str": "fig2_00",
         "size": 700,
         "hub_radius": 10,
         "gap": 10,
@@ -577,7 +577,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 65,
     }
     fig2_01_dict = {
-        "figure_number": "fig2_01",
+        "footer_str": "fig2_01",
         "size": 700,
         "hub_radius": 130,
         "gap": 14,
@@ -597,7 +597,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 65,
     }
     fig2_02_dict = {
-        "figure_number": "fig2_02",
+        "footer_str": "fig2_02",
         "size": 700,
         "hub_radius": 130,
         "gap": 14,
@@ -617,7 +617,7 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 65,
     }
     fig2_03_dict = {
-        "figure_number": "fig2_03",
+        "footer_str": "fig2_03",
         "size": 700,
         "hub_radius": 130,
         "gap": 14,
@@ -642,14 +642,21 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "turn_rotation": 20,
     }
     return {
-        "wheel_fig2_00": get_wheel_fig(fig2_00_dict),
-        "wheel_fig2_01": get_wheel_fig(fig2_01_dict),
-        "wheel_fig2_02": get_wheel_fig(fig2_02_dict),
-        "wheel_fig2_03": get_wheel_fig(fig2_03_dict),
+        "wheel_fig2_00": fig2_00_dict,
+        "wheel_fig2_01": fig2_01_dict,
+        "wheel_fig2_02": fig2_02_dict,
+        "wheel_fig2_03": fig2_03_dict,
     }
 
 
-def rebuild_markdown_wheel_images() -> list[str]:
+def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
+    return {
+        filename: get_wheel_fig(drawing_config)
+        for filename, drawing_config in get_wheel_theory_drawing_configs().items()
+    }
+
+
+def get_markdown_wheel_images() -> list[str]:
     image_file_paths = []
     for filebasename, drawing in get_markdown_wheel_theory_drawings().items():
         image_file_path = save_to_images_dir(drawing, filebasename)

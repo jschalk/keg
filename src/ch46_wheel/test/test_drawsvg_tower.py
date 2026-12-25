@@ -9,7 +9,6 @@ from ch46_wheel.tower_fig_builder import (  # TowerBook,; Towerunit,
     get_markdown_tower_theory_drawings,
     get_standard_drawing,
     get_tower_theory_drawing_configs,
-    rebuild_markdown_tower_images,
     save_to_images_dir,
 )
 from copy import deepcopy as copy_deepcopy
@@ -255,16 +254,6 @@ def test_get_tower_theory_drawing_configs_ReturnsObj_DoesNotDuplicateFigNumbers(
         assert footer_str, "footer_str does not exist"
         assert footer_str not in footer_strs, f"Duplciate '{footer_str=}'"
         footer_strs.add(footer_str)
-
-
-def test_rebuild_markdown_tower_images_SpecialCreateImages(rebuild_docs):
-    # ESTABLISH / WHEN / THEN
-    # sourcery skip: no-conditionals-in-tests
-    if rebuild_docs:
-        svg_image_paths = rebuild_markdown_tower_images()
-        for svg_image_path in svg_image_paths:
-            print(f"Saved {svg_image_path}")
-        # assert False, f"Special Images Rebuilt {len(svg_image_paths)} images built."
 
 
 _NUMBER_RE = re_compile(r"-?\d+\.\d+")

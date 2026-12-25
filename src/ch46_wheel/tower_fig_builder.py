@@ -13,11 +13,11 @@ from math import cos as math_cos, pi as math_pi, sin as math_sin
 from pathlib import Path
 
 
-def add_title_to_drawing(d: Drawing, title_txt: str, title_font_size: int, margin: int):
+def add_title_to_drawing(d: Drawing, title_str: str, title_font_size: int, margin: int):
     # Get the directory containing this script
     d.append(
         drawsvg_Text(
-            title_txt,
+            title_str,
             title_font_size,
             d.width / 2,
             margin + title_font_size,
@@ -28,10 +28,10 @@ def add_title_to_drawing(d: Drawing, title_txt: str, title_font_size: int, margi
     )
 
 
-def add_footer_to_drawing(d: Drawing, footer_txt: str, margin: int):
+def add_footer_to_drawing(d: Drawing, footer_str: str, margin: int):
     d.append(
         drawsvg_Text(
-            footer_txt,
+            footer_str,
             12,
             d.width - margin,
             d.height - margin,
@@ -1137,13 +1137,13 @@ def get_tower_theory_drawing_configs() -> dict:
 
 
 def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
-    x_dict = {}
-    for filename, drawing_config in get_tower_theory_drawing_configs().items():
-        x_dict[filename] = get_tower_fig(drawing_config)
-    return x_dict
+    return {
+        filename: get_tower_fig(drawing_config)
+        for filename, drawing_config in get_tower_theory_drawing_configs().items()
+    }
 
 
-def rebuild_markdown_tower_images() -> list[str]:
+def get_markdown_tower_images() -> list[str]:
     image_file_paths = []
     for filebasename, drawing in get_markdown_tower_theory_drawings().items():
         image_file_path = save_to_images_dir(drawing, filebasename)
