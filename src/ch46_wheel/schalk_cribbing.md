@@ -8,7 +8,7 @@
 
 ---
 
-To know what Cribbing is first we must introduce Tower-Wheel Theory
+This globe has so many truly wonderful people. I want to be good for them. They want to be good for me and my family. But we are underpreforming. Why? Because we don't have the tools to help us bridge the big divide. Between the reality that we are in and the reality that very reasonably should be. 
 
 ### What is a Tower?
 
@@ -28,7 +28,7 @@ It's possible for one family to lift another family above it. Here on the left i
 
 <div align="center"><img src="images/wheel_fig1_02.svg" alt="Fabelas wheel fig1_02" width="60%"></div>   
 
-Why would a family lift another family above them? To survive or improve their standing. If the Gomez family provides good leadership all families will benefit. In figure 1_03 gain is represented by the size of the family shape. The Fabelas are bigger after the change. And although they have moved down they are still not working the land. 
+Why would a family lift another family above them? Usually the only reason would be to survive, where the higher family feels threatened with destruction and wants the leadership of a lower family. It also possible to do so just to improve their status. Perhaps if the Gomez family provides good leadership all families will benefit. In figure 1_03 gain is represented by the size of the family shape. The Fabelas are bigger after the change. In this scenario they have moved down they but are still not working the land, in other scenarios a family could move down to the land. 
 
 <div align="center"><img src="images/wheel_fig1_03.svg" alt="Gomez wheel fig1_03" width="60%"></div>   
 
@@ -40,7 +40,7 @@ From the perspective of F1 then all the families below are lifting it up.
 
 <div align="center"><img src="images/wheel_fig1_05.svg" alt="lifted up wheel fig1_05" width="60%"></div>   
 
-The families lifting up F1 are a called a Tower in Tower-Wheel Theory. 
+The families lifting up F1 are a called a Tower.  
 
 <div align="center"><img src="images/wheel_fig1_06.svg" alt="tower explained wheel fig1_06" width="60%"></div>   
 
@@ -71,7 +71,7 @@ What does it mean for a Family to move up or down? Up or down relative to what?
 #### Compared to other Families.
 </div>
 
-In fig 1_11 the Sue family is more powerful than the Fabelas family. Towers change height, families move up and down. The tower_height of a family is difficult to know but since public image can have a large influence on actual power many powerful families present evidence of their influence to other important families and sometimes even the general public.  
+In fig 1_11 the Sue family is higher than the Fabelas family. Towers change height, families move up and down. The tower_height of a family is difficult to know. (We'll come back to that.)
 
 <div align="center"><img src="images/wheel_fig1_11.svg" alt="fig1_11" width="60%"></div>   
 
@@ -81,14 +81,18 @@ Presitige is zero-sum. If one family has it another family does not.
 
 <div align="center"><img src="images/wheel_fig2_00.svg" alt="Intro to KegWheel with Power, Families, Prestige going up and down. TODO change this image" width="50%"></div>
 
-Within the Wheel sometimes there are stable families too. Here you see families A, B, C are stable while Families 1,2,3,4,5 are changing in status. 
+Within the Wheel sometimes there are stable Families. Here you see Families A, B, C are stable while Families 1,2,3,4,5 are changing in status. 
 
 <div align="center"><img src="images/wheel_fig2_01.svg" alt="wheel_fig2_01" width="50%"></div>
+
+
+
+<div align="center"><img src="images/wheel_fig2_02.svg" alt="wheel_fig2_02" width="50%"></div>
 
 TODO: change graphic for the land towers more up and down in first example
 
 
-<div align="center"><img src="images/wheel_fig2_02.svg" alt="wheel_fig2_02" width="50%"></div>
+<div align="center"><img src="images/wheel_fig2_03.svg" alt="wheel_fig2_03" width="50%"></div>
 
 Any system of centralized power can be represented as a Wheel. A wheel that turns. Families go up in prestige, families go down in prestige. New famlies can enter power and gain maximum prestige and old families can exit power and lose all prestige. Most of the time the oligarchy is remarkable stable. The advantages of prestige are considerable. There is the endless multitude without prestige who will do absolutely any service for a chance of getting prestige[6]. And promises don't even have to be made, the implication is obvious.
 

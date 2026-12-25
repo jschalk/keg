@@ -7,31 +7,26 @@
 <path d="M40,824.0 L660,824.0" stroke="black" stroke-width="3" />
 <text x="350.0" y="852.0" font-size="20" text-anchor="middle" dominant-baseline="middle">land</text>
 <path d="M350.0,220.0 A130,130,0,0,1,350.0,480.0 L350.0,350.0 Z" fill="#D9F2D9" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="415.0" y="350.0" font-size="18" text-anchor="middle" dominant-baseline="middle">Family A</text>
+<text x="415.0" y="350.0" font-size="18" text-anchor="middle" dominant-baseline="middle">King</text>
 <path d="M350.0,480.0 A130,130,0,0,1,220.0,350.0 L350.0,350.0 Z" fill="#D9F2D9" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="304.03805922287444" y="395.9619407771256" font-size="18" text-anchor="middle" dominant-baseline="middle">Family B</text>
+<text x="304.03805922287444" y="395.9619407771256" font-size="18" text-anchor="middle" dominant-baseline="middle">Duke</text>
 <path d="M220.0,350.0 A130,130,0,0,1,349.99999999999994,220.0 L350.0,350.0 Z" fill="#D9F2D9" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="304.0380592228744" y="304.03805922287444" font-size="18" text-anchor="middle" dominant-baseline="middle">Family C</text>
+<text x="304.0380592228744" y="304.03805922287444" font-size="18" text-anchor="middle" dominant-baseline="middle">Prince</text>
 <path d="M598.3283336480421,234.20259628304836 A274,274,0,0,1,574.4476601351837,507.15994356018666 L467.9578943776148,432.59500683455065 A144,144,0,0,0,480.5083213332776,289.14297030933926 Z" fill="#D9E6F7" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="558.2046919011748" y="368.21555023426055" font-size="18" text-anchor="middle" dominant-baseline="middle">Family 1</text>
+<text x="558.2046919011748" y="368.21555023426055" font-size="18" text-anchor="middle" dominant-baseline="middle">Advisor 1</text>
 <path d="M574.4476601351837,507.15994356018666 A274,274,0,0,1,101.67166635195787,465.7974037169516 L219.49167866672238,410.8570296906607 A144,144,0,0,0,467.9578943776148,432.59500683455065 Z" fill="#D9E6F7" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="331.7844497657395" y="558.2046919011748" font-size="18" text-anchor="middle" dominant-baseline="middle">Family 2</text>
+<text x="331.7844497657395" y="558.2046919011748" font-size="18" text-anchor="middle" dominant-baseline="middle">Advisor 2</text>
 <path d="M101.67166635195787,465.7974037169516 A274,274,0,0,1,125.55233986481625,192.8400564398134 L232.04210562238518,267.40499316544935 A144,144,0,0,0,219.49167866672238,410.8570296906607 Z" fill="#D9E6F7" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="141.7953080988252" y="331.7844497657395" font-size="18" text-anchor="middle" dominant-baseline="middle">Family 3</text>
+<text x="141.7953080988252" y="331.7844497657395" font-size="18" text-anchor="middle" dominant-baseline="middle">Advisor 3</text>
 <path d="M125.55233986481625,192.8400564398134 A274,274,0,0,1,373.88067351285827,77.0426527228617 L362.5504269556627,206.54796347478865 A144,144,0,0,0,232.04210562238518,267.40499316544935 Z" fill="#D9E6F7" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="261.67278329619387" y="160.58167250934014" font-size="18" text-anchor="middle" dominant-baseline="middle">Family 4</text>
+<text x="261.67278329619387" y="160.58167250934014" font-size="18" text-anchor="middle" dominant-baseline="middle">Advisor 4</text>
 <path d="M373.88067351285827,77.0426527228617 A274,274,0,0,1,598.3283336480421,234.2025962830484 L480.5083213332776,289.1429703093393 A144,144,0,0,0,362.5504269556627,206.54796347478865 Z" fill="#D9E6F7" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<text x="469.87747519736865" y="178.7972227436007" font-size="18" text-anchor="middle" dominant-baseline="middle">Family 5</text>
+<text x="469.87747519736865" y="178.7972227436007" font-size="18" text-anchor="middle" dominant-baseline="middle">Advisor 5</text>
 <path d="M618.2671049628484,224.90499452475296 A296,296,0,0,1,618.2671049628484,475.09500547524704" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" />
 <path d="M608.8874333132612,493.50364759291574 L626.804273665708,473.2412028519675 L614.0146372587117,467.5468898489063 Z" fill="black" stroke="black" />
 <path d="M81.73289503715154,475.0950054752469 A296,296,0,0,1,81.73289503715165,224.9049945247529" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" />
 <path d="M91.11256668673889,206.49635240708417 L73.19572633429186,226.75879714803267 L85.98536274128827,232.45311015109388 Z" fill="black" stroke="black" />
 <text x="26.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 26.0 350.0)">winning</text>
 <text x="674.0" y="350.0" font-size="20" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 674.0 350.0)">losing</text>
-<path d="M314.1671437437901,474.9640204719815 A130,130,0,0,1,281.11049564968334,460.2462525003354 C281.11049564968334,637.1231262501677,449.2,637.1231262501677,449.2,814.0 L498.8,814.0 C498.8,644.4820102359907,314.1671437437901,644.4820102359907,314.1671437437901,474.9640204719815 Z" fill="#E8E8E8" fill-opacity="0.85" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<path d="M350.0,480.0 A130,130,0,0,1,314.1671437437901,474.9640204719815 C314.1671437437901,644.4820102359907,573.2,644.4820102359907,573.2,814.0 L622.8,814.0 C622.8,647.0,350.0,647.0,350.0,480.0 Z" fill="#E8E8E8" fill-opacity="0.85" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<path d="M311.86657033694206,621.3334508351902 A274,274,0,0,1,238.55415979723074,600.3114553940726 C238.55415979723074,707.1557276970364,77.2,707.1557276970364,77.2,814.0 L126.8,814.0 C126.8,717.6667254175951,311.86657033694206,717.6667254175951,311.86657033694206,621.3334508351902 Z" fill="#E8E8E8" fill-opacity="0.85" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<path d="M388.1334296630579,621.3334508351902 A274,274,0,0,1,311.86657033694206,621.3334508351902 C311.86657033694206,717.6667254175951,139.2,717.6667254175951,139.2,814.0 L188.8,814.0 C188.8,717.6667254175951,388.1334296630579,717.6667254175951,388.1334296630579,621.3334508351902 Z" fill="#E8E8E8" fill-opacity="0.85" stroke="black" stroke-width="2" stroke-linejoin="round" />
-<path d="M461.4458402027693,600.3114553940726 A274,274,0,0,1,388.1334296630579,621.3334508351902 C388.1334296630579,717.6667254175951,325.2,717.6667254175951,325.2,814.0 L374.8,814.0 C374.8,707.1557276970364,461.4458402027693,707.1557276970364,461.4458402027693,600.3114553940726 Z" fill="#E8E8E8" fill-opacity="0.85" stroke="black" stroke-width="2" stroke-linejoin="round" />
 <text x="688" y="888" font-size="12" text-anchor="end" fill="black">fig2_02</text>
 </svg>

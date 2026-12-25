@@ -603,23 +603,49 @@ def get_markdown_wheel_theory_drawings() -> dict[str, Drawing]:
         "gap": 14,
         "ring_width": 130,
         "stable_units": [
-            {"family_title": "Family A", "weight": 2},
-            {"family_title": "Family B", "weight": 1, "land_position": [0.9, 0.7]},
+            {"family_title": "King", "weight": 2},
+            {"family_title": "Duke", "weight": 1},
+            {"family_title": "Prince", "weight": 1},
+        ],
+        "turning_units": [
+            {"family_title": "Advisor 1", "weight": 1},
+            {"family_title": "Advisor 2", "weight": 2},
+            {"family_title": "Advisor 3", "weight": 1},
+            {"family_title": "Advisor 4", "weight": 1},
+            {"family_title": "Advisor 5", "weight": 1},
+        ],
+        "turn_rotation": 65,
+    }
+    fig2_03_dict = {
+        "figure_number": "fig2_03",
+        "size": 700,
+        "hub_radius": 130,
+        "gap": 14,
+        "ring_width": 130,
+        "stable_units": [
+            {
+                "family_title": "Family A",
+                "weight": 2,
+                "land_position": [0.55, 0.65],
+            },
+            {"family_title": "Family B", "weight": 1, "land_position": [0.45]},
             {"family_title": "Family C", "weight": 1},
         ],
         "turning_units": [
             {"family_title": "Family 1", "weight": 1},
-            {"family_title": "Family 2", "weight": 2, "land_position": [0.1, 0.2, 0.5]},
-            {"family_title": "Family 3", "weight": 1},
-            {"family_title": "Family 4", "weight": 1},
-            {"family_title": "Family 5", "weight": 1},
+            {"family_title": "Family 2", "weight": 1},
+            {"family_title": "Family 3", "weight": 1, "land_position": [0.75]},
+            {"family_title": "Family 3.5", "weight": 1},
+            {"family_title": "Family 4", "weight": 2, "land_position": [0.2, 0.3]},
+            {"family_title": "Family 5", "weight": 2},
         ],
-        "turn_rotation": 65,
+        "turn_rotation": 20,
     }
     return {
         "wheel_fig2_00": get_wheel_fig(fig2_00_dict),
         "wheel_fig2_01": get_wheel_fig(fig2_01_dict),
         "wheel_fig2_02": get_wheel_fig(fig2_02_dict),
+        "wheel_fig2_03": get_wheel_fig(fig2_03_dict),
     }
 
 

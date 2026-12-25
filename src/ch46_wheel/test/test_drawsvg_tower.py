@@ -8,6 +8,7 @@ from ch46_wheel.tower_fig_builder import (  # TowerBook,; Towerunit,
     draw_trapezoid_stack,
     get_markdown_tower_theory_drawings,
     get_standard_drawing,
+    get_tower_theory_drawing_configs,
     rebuild_markdown_tower_images,
     save_to_images_dir,
 )
@@ -242,6 +243,18 @@ def test_draw_contact_rows_SetsAttr_Scenario0_2Rows():
     # THEN
     assert d0_curr.__dict__ != d0_old.__dict__
     assert _get_elements_count(d0_curr) != _get_elements_count(d0_old)
+
+
+def test_get_tower_theory_drawing_configs_ReturnsObj_DoesNotDuplicateFigNumbers():
+    # ESTABLISH / WHEN
+    tower_theory_drawings = get_tower_theory_drawing_configs().values()
+    # THEN
+    footer_strs = set()
+    for x_drawing in tower_theory_drawings:
+        footer_str = x_drawing.get("footer_str")
+        assert footer_str, "footer_str does not exist"
+        assert footer_str not in footer_strs, f"Duplciate '{footer_str=}'"
+        footer_strs.add(footer_str)
 
 
 def test_rebuild_markdown_tower_images_SpecialCreateImages(rebuild_docs):

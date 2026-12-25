@@ -786,7 +786,7 @@ def add_sub_title_to_drawing(fig_dict, fig):
     add_title_to_drawing(fig, sub_title_str, font_size, sub_title_margin)
 
 
-def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
+def get_tower_theory_drawing_configs() -> dict:
     t_str = "am i a good father?"
     low_trust_str = "Families on the Land"
     fig0_0_dict = {
@@ -1096,7 +1096,7 @@ def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
         "fig_title_str": low_trust_str,
         "sub_title_str": f"""The {exx.sue} family is more powerful than the {fabelas_str} family.""",
         "sub_title_font_size": 20,
-        "footer_str": "fig1_03",
+        "footer_str": "fig1_11",
         "fig_width": 800,
         "fig_height": 550,
         "trapunits": [
@@ -1112,28 +1112,35 @@ def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
         "land_y0": 410,
     }
     return {
-        "wheel_fig0_0": get_tower_fig(fig0_0_dict),
-        "wheel_fig0_1": get_tower_fig(fig0_1_dict),
-        "wheel_fig0_2": get_tower_fig(fig0_2_dict),
-        "wheel_fig0_3": get_tower_fig(fig0_3_dict),
-        "wheel_fig0_4": get_tower_fig(fig0_4_dict),
-        "wheel_fig0_5": get_tower_fig(fig0_5_dict),
-        "wheel_fig0_6": get_tower_fig(fig0_6_dict),
-        "wheel_fig0_7": get_tower_fig(fig0_7_dict),
-        "wheel_fig0_8": get_tower_fig(fig0_8_dict),
-        "wheel_fig1_00": get_tower_fig(fig1_00_dict),
-        "wheel_fig1_01": get_tower_fig(fig1_01_dict),
-        "wheel_fig1_02": get_tower_fig(fig1_02_dict),
-        "wheel_fig1_03": get_tower_fig(fig1_03_dict),
-        "wheel_fig1_04": get_tower_fig(fig1_04_dict),
-        "wheel_fig1_05": get_tower_fig(fig1_05_dict),
-        "wheel_fig1_06": get_tower_fig(fig1_06_dict),
-        "wheel_fig1_07": get_tower_fig(fig1_07_dict),
-        "wheel_fig1_08": get_tower_fig(fig1_08_dict),
-        "wheel_fig1_09": get_tower_fig(fig1_09_dict),
-        "wheel_fig1_10": get_tower_fig(fig1_10_dict),
-        "wheel_fig1_11": get_tower_fig(fig1_11_dict),
+        "wheel_fig0_0": fig0_0_dict,
+        "wheel_fig0_1": fig0_1_dict,
+        "wheel_fig0_2": fig0_2_dict,
+        "wheel_fig0_3": fig0_3_dict,
+        "wheel_fig0_4": fig0_4_dict,
+        "wheel_fig0_5": fig0_5_dict,
+        "wheel_fig0_6": fig0_6_dict,
+        "wheel_fig0_7": fig0_7_dict,
+        "wheel_fig0_8": fig0_8_dict,
+        "wheel_fig1_00": fig1_00_dict,
+        "wheel_fig1_01": fig1_01_dict,
+        "wheel_fig1_02": fig1_02_dict,
+        "wheel_fig1_03": fig1_03_dict,
+        "wheel_fig1_04": fig1_04_dict,
+        "wheel_fig1_05": fig1_05_dict,
+        "wheel_fig1_06": fig1_06_dict,
+        "wheel_fig1_07": fig1_07_dict,
+        "wheel_fig1_08": fig1_08_dict,
+        "wheel_fig1_09": fig1_09_dict,
+        "wheel_fig1_10": fig1_10_dict,
+        "wheel_fig1_11": fig1_11_dict,
     }
+
+
+def get_markdown_tower_theory_drawings() -> dict[str, Drawing]:
+    x_dict = {}
+    for filename, drawing_config in get_tower_theory_drawing_configs().items():
+        x_dict[filename] = get_tower_fig(drawing_config)
+    return x_dict
 
 
 def rebuild_markdown_tower_images() -> list[str]:
