@@ -565,6 +565,7 @@ def get_wheel_fig(wheel_dict: dict) -> Drawing:
 
 def get_wheel_theory_drawing_configs() -> dict:
     fig2_00_dict = {
+        "drawing_type": "wheel_drawing",
         "footer_str": "fig2_00",
         "size": 700,
         "hub_radius": 10,
@@ -577,6 +578,7 @@ def get_wheel_theory_drawing_configs() -> dict:
         "turn_rotation": 65,
     }
     fig2_01_dict = {
+        "drawing_type": "wheel_drawing",
         "footer_str": "fig2_01",
         "size": 700,
         "hub_radius": 130,
@@ -597,6 +599,7 @@ def get_wheel_theory_drawing_configs() -> dict:
         "turn_rotation": 65,
     }
     fig2_02_dict = {
+        "drawing_type": "wheel_drawing",
         "footer_str": "fig2_02",
         "size": 700,
         "hub_radius": 130,
@@ -617,6 +620,7 @@ def get_wheel_theory_drawing_configs() -> dict:
         "turn_rotation": 65,
     }
     fig2_03_dict = {
+        "drawing_type": "wheel_drawing",
         "footer_str": "fig2_03",
         "size": 700,
         "hub_radius": 130,

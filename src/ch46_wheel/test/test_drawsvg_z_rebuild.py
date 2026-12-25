@@ -19,11 +19,18 @@ def test_drawing_configs_DoNotHaveDuplicateFigNumbers():
         assert footer_str, "footer_str does not exist"
         assert footer_str not in footer_strs, f"Duplciate '{footer_str=}'"
         footer_strs.add(footer_str)
+
+        drawing_type_str = x_drawing.get("drawing_type")
+        assert drawing_type_str == "tower_drawing"
+
     for x_drawing in wheel_theory_drawings:
         footer_str = x_drawing.get("footer_str")
         assert footer_str, "footer_str does not exist"
         assert footer_str not in footer_strs, f"Duplciate '{footer_str=}'"
         footer_strs.add(footer_str)
+
+        drawing_type_str = x_drawing.get("drawing_type")
+        assert drawing_type_str == "wheel_drawing"
 
 
 def test_get_markdown_tower_images_SpecialCreateImages(rebuild_docs):

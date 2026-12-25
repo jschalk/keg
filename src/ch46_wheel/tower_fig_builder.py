@@ -790,6 +790,7 @@ def get_tower_theory_drawing_configs() -> dict:
     t_str = "am i a good father?"
     low_trust_str = "Families on the Land"
     fig0_0_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "fig_title_margin": 20,
@@ -801,6 +802,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig0_1_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_1",
@@ -811,6 +813,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig0_2_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_2",
@@ -827,6 +830,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig0_3_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_3",
@@ -843,6 +847,7 @@ def get_tower_theory_drawing_configs() -> dict:
         ],
     }
     fig0_4_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_4",
@@ -859,6 +864,7 @@ def get_tower_theory_drawing_configs() -> dict:
         ],
     }
     fig0_5_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_5",
@@ -873,6 +879,7 @@ def get_tower_theory_drawing_configs() -> dict:
         ],
     }
     fig0_6_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_6",
@@ -898,6 +905,7 @@ def get_tower_theory_drawing_configs() -> dict:
         ],
     }
     fig0_7_dict = {
+        "drawing_type": "tower_drawing",
         "curved_lines": [
             {"x1": 40, "y1": 40, "x2": 40, "y2": 320, "curvature": 0.1},
             {"x1": 40, "y1": 40, "x2": 350, "y2": 40, "curvature": -0.1},
@@ -932,6 +940,7 @@ def get_tower_theory_drawing_configs() -> dict:
         ],
     }
     fig0_8_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": t_str,
         "fig_title_font_size": 18,
         "footer_str": "fig0_8",
@@ -942,6 +951,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "contact_rows_objs": [[("Family", 12), ("Everyone Else", 12)]],
     }
     fig1_00_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "footer_str": "fig1_00",
         "fig_height": 250,
@@ -953,6 +963,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "land_y0": 180,
     }
     fig1_01_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "The Smiths and the Duvals lift up the Gomezs",
         "footer_str": "fig1_01",
@@ -969,6 +980,7 @@ def get_tower_theory_drawing_configs() -> dict:
     gomezs_str = "Gomezs"
     fabelas_str = "Fabelas"
     fig1_02_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "Fabelas lifts up the Gomezs and drags themselves down",
         "sub_title_font_size": 20,
@@ -988,6 +1000,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "land_y0": 370,
     }
     fig1_03_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": f"""{gomezs_str} is lifted up because {fabelas_str} thinks things will be better""",
         "sub_title_font_size": 20,
@@ -1016,6 +1029,7 @@ def get_tower_theory_drawing_configs() -> dict:
     fam08 = "F8"
     fam09 = "F9"
     fig1_04_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": """F1 is lifted up by F2, F3. Doesn't know the rest.""",
         "sub_title_font_size": 20,
@@ -1034,6 +1048,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "land_y0": 330,
     }
     fig1_05_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": """F1 is lifted up by F2, F3. Doesn't know the rest.""",
         "sub_title_font_size": 20,
@@ -1045,6 +1060,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "land_y0": 330,
     }
     fig1_06_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": """F1 is lifted up by the Tower under it. Doesn't know the rest.""",
         "sub_title_font_size": 20,
@@ -1056,6 +1072,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "land_y0": 330,
     }
     fig1_07_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "F1 is lifted up by the Towers under it. Doesn't know the rest.",
         "sub_title_font_size": 20,
@@ -1063,6 +1080,7 @@ def get_tower_theory_drawing_configs() -> dict:
         "tower_attrs": {"family_desc": "Family1", "tower_descs": ["Tower0", "Tower1"]},
     }
     fig1_08_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "The King is supported by the Nobles and the Clergy.",
         "sub_title_font_size": 20,
@@ -1073,6 +1091,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig1_09_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "The King is supported by the Clergy and Mercenaries.",
         "sub_title_font_size": 20,
@@ -1083,6 +1102,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig1_10_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": "The King is supported by the Clergy, Nobles, and Mercenaries.",
         "sub_title_font_size": 20,
@@ -1093,6 +1113,7 @@ def get_tower_theory_drawing_configs() -> dict:
         },
     }
     fig1_11_dict = {
+        "drawing_type": "tower_drawing",
         "fig_title_str": low_trust_str,
         "sub_title_str": f"""The {exx.sue} family is more powerful than the {fabelas_str} family.""",
         "sub_title_font_size": 20,
