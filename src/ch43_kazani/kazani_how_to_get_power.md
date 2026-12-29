@@ -18,7 +18,7 @@ And, that may be a good point for starting a conversation on the nature of polit
 
 Because some of the DSA candidates who won, indeed, tend to be extremely extremely strong. Like, extraordinarily strong, by any standard. But I can’t say that about everyone. Some of them are just alright, and that’s it. Nothing extraordinary.
 
-So, it’s not about every single candidate being super strong individual player. It is about something else. These guys have won (a good deal of) political power, and won it at early age without necessarily being extraordinarily politicians themselves.
+So, it’s not about every single candidate being super strong individual contender. It is about something else. These guys have won (a good deal of) political power, and won it at early age without necessarily being extraordinarily politicians themselves.
 
 How?
 

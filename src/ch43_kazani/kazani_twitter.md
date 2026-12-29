@@ -117,7 +117,7 @@ Discussing the autobiography of Vasily Vasil'evich Nalimov (1910-1997), a promin
 
 
 **July 2nd, 2026**<br>
-Kazani has, at least for me, interesting opinions about how people lie and how they are incapable of lieing when it is opposite their inner beliefs. On this day he tweets something cynical for me but probably standard for most political players.<br>
+Kazani has, at least for me, interesting opinions about how people lie and how they are incapable of lieing when it is opposite their inner beliefs. On this day he tweets something cynical for me but probably standard for most politicos.<br>
 > 1. It is permissible to lie for a good cause
 > 2. Every cause is good
 > 3. Lie is always permissible

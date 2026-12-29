@@ -133,7 +133,7 @@ What is false about the geopolitics?
 
 To that, I will answer:
 
-The greatest delusion about foreign policy is that the foreign policy is about foreign policy. Not true. In fact, almost no politician in the world is invested in foreign policy that much. Every political player is invested about scoring few more points at home, and that's it.
+The greatest delusion about foreign policy is that the foreign policy is about foreign policy. Not true. In fact, almost no politician in the world is invested in foreign policy that much. Every political competitor is invested about scoring few more points at home, and that's it.
 
 That is why geopolitics are fake btw. No one is invested in it, at all. A politician will flush all the geopolitical considerations in the world down the toilet, all to score few more political points at home. Politics is all about seizing power at home, and then guarding it, again at home.
 
