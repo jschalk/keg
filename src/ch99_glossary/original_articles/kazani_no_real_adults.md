@@ -29,11 +29,11 @@ One story that particularly grasped my attention, was the story of William Le Qu
 
 
 
-He was a highly commercially successful author of the absolutely absurd, pathetic spy novels in the early 20th c Britain. In the magic world of his novels, England was swarmed by the foreign spies: French, Russian, but - most of all - German. All of whom were single-handedly outfoxed and defeated by the heroic British agent Duckworth Drew who was - as an individual - ‘one of the most powerful and important pillars of England’s supremacy’. A sort of James Bond, except of the cosmic scale.
+He was a highly commercially successful author of the absolutely absurd, pathetic spy novels in the early 20th c Britain. In the magic world of his novels, England was swarmed by the foreign spies: French, Russian, but - most of all - German. All of whom were single-handedly outfoxed and defeated by the heroic British operative Duckworth Drew who was - as an individual - ‘one of the most powerful and important pillars of England’s supremacy’. A sort of James Bond, except of the cosmic scale.
 
 Who was this mysterious Duckworth Drew, who single-handedly carried the security of British Empire on his shoulders, protecting the merry England from the encroachment of continental powers? Well, it was a thinly veiled alter ego of Queux himself. Considering that Queux must be read as ‘Kew’, the hint could not be made more clear.
 
-I have not actually read any of Queux works myself. But based on the abundant quotations in the MI5 history, they seem to be almost surrealistically absurd. For example, in his Spies of the Kaiser (1909), a couple of British agents have successfully disclosed the entire system of German espionage in England. Naturally, the Germans would be plotting revenge.
+I have not actually read any of Queux works myself. But based on the abundant quotations in the MI5 history, they seem to be almost surrealistically absurd. For example, in his Spies of the Kaiser (1909), a couple of British spies have successfully disclosed the entire system of German espionage in England. Naturally, the Germans would be plotting revenge.
 
 >In December 1908 they are presented with Christmas crackers by a group of apparently good-natured Germans, but are alerted just in time by a detective-inspector to the Germans’ real intentions:
 >

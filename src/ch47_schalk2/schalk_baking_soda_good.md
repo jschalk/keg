@@ -17,7 +17,7 @@ I use it to keep my children healthy. It's good for cleaning the dishes, the kit
 
 <div align="center"><img src="images/baking_soda_powder.webp" alt="baking soda in small dish" width="400"></div>
 
-Let's talk about why it is not the dominate cleaning agent.
+Let's talk about why it is not the dominate cleaning product.
 
 If it's so cheap and so effective why are there so many other cleaning products? Well some of the other products are more effective in different scenarios. But mainly it's because these other products don't really cost that much and they smell better.[^1] Which is nice but can be ignored.
 

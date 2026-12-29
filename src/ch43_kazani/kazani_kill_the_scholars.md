@@ -158,7 +158,7 @@ In later eras, however, its opposition is ideological
 
 A bunch of traitors, peddlers and ideologues are slowly whispering their poison into the ears of the nation, and the poison is accumulating. So the government is trying to stop them, but not very successfully, for they are just printing their crap abroad.
 
-And the crap these traitors, and idea peddlers, and foreign agents are printing does form the French canon, the canon of thought, and of literature
+And the crap these traitors, and idea peddlers, and foreign operatives are printing does form the French canon, the canon of thought, and of literature
 
 Because the social strata that is producing this canon in the first place, is naturally hostile to the state, and opposed to its political and social order
 

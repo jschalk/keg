@@ -99,7 +99,7 @@ And it is super politically expedient. Not only you can mobilise the support for
 
 Like, why would you even question anything of that, any element of the picture? For one reason only - you must be a member of the outgroup
 
-The lack of enthusiasm in hounding the outgroup exposes yourself as a hidden agent or partisan of it
+The lack of enthusiasm in hounding the outgroup exposes yourself as a hidden operative or partisan of it
 
 Which brings us to our last point. The Theory of Conflict.
 

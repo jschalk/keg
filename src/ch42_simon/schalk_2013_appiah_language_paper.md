@@ -48,7 +48,7 @@ The eudaimonia project (beyond the scope of this paper) of the book also require
 
 > “To see each other person not as someone with preferences, pleasures, and pains, but as a creature engaged in the project of making a life, striving to succeed on the basis of standards that are partly found and partly made.” (p 203) 
 
-A basis for succeeding in life can only be partly made within a moral language. It must be public to all and open to inspection otherwise there are others, engaged in the project, who are being excluded. This is a reason why moral saints Appiah chooses are so important: “Budda, Christ, Mother Teresa” (p 49) spoke in universal terms and as public figures are open to debate and thus part of general society. Contrast that with Muhammah, considered a Saintly figure by a significant portion of humanity, who didn’t make the list.
+A basis for succeeding in life can only be partly made within a moral language. It must be public to all and open to inspection otherwise there are others, engaged in the project, who are being excluded. This is a reason why moral saints Appiah chooses are so important: “Budda, Christ, Mother Teresa” (p 49) spoke in universal terms and as public figures are open to criticism and thus part of general society. Contrast that with Muhammah, considered a Saintly figure by a significant portion of humanity, who didn’t make the list.
 
 What we should take away from all this is that moral language not only is public, social and open to inspection but must be. 
 

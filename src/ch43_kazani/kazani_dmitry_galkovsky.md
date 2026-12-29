@@ -46,7 +46,7 @@ In 1917 the UK, Germany and France assisted a faction of the dissatisfied milita
 
 <div align="center"><img src="images/russian_civil_war_painting.webp" alt="Painting of Russian Civil War chaos" width="500"></div>
 
-In March-November 1917 various groups struggled for power, all of them infiltrated or controlled by the Western agents. Eventually it were the Bolsheviks who took over. While most socialist forces were simply the British agents, Bolsheviks represented the Anglo-German cooperation
+In March-November 1917 various groups struggled for power, all of them infiltrated or controlled by the Western operatives. Eventually it were the Bolsheviks who took over. While most socialist forces were simply the British operatives, Bolsheviks represented the Anglo-German cooperation
 
 <div align="center"><img src="images/russian_giant_victory_meme.webp" alt="A propoganda painting of giant man in streets" width="500"></div>
 
@@ -58,11 +58,11 @@ With the defeat of Central Powers, the German faction of Trotsky lost the ground
 
 <div align="center"><img src="images/assembly_of_some_kind.webp" alt="Assembly that looks chaotic" width="500"></div>
 
-In Galkovsky's interpretation, the Great Purge of 1937-1938 was simply the British agents (Stalin) exterminating the remnants of German and Austrian factions.  The Anglo-German struggle was a real driving force, while the massive civilian casualties were just collateral losses
+In Galkovsky's interpretation, the Great Purge of 1937-1938 was simply the British operatives (Stalin) exterminating the remnants of German and Austrian factions.  The Anglo-German struggle was a real driving force, while the massive civilian casualties were just collateral losses
 
 <div align="center"><img src="images/russian_state_police.webp" alt="Again, least sexy photo of man with gun ever." width="500"></div>
 
-After 1937-1938, when the British agent Stalin exterminated all the German/Austrian agents, the USSR becomes fully a British cryptocolony. In the WWII it fought for the British interests against Hitler. After WWII - in the Cold War against the Unites States
+After 1937-1938, when the British operative Stalin exterminated all the German/Austrian operatives, the USSR becomes fully a British cryptocolony. In the WWII it fought for the British interests against Hitler. After WWII - in the Cold War against the Unites States
 
 <div align="center"><img src="images/globe_colored_01.webp" alt="Cold War colored global map" width="500"></div>
 
