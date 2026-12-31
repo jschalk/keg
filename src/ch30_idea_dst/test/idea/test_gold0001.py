@@ -89,10 +89,10 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario2_gut_PersonUnits(
     assert gen_idea_csv_strs == expected_idea_csv_strs
 
 
-def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario3_JargonRowsInDB(
+def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario3_DeduceRowsInDB(
     temp3_fs,
 ):
-    # ESTABLISH database with jargon data
+    # ESTABLISH database with deduce data
     bob_otx = "Bob"
     bob_inx = "Bobby"
     sue_otx = "Sue"
@@ -111,27 +111,27 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario3_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        jrnname_dimen = kw.jargon_name
-        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
-        print(f"{jrnname_s_vld_tablename=}")
-        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
+        ddcname_dimen = kw.deduce_name
+        ddcname_s_vld_tablename = prime_tbl(ddcname_dimen, kw.s_vld)
+        print(f"{ddcname_s_vld_tablename=}")
+        insert_ddcname_sqlstr = f"""INSERT INTO {ddcname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_jrnname_sqlstr)
+        cursor.execute(insert_ddcname_sqlstr)
 
-        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
-        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
+        ddccore_s_vld_tablename = prime_tbl("DDCCORE", kw.s_vld)
+        insert_ddccore_sqlstr = f"""INSERT INTO {ddccore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_jrncore_sqlstr)
+        cursor.execute(insert_ddccore_sqlstr)
     db_conn.close()
 
     # WHEN
@@ -171,10 +171,10 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario3_JargonRowsInDB(
     assert ii00145_csv == expected_ii00145_csv
 
 
-def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario4_JargonRowsInDB(
+def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario4_DeduceRowsInDB(
     temp3_fs,
 ):
-    # ESTABLISH database with jargon data
+    # ESTABLISH database with deduce data
     bob_otx = "Bob"
     bob_inx = "Bobby"
     sue_otx = "Sue"
@@ -193,27 +193,27 @@ def test_collect_full_world_idea_csv_strs_ReturnsObj_Scenario4_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        jrnname_dimen = kw.jargon_name
-        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
-        print(f"{jrnname_s_vld_tablename=}")
-        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
+        ddcname_dimen = kw.deduce_name
+        ddcname_s_vld_tablename = prime_tbl(ddcname_dimen, kw.s_vld)
+        print(f"{ddcname_s_vld_tablename=}")
+        insert_ddcname_sqlstr = f"""INSERT INTO {ddcname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_jrnname_sqlstr)
+        cursor.execute(insert_ddcname_sqlstr)
 
-        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
-        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
+        ddccore_s_vld_tablename = prime_tbl("DDCCORE", kw.s_vld)
+        insert_ddccore_sqlstr = f"""INSERT INTO {ddccore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_jrncore_sqlstr)
+        cursor.execute(insert_ddccore_sqlstr)
     db_conn.close()
 
     # WHEN
@@ -272,10 +272,10 @@ def test_create_gold0001_file_CreatesFile_Scenario0_NoMomentUnits(
     assert set(bob_gold0001_sheetnames) == set(idea_csv_strs.keys())
 
 
-def test_create_gold0001_file_CreatesFile_Scenario1_JargonRowsInDB(
+def test_create_gold0001_file_CreatesFile_Scenario1_DeduceRowsInDB(
     temp3_fs,
 ):
-    # ESTABLISH database with jargon data
+    # ESTABLISH database with deduce data
     bob_otx = "Bob"
     bob_inx = "Bobby"
     sue_otx = "Sue"
@@ -294,27 +294,27 @@ def test_create_gold0001_file_CreatesFile_Scenario1_JargonRowsInDB(
     with sqlite3_connect(world_db_path) as db_conn:
         cursor = db_conn.cursor()
         create_sound_and_heard_tables(cursor)
-        jrnname_dimen = kw.jargon_name
-        jrnname_s_vld_tablename = prime_tbl(jrnname_dimen, kw.s_vld)
-        print(f"{jrnname_s_vld_tablename=}")
-        insert_jrnname_sqlstr = f"""INSERT INTO {jrnname_s_vld_tablename}
+        ddcname_dimen = kw.deduce_name
+        ddcname_s_vld_tablename = prime_tbl(ddcname_dimen, kw.s_vld)
+        print(f"{ddcname_s_vld_tablename=}")
+        insert_ddcname_sqlstr = f"""INSERT INTO {ddcname_s_vld_tablename}
         ({kw.spark_num}, {kw.spark_face}, {kw.otx_name}, {kw.inx_name})
         VALUES
           ({spark1}, '{sue_otx}', '{sue_otx}', '{sue_inx}')
         , ({spark7}, '{bob_otx}', '{bob_otx}', '{bob_inx}')
         ;
         """
-        cursor.execute(insert_jrnname_sqlstr)
+        cursor.execute(insert_ddcname_sqlstr)
 
-        jrncore_s_vld_tablename = prime_tbl("JRNCORE", kw.s_vld)
-        insert_jrncore_sqlstr = f"""INSERT INTO {jrncore_s_vld_tablename}
+        ddccore_s_vld_tablename = prime_tbl("DDCCORE", kw.s_vld)
+        insert_ddccore_sqlstr = f"""INSERT INTO {ddccore_s_vld_tablename}
         ({kw.spark_face}, {kw.otx_knot}, {kw.inx_knot}, {kw.unknown_str})
         VALUES
           ('{sue_otx}', '{exx.slash}', '{colon_str}', '{sue_unknown_str}')
         , ('{bob_otx}', '{exx.slash}', '{colon_str}', '{bob_unknown_str}')
         ;
         """
-        cursor.execute(insert_jrncore_sqlstr)
+        cursor.execute(insert_ddccore_sqlstr)
     db_conn.close()
 
     gold0001_path = create_gold0001_path(output_dir)

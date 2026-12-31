@@ -13,9 +13,9 @@ from ch12_bud.cell_main import cellunit_shop
 from ch14_time.epoch_main import get_c400_constants, get_default_epoch_config_dict
 from ch15_moment.moment_config import get_moment_config_args
 from ch16_tash.tash_config import get_tash_args, get_tashable_args
-from ch18_jargon.jargon_config import (
-    get_jargon_config_args,
-    get_jargon_config_dict,
+from ch18_deduce.deduce_config import (
+    get_deduce_config_args,
+    get_deduce_config_dict,
 )
 from ch21_brick.brick_config import get_brick_config_dict
 from ch22_etl_config.etl_config import get_etl_stage_types_config_dict
@@ -274,10 +274,10 @@ def test_get_keywords_definitions_ReturnsObj_CheckConfigArgs():
     contact_args = get_person_dimen_config(kw.person_contactunit)
     member_args = get_person_dimen_config(kw.person_contact_membership)
 
-    jrnlabe_args = get_jargon_config_args(kw.jargon_label)
-    jrnname_args = get_jargon_config_args(kw.jargon_name)
-    jrnrope_args = get_jargon_config_args(kw.jargon_rope)
-    jrntitl_args = get_jargon_config_args(kw.jargon_title)
+    ddclabe_args = get_deduce_config_args(kw.deduce_label)
+    ddcname_args = get_deduce_config_args(kw.deduce_name)
+    ddcrope_args = get_deduce_config_args(kw.deduce_rope)
+    ddctitl_args = get_deduce_config_args(kw.deduce_title)
 
     mmtbudd_args = get_moment_config_args(kw.moment_budunit)
     mmthour_args = get_moment_config_args(kw.moment_epoch_hour)
@@ -299,10 +299,10 @@ def test_get_keywords_definitions_ReturnsObj_CheckConfigArgs():
         check_person_desc_str(healer_args, keyword, desc, "Healer")
         check_person_desc_str(contact_args, keyword, desc, "Contact")
         check_person_desc_str(member_args, keyword, desc, "Member")
-        check_jargon_desc_str(jrnlabe_args, keyword, desc, kw.jargon_label)
-        check_jargon_desc_str(jrnname_args, keyword, desc, kw.jargon_name)
-        check_jargon_desc_str(jrnrope_args, keyword, desc, kw.jargon_rope)
-        check_jargon_desc_str(jrntitl_args, keyword, desc, kw.jargon_title)
+        check_deduce_desc_str(ddclabe_args, keyword, desc, kw.deduce_label)
+        check_deduce_desc_str(ddcname_args, keyword, desc, kw.deduce_name)
+        check_deduce_desc_str(ddcrope_args, keyword, desc, kw.deduce_rope)
+        check_deduce_desc_str(ddctitl_args, keyword, desc, kw.deduce_title)
         check_mmtunit_desc_str(mmtbudd_args, keyword, desc, "bud")
         check_mmtunit_desc_str(mmthour_args, keyword, desc, kw.mmthour)
         check_mmtunit_desc_str(mmtmont_args, keyword, desc, kw.mmtmont)
@@ -314,15 +314,15 @@ def test_get_keywords_definitions_ReturnsObj_CheckConfigArgs():
         check_mmtunit_desc_str(tashable_args, keyword, desc, "Tashable")
 
 
-def test_get_keywords_definitions_ReturnsObj_CheckJargon_dimen():
+def test_get_keywords_definitions_ReturnsObj_CheckDeduce_dimen():
     # sourcery skip: no-conditionals-in-tests
     # ESTABLISH / WHEN
     keywords_definitions = get_keywords_definitions()
     # THEN
-    for jargon_dimen, jargon_dict in get_jargon_config_dict().items():
-        jargon_description = jargon_dict.get("description")
-        print(jargon_description)
-        assert keywords_definitions.get(jargon_dimen) == jargon_description
+    for deduce_dimen, deduce_dict in get_deduce_config_dict().items():
+        deduce_description = deduce_dict.get("description")
+        print(deduce_description)
+        assert keywords_definitions.get(deduce_dimen) == deduce_description
 
 
 def get_all_semantic_types_with_doc_strs() -> dict[str, str]:
@@ -397,7 +397,7 @@ def check_mmtunit_desc_str(
         assert f", {src_label} arg" in description, assert_fail_str
 
 
-def check_jargon_desc_str(
+def check_deduce_desc_str(
     config_args: dict, keyword: str, description: str, src_label: str
 ):
     if keyword in config_args:
@@ -507,7 +507,7 @@ def test_get_keywords_definitions_ReturnsObj_get_brick_config_dict():
     assert keywords_definitions.get(kw.allowed_crud) == expected_allowed_crud_desc
 
 
-def test_get_keywords_definitions_ReturnsObj_inx_otx_ContainJargonReference():
+def test_get_keywords_definitions_ReturnsObj_inx_otx_ContainDeduceReference():
     # sourcery skip: no-conditionals-in-tests
     # ESTABLISH / WHEN
     keywords_definitions = get_keywords_definitions()
@@ -516,14 +516,14 @@ def test_get_keywords_definitions_ReturnsObj_inx_otx_ContainJargonReference():
     # to_save_keywords_definitions = get_keywords_definitions()
     # for keg_term, definition_str in keywords_definitions.items():
     #     expected_inx_str = (
-    #         f"The '{keg_term.replace("_inx", "")}' value after Jargon."
+    #         f"The '{keg_term.replace("_inx", "")}' value after Deduce."
     #     )
     #     if keg_term.endswith("_inx") and expected_inx_str not in definition_str:
     #         # print(f""""{keg_term}": "{expected_inx_str}",""")
     #         to_save_keywords_definitions[keg_term] = expected_inx_str
     # for keg_term, definition_str in keywords_definitions.items():
     #     expected_otx_str = (
-    #         f"The '{keg_term.replace("_otx", "")}' value after Jargon."
+    #         f"The '{keg_term.replace("_otx", "")}' value after Deduce."
     #     )
     #     if keg_term.endswith("_otx") and expected_otx_str not in definition_str:
     #         # print(f""""{keg_term}": "{expected_otx_str}",""")
@@ -533,9 +533,9 @@ def test_get_keywords_definitions_ReturnsObj_inx_otx_ContainJargonReference():
     for keg_term, definition_str in keywords_definitions.items():
         if keg_term.endswith("_inx"):
             base_keg_term = keg_term.replace("_inx", "")
-            expected_inx_str = f"The '{base_keg_term}' value after Jargon."
+            expected_inx_str = f"The '{base_keg_term}' value after Deduce."
             assert expected_inx_str in definition_str, keg_term
         if keg_term.endswith("_otx"):
             base_keg_term = keg_term.replace("_otx", "")
-            expected_otx_str = f"The '{base_keg_term}' value after Jargon."
+            expected_otx_str = f"The '{base_keg_term}' value after Deduce."
             assert expected_otx_str in definition_str, keg_term

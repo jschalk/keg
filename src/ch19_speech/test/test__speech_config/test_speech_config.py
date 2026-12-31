@@ -1,5 +1,5 @@
 from ch00_py.file_toolbox import create_path
-from ch18_jargon.jargon_config import get_jargon_config_dict
+from ch18_deduce.deduce_config import get_deduce_config_dict
 from ch19_speech.speech_config import (
     get_speech_args_dimen_mapping,
     get_speech_column_ref,
@@ -25,7 +25,7 @@ def test_speech_config_path_ReturnsObj_Speech() -> str:
 
 def test_get_speech_config_dict_ReturnsObj():
     # ESTABLISH
-    jargon_config_dict = get_jargon_config_dict()
+    deduce_config_dict = get_deduce_config_dict()
 
     # WHEN
     speech_config_dict = get_speech_config_dict()
@@ -33,12 +33,12 @@ def test_get_speech_config_dict_ReturnsObj():
     # THEN
     assert speech_config_dict
     speech_l0_keys = set(speech_config_dict.keys())
-    for jargon_l0_key, jargon_dimen_dict in jargon_config_dict.items():
-        print(f"{jargon_l0_key=}")
-        expected_speech_key = jargon_l0_key.replace(kw.jargon, kw.speech)
+    for deduce_l0_key, deduce_dimen_dict in deduce_config_dict.items():
+        print(f"{deduce_l0_key=}")
+        expected_speech_key = deduce_l0_key.replace(kw.deduce, kw.speech)
         assert expected_speech_key in speech_l0_keys
         speech_dict = speech_config_dict.get(expected_speech_key)
-        assert set(speech_dict.keys()) == set(jargon_dimen_dict.keys())
+        assert set(speech_dict.keys()) == set(deduce_dimen_dict.keys())
         speech_description = speech_dict.get("description")
         assert expected_speech_key in speech_description
         assert kw.aux in speech_description
@@ -52,7 +52,7 @@ def test_get_speech_config_dict_ReturnsObj():
         print(f"{expected_jvalues_keys=}")
         assert expected_jvalues_keys == set(speech_dict.get(kw.jvalues).keys())
 
-    assert len(speech_config_dict) == len(jargon_config_dict)
+    assert len(speech_config_dict) == len(deduce_config_dict)
 
 
 def _get_all_speech_config_attrs() -> dict[str, set[str]]:
