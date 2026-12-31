@@ -3889,7 +3889,6 @@ class Ch37Keywords(str, Enum):
     LabelTerm = "LabelTerm"
     RopeTerm = "RopeTerm"
     big = "big"
-    ch00 = "ch00"
     ch05 = "ch05"
     ch37 = "ch37"
     ch99 = "ch99"
