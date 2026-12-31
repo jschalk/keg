@@ -28,7 +28,7 @@ Theory.
 
 > Axiom: Power is never exercised (or won) by individuals. It is always exercised (or won) by factions. Power is always collective, factional. In the centre of it, there is always a group of individuals, tied with strong informal connections with each other. I call it, a faction.
 
-Now once you have fully interiorised the axiom above as the first principle, you can deduce pretty much everything else from it.
+Now once you have fully interiorised the axiom above as the first principle, you can extrapolate pretty much everything else from it.
 
 For example. *If* it is the faction, rather than an individual that serves as a unit of political selection, then, it is only the factions - rather than individuals - that are even competing for power. Individuals, I mean those not united into factions, **are not even participating**. And you cannot win a race in which you do not participate. To even try winning power, you must belong to a faction.
 

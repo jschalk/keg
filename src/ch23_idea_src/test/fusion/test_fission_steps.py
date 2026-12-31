@@ -344,7 +344,7 @@ def test_fission_add_knot_from_rope_ReturnsDf_Scenario01_SetsDefaultKnotWhenNoRo
     assert result["knot"].iloc[0] == ";"
 
 
-def test_fission_add_knot_from_rope_ReturnsDf_Scenario02_InfersKnotFromMomentRope():
+def test_fission_add_knot_from_rope_ReturnsDf_Scenario02_ExtrapolateKnotFromMomentRope():
     # ESTABLISH
     df = make_df(moment_rope=["|mmt01|sports|"])
     # WHEN
@@ -353,7 +353,7 @@ def test_fission_add_knot_from_rope_ReturnsDf_Scenario02_InfersKnotFromMomentRop
     assert result["knot"].iloc[0] == "|"
 
 
-def test_fission_add_knot_from_rope_ReturnsDf_Scenario03_InfersKnotFromPlanRopeWhenNoMomentRope():
+def test_fission_add_knot_from_rope_ReturnsDf_Scenario03_ExtrapolateKnotFromPlanRopeWhenNoMomentRope():
     # ESTABLISH
     df = make_df(plan_rope=["|mmt01|sports|health|cardio|"])
     # WHEN

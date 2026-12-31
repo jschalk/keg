@@ -226,7 +226,7 @@ A helper dataclass that handles the complex modular arithmetic for cyclic range 
 **`ReasonUnit` / `ReasonHeir`**
 A `ReasonUnit` groups one or more `CaseUnit`s under a shared `reason_context` rope. It can also carry `active_requisite` — a boolean that, if set, requires the *parent node's active state* to match before this reason counts. `ReasonHeir.set_reason_active(factheirs)` evaluates all cases against the current fact set and sets `reason_active = True` if any case passes (or if `active_requisite` is satisfied). It also computes `reason_task` to indicate whether the node is not yet fully complete within the fact's range.
 
-This chapter delivers the core inference engine: given a set of real-world facts and a set of declared conditions, it determines what is currently true and what still needs to be done.
+This chapter delivers the rule evaluation engine: given a set of real-world facts and a set of declared conditions, it determines what is currently true and what still needs to be done.
 
 # ch07_plan — Chapter Summary
 
@@ -1043,7 +1043,7 @@ Ontology note:
 ## 3. Summary of Previous Relevant Chapters
 
 - **ch00_py**: `delete_dir`, `set_dir` — idea output directories are wiped and recreated on each run.
-- **ch05_rope**: `default_knot_if_None` — used in `fission_add_ancestor_rope_rows` to parse rope paths and infer missing ancestor plan rows.
+- **ch05_rope**: `default_knot_if_None` — used in `fission_add_ancestor_rope_rows` to parse rope paths and return missing ancestor plan rows.
 - **ch21_brick**: `create_brick_df_from_file`, `save_sheet`, `_sort_dataframe` — bricks are read from and written to Excel via ch21 tooling.
 - **ch22_etl_config**: `get_etl_stage_types_config_dict` — used to determine valid stage type names during idea processing.
 - **ch99_glossary**: `get_keg_elements_sort_order` — column sort order is enforced via the master glossary.
