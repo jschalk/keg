@@ -26,7 +26,7 @@ That is one reason. Another reason would be: people in government, are very, ver
 
 For a U.S. congressman that may mean, suceeding in the next elections in their Oklahoma or Minnesota, at whatever cost necessary. Suceeding at reelection, that is what they are solely concerned about. For a politician in Russia, succeeding in the extremely byzantine court intrigues. That is all they care about and nothing else matters
 
-So, when you put it this way: are you being listened to by the very old people fully focused on maintaining their current position and status, the answer is obviously no.
+So, when you put it this way: are you being listened to by the very old, important people fully focused on maintaining their current position and status, the answer is obviously no.
 
 So who does listen to me then?
 

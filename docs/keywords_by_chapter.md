@@ -39,7 +39,7 @@
 - ch40_article: Article, article, ch40
 - ch41_levinas: God, Infinity, Totality, ch41, home, hose, infinity, invite, murder, power, totality
 - ch42_simon: American, Home, Pillar, Water, bearing, ch42, god, grateful, gravity, land, water, welcome
-- ch43_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, ch43, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
+- ch43_kazani: Empire, Faction, Hayek, Hobbit, Kronos, Land, Lord, Loyal, Republic, Ride, Shill, Soil, Welcome, angel, ch43, cow, empire, faction, hive, honor, impression, invitation, knee, kronosmax, ladder, lord, losing, loyal, oil, pay, prestige, republic, rival, shill, soil, trash, trooper, winner, winning
 - ch44_pop_phil: ch44
 - ch45_schalk0: Kegology, Monopoly, Rise, Shot, Winning, Winter, ch45, climb, discipline, drag, heart, jump, kegology, pump, revenge, shot, soldier, spring, winter
 - ch46_wheel: Climb, Cribb, Fall, Honor, KegWheel, Lift, Losing, Pay, Prestige, Stable, Tower, Wheel, alien, ch46, cling, cribb, fall, kneeler, lift, linchpin, loser, pillar, stable, tower, valor, wheel, wheelers
