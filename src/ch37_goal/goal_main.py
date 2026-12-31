@@ -1,4 +1,3 @@
-from ch00_py.file_toolbox import open_file
 from ch05_rope.rope import (
     create_rope_from_labels,
     default_knot_if_None,
@@ -74,11 +73,6 @@ def get_labels_from_rope(rope: str, knot: str) -> list:
     return rope[len(knot) : -len(knot)].split(knot)
 
 
-# TODO replace with get_all_rope_labels, create_rope_from_labels
-def get_rope_from_labels(labels: list, knot: str) -> str:
-    return knot + knot.join(labels) + knot
-
-
 @dataclass
 class GoalUnit:
     label: LabelTerm = None
@@ -128,7 +122,7 @@ class GoalUnit:
         if not self.goal_type_is_ordered():
             raise ValueError(f"goal '{self.label}' has subgoals out of goal_type order")
         dirt_dict = {}
-        root_rope = get_rope_from_labels([self.label], self.knot)
+        root_rope = create_rope_from_labels([self.label], self.knot)
         self._add_dirt_goals(dirt_dict, root_rope, None, None, None)
         return dirt_dict
 
@@ -188,7 +182,7 @@ class GoalUnit:
                 else:
                     styled_labels.append(label)
             lines.append(
-                "- " + get_rope_from_labels(list(reversed(styled_labels)), self.knot)
+                "- " + create_rope_from_labels(list(reversed(styled_labels)), self.knot)
             )
         return "\n".join(lines)
 
