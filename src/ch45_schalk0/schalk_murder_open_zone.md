@@ -15,7 +15,9 @@ In this article I will present and argument that will reference death, murder, s
 
 In [Making Ethical Sense of *Useless Suffering* with Levinas](../ch42_simon/simon_ethical_sense_suffering.md) explains how Levinas defines *murder* as the act of looking away from the suffering Face. The Face of the suffering calls upon you to give everything, anything. 
 
-TODO add photo of a pedlar
+<div align="center"><img src="../ch45_schalk0/images/pedlar_grabowski_andrzej.webp" alt="Pedlar. Creator: Grabowski, Andrzej (1833-1886) Source: www.lookandlearn.com" width="50%"></div>
+
+*Pedlar. Creator: Grabowski, Andrzej (1833-1886) Source: www.lookandlearn.com*
 
 However often giving everything feels impossible and. Levinas did not give all his pocessions to the poor. For Levinas that means that he turned away from any beggars he saw in the streets and murdered them. 
 
