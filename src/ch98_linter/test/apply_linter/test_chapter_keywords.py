@@ -75,22 +75,22 @@ def test_Chapters_CheckStringMetricsFromEveryFile():
         "_is_aux_knot_inclusion_correct",
         "_is_iux_knot_inclusion_correct",
         "del_label",
-        "get_inx_value",  # used in Tash/Jargon
-        "_is_inx_knot_inclusion_correct",  # used in Tash/Jargon
-        "_is_otx_knot_inclusion_correct",  # used in Tash/Jargon
+        "get_inx_value",  # used in Tash/Deduce
+        "_is_inx_knot_inclusion_correct",  # used in Tash/Deduce
+        "_is_otx_knot_inclusion_correct",  # used in Tash/Deduce
         "_check_core_attrs_match",
         "unknown_str_in_otx2inx",  # RopeMap replaces the inherited MapCore implementation
-        "del_otx2inx",  # used in Tash/Jargon
+        "del_otx2inx",  # used in Tash/Deduce
         "find_replace_rope",  # used by ReasonUnit, CaseUnit, FactUnit classes
         "get_obj_key",
         "is_valid",
         "main",
-        "otx_exists",  # used in Tash/Jargon
-        "otx2inx_exists",  # used in Tash/Jargon
-        "reveal_inx",  # used in Tash/Jargon
+        "otx_exists",  # used in Tash/Deduce
+        "otx2inx_exists",  # used in Tash/Deduce
+        "reveal_inx",  # used in Tash/Deduce
         "set_all_otx2inx",  # RopeMap replaces the inherited MapCore implementation
         "set_knot",
-        "set_otx2inx",  # used in Tash/Jargon
+        "set_otx2inx",  # used in Tash/Deduce
         "to_dict",  # used to return class custom dictionary, usually for json file storage
         # "_run",  # exists in etl app and used in pip install tests
         '_state_path',  # exists in etl app and must be recreated in tests

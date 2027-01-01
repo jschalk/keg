@@ -27,7 +27,7 @@ from copy import copy as copy_copy
 from dataclasses import dataclass
 
 
-class SetLabelError(Exception):
+class SetYapLabelError(Exception):
     pass
 
 
@@ -322,10 +322,10 @@ class RopeYap:
     def set_label(self, iux_label: LabelTerm, aux_label: LabelTerm):
         if self.iux_knot in iux_label:
             exception_str = f"label cannot have iux_label '{iux_label}'. It must be not have knot {self.iux_knot}."
-            raise SetLabelError(exception_str)
+            raise SetYapLabelError(exception_str)
         if self.aux_knot in aux_label:
             exception_str = f"label cannot have aux_label '{aux_label}'. It must be not have knot {self.aux_knot}."
-            raise SetLabelError(exception_str)
+            raise SetYapLabelError(exception_str)
 
         self.labelyap.set_iux2aux(iux_label, aux_label)
         self._set_new_label_to_iux_aux(iux_label, aux_label)

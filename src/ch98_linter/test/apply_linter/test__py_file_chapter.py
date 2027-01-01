@@ -1,10 +1,13 @@
 from ast import (
+    ClassDef,
     Import as ast_Import,
     ImportFrom as ast_ImportFrom,
     Module as ast_Module,
     parse as ast_parse,
     walk as ast_walk,
 )
+from ch00_py.file_toolbox import create_path, get_dir_filenames
+from ch01_keyword.chapter_desc_main import get_chapter_descs
 from ch98_linter.style import (
     BANNED_IMPORTS,
     find_incorrect_imports,
@@ -224,3 +227,28 @@ from pathlib import Path
     result = no_banned_imports_exist(ast_tree)
     # THEN
     assert result is True
+
+
+def test_Chapters_ClassNamesAreUnique():
+    # ESTABLISH
+    class_locations = {}
+
+    # WHEN
+    for chapter_dir in get_chapter_descs().values():
+        filenames_set = get_dir_filenames(chapter_dir, include_extensions={"py"})
+        for filenames in filenames_set:
+            file_dir = create_path(chapter_dir, filenames[0])
+            file_path = create_path(file_dir, filenames[1])
+            for node in ast_walk(get_file_ast_tree(file_path)):
+                if isinstance(node, ClassDef):
+                    location = f"{file_path}:{node.lineno}"
+                    class_locations.setdefault(node.name, []).append(location)
+
+    # THEN
+    duplicate_classes = {
+        class_name: sorted(locations)
+        for class_name, locations in class_locations.items()
+        if len(locations) > 1
+    }
+    duplicate_classes.pop("_Stub")
+    assert not duplicate_classes, f"{duplicate_classes=}"

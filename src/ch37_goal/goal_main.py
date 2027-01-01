@@ -1,4 +1,3 @@
-from ch00_py.file_toolbox import open_file
 from ch05_rope.rope import (
     create_rope_from_labels,
     default_knot_if_None,
@@ -65,20 +64,6 @@ def get_goal_order_violations(goals_dict: dict) -> list[list[str]]:
     return violations
 
 
-# TODO replace with get_all_rope_labels, create_rope_from_labels
-def get_labels_from_rope(rope: str, knot: str) -> list:
-    if not (rope.startswith(knot) and rope.endswith(knot)) or len(rope) <= 2 * len(
-        knot
-    ):
-        raise ValueError(f"rope '{rope}' must have knot on both ends '{knot}'")
-    return rope[len(knot) : -len(knot)].split(knot)
-
-
-# TODO replace with get_all_rope_labels, create_rope_from_labels
-def get_rope_from_labels(labels: list, knot: str) -> str:
-    return knot + knot.join(labels) + knot
-
-
 @dataclass
 class GoalUnit:
     label: LabelTerm = None
@@ -89,7 +74,7 @@ class GoalUnit:
     subgoals: dict = None
 
     def set_goal(self, goal_rope: str, goal_type: str, goal_weight: float = None):
-        labels = get_labels_from_rope(goal_rope, self.knot)
+        labels = get_all_rope_labels(goal_rope, self.knot)
         if labels[0] != self.label or len(labels) < 2:
             raise ValueError(f"goal_rope '{goal_rope}' is not under '{self.label}'")
         parent_unit = self
@@ -101,7 +86,7 @@ class GoalUnit:
         )
 
     def del_goal(self, goal_rope: str):
-        labels = get_labels_from_rope(goal_rope, self.knot)
+        labels = get_all_rope_labels(goal_rope, self.knot)
         if labels[0] != self.label or len(labels) < 2:
             raise ValueError(f"goal_rope '{goal_rope}' is not under '{self.label}'")
         parent_unit = self
@@ -128,7 +113,7 @@ class GoalUnit:
         if not self.goal_type_is_ordered():
             raise ValueError(f"goal '{self.label}' has subgoals out of goal_type order")
         dirt_dict = {}
-        root_rope = get_rope_from_labels([self.label], self.knot)
+        root_rope = create_rope_from_labels([self.label], self.knot)
         self._add_dirt_goals(dirt_dict, root_rope, None, None, None)
         return dirt_dict
 
@@ -172,15 +157,15 @@ class GoalUnit:
             big_count = 0
             if dirt_info["biggoal_rope"] is not None:
                 big_count = len(
-                    get_labels_from_rope(dirt_info["biggoal_rope"], self.knot)
+                    get_all_rope_labels(dirt_info["biggoal_rope"], self.knot)
                 )
             emotion_count = 0
             if dirt_info["emotion_rope"] is not None:
                 emotion_count = len(
-                    get_labels_from_rope(dirt_info["emotion_rope"], self.knot)
+                    get_all_rope_labels(dirt_info["emotion_rope"], self.knot)
                 )
             styled_labels = []
-            for index, label in enumerate(get_labels_from_rope(dirt_rope, self.knot)):
+            for index, label in enumerate(get_all_rope_labels(dirt_rope, self.knot)):
                 if index < big_count:
                     styled_labels.append(f"**{label}**")
                 elif index < emotion_count:
@@ -188,7 +173,7 @@ class GoalUnit:
                 else:
                     styled_labels.append(label)
             lines.append(
-                "- " + get_rope_from_labels(list(reversed(styled_labels)), self.knot)
+                "- " + create_rope_from_labels(list(reversed(styled_labels)), self.knot)
             )
         return "\n".join(lines)
 
@@ -235,7 +220,7 @@ def get_goalunit_from_csv(file_path: str) -> GoalUnit:
     with open(file_path, newline="", encoding="utf-8") as csv_file:
         rows = [_get_clean_row(row) for row in DictReader(csv_file)]
     for row in rows:
-        row["labels"] = get_labels_from_rope(row["goal_rope"], row["knot"])
+        row["labels"] = get_all_rope_labels(row["goal_rope"], row["knot"])
     goal_ropes = [row["goal_rope"] for row in rows]
     if len(goal_ropes) != len(set(goal_ropes)):
         raise ValueError("csv contains duplicate goal_rope values")

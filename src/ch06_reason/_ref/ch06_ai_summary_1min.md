@@ -48,4 +48,4 @@ A helper dataclass that handles the complex modular arithmetic for cyclic range 
 **`ReasonUnit` / `ReasonHeir`**
 A `ReasonUnit` groups one or more `CaseUnit`s under a shared `reason_context` rope. It can also carry `active_requisite` — a boolean that, if set, requires the *parent node's active state* to match before this reason counts. `ReasonHeir.set_reason_active(factheirs)` evaluates all cases against the current fact set and sets `reason_active = True` if any case passes (or if `active_requisite` is satisfied). It also computes `reason_task` to indicate whether the node is not yet fully complete within the fact's range.
 
-This chapter delivers the core inference engine: given a set of real-world facts and a set of declared conditions, it determines what is currently true and what still needs to be done.
+This chapter delivers the rule evaluation engine: given a set of real-world facts and a set of declared conditions, it determines what is currently true and what still needs to be done.

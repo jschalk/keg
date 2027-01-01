@@ -12,15 +12,15 @@ from ch24_etl_brick.etl_brick_main import (
     etl_sparks_b_agg_table_to_sparks_b_vld_table,
 )
 from ch25_sound.sound import (
-    etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables,
+    etl_deduce_sound_agg_tables_to_deduce_sound_vld_tables,
     etl_sound_agg_tables_to_sound_vld_tables,
     etl_sound_raw_tables_to_sound_agg_tables,
     etl_sound_vld_tables_to_heard_raw_tables,
 )
 from ch26_heard.heard import (
     etl_heard_agg_tables_to_heard_vld_tables,
-    etl_heard_raw_tables_to_heard_agg_tables,
     etl_heard_raw_tables_to_gold_moment_ote1_agg,
+    etl_heard_raw_tables_to_heard_agg_tables,
     etl_heard_vld_tables_to_mind_moment_jsons,
     etl_heard_vld_to_gold_spark_person_csvs,
     etl_moment_ote1_agg_table_to_moment_ote1_agg_csvs,
@@ -78,7 +78,7 @@ def brick_sheets_to_gold_with_cursor(
     etl_brick_vld_tables_to_sound_raw_tables(cursor)
     # sound raw to heard raw, filter through translates
     etl_sound_raw_tables_to_sound_agg_tables(cursor)
-    etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables(cursor)
+    etl_deduce_sound_agg_tables_to_deduce_sound_vld_tables(cursor)
     etl_sound_agg_tables_to_sound_vld_tables(cursor)
     etl_sound_vld_tables_to_heard_raw_tables(cursor)
     # heard raw stage to sparkized stage: moment/person jsons files

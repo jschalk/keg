@@ -1,9 +1,9 @@
 from ch09_person_atom.atom_config import get_person_dimens
 from ch15_moment.moment_config import get_moment_dimens
 from ch16_tash.tash_config import get_tash_dimens
-from ch18_jargon.jargon_config import (
-    get_jargon_dimens,
-    set_jargonable_otx_inx_args,
+from ch18_deduce.deduce_config import (
+    get_deduce_dimens,
+    set_deduceable_otx_inx_args,
 )
 from ch20_db_tool.db_toolbox import (
     create_insert_into_clause_str as get_insert_sql,
@@ -22,10 +22,10 @@ from ch22_etl_config.etl_config import (
     get_etl_stage_types_config_dict,
 )
 from ch22_etl_config.etl_sqlstr import (
-    create_insert_into_jargon_core_raw_sqlstr,
-    create_insert_jargon_core_agg_into_vld_sqlstr,
-    create_insert_jargon_sound_vld_table_sqlstr,
-    create_insert_missing_spark_face_into_jargon_core_vld_sqlstr,
+    create_insert_deduce_core_agg_into_vld_sqlstr,
+    create_insert_deduce_sound_vld_table_sqlstr,
+    create_insert_into_deduce_core_raw_sqlstr,
+    create_insert_missing_spark_face_into_deduce_core_vld_sqlstr,
     create_prime_db_table,
     create_prime_tablename as prime_tbl,
     create_sound_agg_insert_sqlstrs,
@@ -70,10 +70,10 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj_HasAllsqlstrs():
                 expected_sql_refs,
                 expected_sqlstrs_dict,
             )
-    for jrncore_stage_type in {kw.s_raw, "s_agg", kw.s_vld}:
+    for ddccore_stage_type in {kw.s_raw, "s_agg", kw.s_vld}:
         add_dimen_to_agg_variables(
-            x_dimen="jargon_core",
-            stage_type=jrncore_stage_type,
+            x_dimen="deduce_core",
+            stage_type=ddccore_stage_type,
             x_put_del=None,
             expected_tablenames=expected_tablenames,
             expected_var_refs=expected_var_refs,
@@ -139,22 +139,22 @@ def test_get_prime_create_table_sqlstrs_ReturnsObj_HasAllKeys():
 
     # THEN
     assert create_table_sqlstrs
-    jargon_dimens_count = len(get_jargon_dimens()) * 3
+    deduce_dimens_count = len(get_deduce_dimens()) * 3
     tash_dimens_count = len(get_tash_dimens()) * 5
     moment_dimens_count = len(get_moment_dimens()) * 6
     person_dimens_count = len(get_person_dimens()) * 12
-    print(f"{jargon_dimens_count=}")
+    print(f"{deduce_dimens_count=}")
     print(f"{tash_dimens_count=}")
     print(f"{moment_dimens_count=}")
     print(f"{person_dimens_count=}")
     all_dimens_count = (
-        jargon_dimens_count
+        deduce_dimens_count
         + tash_dimens_count
         + moment_dimens_count
         + person_dimens_count
     )
-    jargon_core_count = 3
-    all_dimens_count += jargon_core_count
+    deduce_core_count = 3
+    all_dimens_count += deduce_core_count
     assert len(create_table_sqlstrs) == all_dimens_count
 
 
@@ -207,13 +207,13 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     prnfact_del_s_vld_table = prime_tbl(kw.prnfact, kw.s_vld, del_str)
     momentunit_s_agg_table = prime_tbl(kw.momentunit, "s_agg")
     momentunit_s_vld_table = prime_tbl(kw.momentunit, kw.s_vld)
-    jrntitl_s_agg_table = prime_tbl(kw.jrntitl, "s_agg")
+    ddctitl_s_agg_table = prime_tbl(kw.ddctitl, "s_agg")
     mmthour_h_vld_table = prime_tbl(kw.mmthour, kw.h_vld)
     tshtime_s_raw_table = prime_tbl(kw.tshtime, kw.s_raw)
-    jrntitl_s_raw_table = prime_tbl(kw.jrntitl, kw.s_raw)
-    jrncore_s_raw_table = prime_tbl(kw.jrncore, kw.s_raw)
-    jrncore_s_agg_table = prime_tbl(kw.jrncore, "s_agg")
-    jrncore_s_vld_table = prime_tbl(kw.jrncore, kw.s_vld)
+    ddctitl_s_raw_table = prime_tbl(kw.ddctitl, kw.s_raw)
+    ddccore_s_raw_table = prime_tbl(kw.ddccore, kw.s_raw)
+    ddccore_s_agg_table = prime_tbl(kw.ddccore, "s_agg")
+    ddccore_s_vld_table = prime_tbl(kw.ddccore, kw.s_vld)
 
     assert not db_table_exists(cursor0, prnunit_put_s_agg_table)
     assert not db_table_exists(cursor0, prncont_put_s_agg_table)
@@ -222,13 +222,13 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     assert not db_table_exists(cursor0, prnfact_del_s_vld_table)
     assert not db_table_exists(cursor0, momentunit_s_agg_table)
     assert not db_table_exists(cursor0, momentunit_s_vld_table)
-    assert not db_table_exists(cursor0, jrntitl_s_agg_table)
+    assert not db_table_exists(cursor0, ddctitl_s_agg_table)
     assert not db_table_exists(cursor0, mmthour_h_vld_table)
     assert not db_table_exists(cursor0, tshtime_s_raw_table)
-    assert not db_table_exists(cursor0, jrntitl_s_raw_table)
-    assert not db_table_exists(cursor0, jrncore_s_raw_table)
-    assert not db_table_exists(cursor0, jrncore_s_agg_table)
-    assert not db_table_exists(cursor0, jrncore_s_vld_table)
+    assert not db_table_exists(cursor0, ddctitl_s_raw_table)
+    assert not db_table_exists(cursor0, ddccore_s_raw_table)
+    assert not db_table_exists(cursor0, ddccore_s_agg_table)
+    assert not db_table_exists(cursor0, ddccore_s_vld_table)
 
     # WHEN
     create_sound_and_heard_tables(cursor0)
@@ -247,13 +247,13 @@ def test_create_sound_and_heard_tables_CreatesMomentRawTables(cursor0: Cursor):
     assert db_table_exists(cursor0, prnfact_del_s_vld_table)
     assert db_table_exists(cursor0, momentunit_s_agg_table)
     assert db_table_exists(cursor0, momentunit_s_vld_table)
-    assert db_table_exists(cursor0, jrntitl_s_agg_table)
+    assert db_table_exists(cursor0, ddctitl_s_agg_table)
     assert db_table_exists(cursor0, mmthour_h_vld_table)
     assert db_table_exists(cursor0, tshtime_s_raw_table)
-    assert db_table_exists(cursor0, jrntitl_s_raw_table)
-    assert db_table_exists(cursor0, jrncore_s_raw_table)
-    assert db_table_exists(cursor0, jrncore_s_agg_table)
-    assert db_table_exists(cursor0, jrncore_s_vld_table)
+    assert db_table_exists(cursor0, ddctitl_s_raw_table)
+    assert db_table_exists(cursor0, ddccore_s_raw_table)
+    assert db_table_exists(cursor0, ddccore_s_agg_table)
+    assert db_table_exists(cursor0, ddccore_s_vld_table)
     assert len(get_db_tables(cursor0)) == 187
 
 
@@ -279,7 +279,7 @@ def test_create_sound_raw_update_inconsist_error_message_sqlstr_ReturnsObj_Scena
     cursor0: Cursor,
 ):
     # ESTABLISH
-    dimen = kw.jargon_title
+    dimen = kw.deduce_title
     create_sound_and_heard_tables(cursor0)
 
     # WHEN
@@ -304,19 +304,19 @@ def test_create_sound_raw_update_inconsist_error_message_sqlstr_ReturnsObj_Scena
 
     static_example_sqlstr = """WITH inconsistency_rows AS (
 SELECT spark_num, spark_face, otx_title
-FROM jargon_title_s_raw
+FROM deduce_title_s_raw
 GROUP BY spark_num, spark_face, otx_title
 HAVING MIN(inx_title) != MAX(inx_title)
     OR MIN(otx_knot) != MAX(otx_knot)
     OR MIN(inx_knot) != MAX(inx_knot)
     OR MIN(unknown_str) != MAX(unknown_str)
 )
-UPDATE jargon_title_s_raw
+UPDATE deduce_title_s_raw
 SET error_message = 'Inconsistent data'
 FROM inconsistency_rows
-WHERE inconsistency_rows.spark_num = jargon_title_s_raw.spark_num
-    AND inconsistency_rows.spark_face = jargon_title_s_raw.spark_face
-    AND inconsistency_rows.otx_title = jargon_title_s_raw.otx_title
+WHERE inconsistency_rows.spark_num = deduce_title_s_raw.spark_num
+    AND inconsistency_rows.spark_face = deduce_title_s_raw.spark_face
+    AND inconsistency_rows.otx_title = deduce_title_s_raw.otx_title
 ;
 """
     print(update_sqlstr)
@@ -478,7 +478,7 @@ def test_create_sound_agg_insert_sqlstrs_ReturnsObj_Scenario0_Translatedimen(
     cursor0: Cursor,
 ):
     # ESTABLISH
-    dimen = kw.jargon_title
+    dimen = kw.deduce_title
     create_sound_and_heard_tables(cursor0)
 
     # WHEN
@@ -501,9 +501,9 @@ def test_create_sound_agg_insert_sqlstrs_ReturnsObj_Scenario0_Translatedimen(
     # print(expected_insert_sqlstr)
     assert update_sqlstrs[0] == expected_insert_sqlstr
 
-    static_example_sqlstr = """INSERT INTO jargon_title_s_agg (spark_num, spark_face, otx_title, inx_title, otx_knot, inx_knot, unknown_str)
+    static_example_sqlstr = """INSERT INTO deduce_title_s_agg (spark_num, spark_face, otx_title, inx_title, otx_knot, inx_knot, unknown_str)
 SELECT spark_num, spark_face, otx_title, MAX(inx_title), MAX(otx_knot), MAX(inx_knot), MAX(unknown_str)
-FROM jargon_title_s_raw
+FROM deduce_title_s_raw
 WHERE error_message IS NULL
 GROUP BY spark_num, spark_face, otx_title
 ;
@@ -659,74 +659,74 @@ GROUP BY spark_num, spark_face, person_name, plan_rope, awardee_title_ERASE
     assert update_sqlstrs[1] == static_example_del_sqlstr
 
 
-def test_create_insert_into_jargon_core_raw_sqlstr_ReturnsObj():
+def test_create_insert_into_deduce_core_raw_sqlstr_ReturnsObj():
     # ESTABLISH
-    dimen = kw.jargon_rope
+    dimen = kw.deduce_rope
     # WHEN
-    rope_sqlstr = create_insert_into_jargon_core_raw_sqlstr(dimen)
+    rope_sqlstr = create_insert_into_deduce_core_raw_sqlstr(dimen)
 
     # THEN
-    jargon_s_agg_tablename = prime_tbl(dimen, "s_agg")
-    jargon_core_s_raw_tablename = prime_tbl("JRNCORE", kw.s_raw)
-    expected_sqlstr = f"""INSERT INTO {jargon_core_s_raw_tablename} (source_dimen, spark_face, otx_knot, inx_knot, unknown_str)
-SELECT '{jargon_s_agg_tablename}', spark_face, otx_knot, inx_knot, unknown_str
-FROM {jargon_s_agg_tablename}
+    deduce_s_agg_tablename = prime_tbl(dimen, "s_agg")
+    deduce_core_s_raw_tablename = prime_tbl("DDCCORE", kw.s_raw)
+    expected_sqlstr = f"""INSERT INTO {deduce_core_s_raw_tablename} (source_dimen, spark_face, otx_knot, inx_knot, unknown_str)
+SELECT '{deduce_s_agg_tablename}', spark_face, otx_knot, inx_knot, unknown_str
+FROM {deduce_s_agg_tablename}
 GROUP BY spark_face, otx_knot, inx_knot, unknown_str
 ;
 """
     assert rope_sqlstr == expected_sqlstr
 
 
-def test_create_insert_jargon_core_agg_into_vld_sqlstr_ReturnsObj():
+def test_create_insert_deduce_core_agg_into_vld_sqlstr_ReturnsObj():
     # ESTABLISH
     default_knot = "|"
     default_unknown_str = "unknown2"
 
     # WHEN
-    insert_sqlstr = create_insert_jargon_core_agg_into_vld_sqlstr(
+    insert_sqlstr = create_insert_deduce_core_agg_into_vld_sqlstr(
         default_knot, default_unknown_str
     )
 
     # THEN
-    jrncore_dimen = "JRNCORE"
-    jargon_core_s_agg_tablename = prime_tbl(jrncore_dimen, "s_agg")
-    jargon_core_s_vld_tablename = prime_tbl(jrncore_dimen, kw.s_vld)
-    expected_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
+    ddccore_dimen = "DDCCORE"
+    deduce_core_s_agg_tablename = prime_tbl(ddccore_dimen, "s_agg")
+    deduce_core_s_vld_tablename = prime_tbl(ddccore_dimen, kw.s_vld)
+    expected_sqlstr = f"""INSERT INTO {deduce_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT
   spark_face
 , IFNULL(otx_knot, '{default_knot}')
 , IFNULL(inx_knot, '{default_knot}')
 , IFNULL(unknown_str, '{default_unknown_str}')
-FROM {jargon_core_s_agg_tablename}
+FROM {deduce_core_s_agg_tablename}
 ;
 """
     print(expected_sqlstr)
     assert insert_sqlstr == expected_sqlstr
 
 
-def test_create_insert_missing_spark_face_into_jargon_core_vld_sqlstr_ReturnsObj():
+def test_create_insert_missing_spark_face_into_deduce_core_vld_sqlstr_ReturnsObj():
     # ESTABLISH
     default_knot = "|"
     default_unknown_str = "unknown2"
     prncont_s_agg_tablename = prime_tbl(kw.person_contactunit, "s_agg")
 
     # WHEN
-    insert_sqlstr = create_insert_missing_spark_face_into_jargon_core_vld_sqlstr(
+    insert_sqlstr = create_insert_missing_spark_face_into_deduce_core_vld_sqlstr(
         default_knot, default_unknown_str, prncont_s_agg_tablename
     )
 
     # THEN
-    jrncore_dimen = "JRNCORE"
-    jargon_core_s_vld_tablename = prime_tbl(jrncore_dimen, kw.s_vld)
-    expected_sqlstr = f"""INSERT INTO {jargon_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
+    ddccore_dimen = "DDCCORE"
+    deduce_core_s_vld_tablename = prime_tbl(ddccore_dimen, kw.s_vld)
+    expected_sqlstr = f"""INSERT INTO {deduce_core_s_vld_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT
   {prncont_s_agg_tablename}.spark_face
 , '{default_knot}'
 , '{default_knot}'
 , '{default_unknown_str}'
 FROM {prncont_s_agg_tablename} 
-LEFT JOIN jargon_core_s_vld ON jargon_core_s_vld.spark_face = {prncont_s_agg_tablename}.spark_face
-WHERE jargon_core_s_vld.spark_face IS NULL
+LEFT JOIN deduce_core_s_vld ON deduce_core_s_vld.spark_face = {prncont_s_agg_tablename}.spark_face
+WHERE deduce_core_s_vld.spark_face IS NULL
 GROUP BY {prncont_s_agg_tablename}.spark_face
 ;
 """
@@ -734,19 +734,19 @@ GROUP BY {prncont_s_agg_tablename}.spark_face
     assert insert_sqlstr == expected_sqlstr
 
 
-def test_create_insert_jargon_sound_vld_table_sqlstr_ReturnsObj_jargon_rope():
+def test_create_insert_deduce_sound_vld_table_sqlstr_ReturnsObj_deduce_rope():
     # ESTABLISH
-    dimen = kw.jargon_rope
+    dimen = kw.deduce_rope
     # WHEN
-    rope_sqlstr = create_insert_jargon_sound_vld_table_sqlstr(dimen)
+    rope_sqlstr = create_insert_deduce_sound_vld_table_sqlstr(dimen)
 
     # THEN
-    jargon_dimen_s_agg_tablename = prime_tbl(dimen, "s_agg")
-    jargon_dimen_s_vld_tablename = prime_tbl(dimen, kw.s_vld)
+    deduce_dimen_s_agg_tablename = prime_tbl(dimen, "s_agg")
+    deduce_dimen_s_vld_tablename = prime_tbl(dimen, kw.s_vld)
     expected_rope_sqlstr = f"""
-INSERT INTO {jargon_dimen_s_vld_tablename} (spark_num, spark_face, otx_rope, inx_rope)
+INSERT INTO {deduce_dimen_s_vld_tablename} (spark_num, spark_face, otx_rope, inx_rope)
 SELECT spark_num, spark_face, MAX(otx_rope), MAX(inx_rope)
-FROM {jargon_dimen_s_agg_tablename}
+FROM {deduce_dimen_s_agg_tablename}
 WHERE error_message IS NULL
 GROUP BY spark_num, spark_face
 ;
@@ -755,19 +755,19 @@ GROUP BY spark_num, spark_face
     assert rope_sqlstr == expected_rope_sqlstr
 
 
-def test_create_insert_jargon_sound_vld_table_sqlstr_ReturnsObj_jargon_label():
+def test_create_insert_deduce_sound_vld_table_sqlstr_ReturnsObj_deduce_label():
     # ESTABLISH
-    dimen = kw.jargon_label
+    dimen = kw.deduce_label
     # WHEN
-    label_sqlstr = create_insert_jargon_sound_vld_table_sqlstr(dimen)
+    label_sqlstr = create_insert_deduce_sound_vld_table_sqlstr(dimen)
 
     # THEN
-    jargon_label_s_agg_tablename = prime_tbl(dimen, "s_agg")
-    jargon_label_s_vld_tablename = prime_tbl(dimen, kw.s_vld)
+    deduce_label_s_agg_tablename = prime_tbl(dimen, "s_agg")
+    deduce_label_s_vld_tablename = prime_tbl(dimen, kw.s_vld)
     expected_label_sqlstr = f"""
-INSERT INTO {jargon_label_s_vld_tablename} (spark_num, spark_face, otx_label, inx_label)
+INSERT INTO {deduce_label_s_vld_tablename} (spark_num, spark_face, otx_label, inx_label)
 SELECT spark_num, spark_face, MAX(otx_label), MAX(inx_label)
-FROM {jargon_label_s_agg_tablename}
+FROM {deduce_label_s_agg_tablename}
 WHERE error_message IS NULL
 GROUP BY spark_num, spark_face
 ;
@@ -892,10 +892,10 @@ def test_get_insert_into_heard_raw_sqlstrs_ReturnsObj_PersonDimens(cursor0: Curs
         # s_del_cols = set(s_del_cols).remove(kw.error_message)
         put_h_raw_cols = set(get_table_columns(cursor0, put_h_raw_tablename))
         del_h_raw_cols = set(get_table_columns(cursor0, del_h_raw_tablename))
-        put_h_cols = set_jargonable_otx_inx_args(put_h_raw_cols)
-        h_del_cols = set_jargonable_otx_inx_args(del_h_raw_cols)
-        put_h_cols.remove(kw.jargon_spark_num)
-        h_del_cols.remove(kw.jargon_spark_num)
+        put_h_cols = set_deduceable_otx_inx_args(put_h_raw_cols)
+        h_del_cols = set_deduceable_otx_inx_args(del_h_raw_cols)
+        put_h_cols.remove(kw.deduce_spark_num)
+        h_del_cols.remove(kw.deduce_spark_num)
         put_h_cols = {col for col in put_h_cols if col[-3:] != "inx"}
         h_del_cols = {col for col in h_del_cols if col[-3:] != "inx"}
         put_h_raw_tbl = put_h_raw_tablename
@@ -944,7 +944,7 @@ def test_get_insert_into_heard_raw_sqlstrs_ReturnsObj_Moment_Tash_Dimens(
         s_cols = set(get_table_columns(cursor0, s_vld_tablename))
         h_raw_cols = get_table_columns(cursor0, h_raw_tablename)
         h_raw_cols.remove(kw.error_message)
-        v_cols = set_jargonable_otx_inx_args(h_raw_cols)
+        v_cols = set_deduceable_otx_inx_args(h_raw_cols)
         v_cols = {col for col in v_cols if col[-3:] != "inx"}
         h_raw_tbl = h_raw_tablename
         s_vld_tbl = s_vld_tablename

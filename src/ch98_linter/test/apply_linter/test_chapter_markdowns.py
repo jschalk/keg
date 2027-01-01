@@ -58,6 +58,18 @@ def get_all_images_with_metadata(src_dir: Path) -> list[str]:
     return failures
 
 
+def test_images_HaveNoMetadata_AllImagesInSrc(rebuild_docs):
+    # ESTABLISH
+    src_dir = Path(__file__).resolve().parents[3]
+    # WHEN
+    failures = get_all_images_with_metadata(src_dir)
+    # THEN
+    if failures and rebuild_docs:
+        rebuild_images_to_standards(failures)
+    assertion_failure_str = "Images containing metadata were found:\n"
+    assert not failures, assertion_failure_str + "\n".join(failures)
+
+
 @pytest_mark.skip_on_linux
 def test_MarkdownImageLinksFilesExist() -> None:
     # ESTABLISH
@@ -82,18 +94,6 @@ FORBIDDEN_MARKERS = {
     b"iTXt",
     b"zTXt",
 }
-
-
-def test_images_HaveNoMetadata_AllImagesInSrc(rebuild_docs):
-    # ESTABLISH
-    src_dir = Path(__file__).resolve().parents[3]
-    # WHEN
-    failures = get_all_images_with_metadata(src_dir)
-    # THEN
-    if failures and rebuild_docs:
-        rebuild_images_to_standards(failures)
-    assertion_failure_str = "Images containing metadata were found:\n"
-    assert not failures, assertion_failure_str + "\n".join(failures)
 
 
 def get_markdown_footnote_failures(src_dir: Path) -> list[str]:

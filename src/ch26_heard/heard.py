@@ -7,9 +7,9 @@ from ch10_person_lesson._ref.ch10_path import (
 )
 from ch10_person_lesson.lasso import LassoUnit, lassounit_shop
 from ch12_bud.bud_main import MomentRope
-from ch18_jargon.jargon_config import (
-    get_jargon_args_obj_types,
-    jargonable_obj_types,
+from ch18_deduce.deduce_config import (
+    deduceable_obj_types,
+    get_deduce_args_obj_types,
 )
 from ch20_db_tool.db_toolbox import (
     delete_all_duplicate_rows,
@@ -35,13 +35,13 @@ from sqlite3 import Connection as sqlite3_Connection, Cursor as sqlite3_Cursor
 
 
 def set_all_heard_raw_inx_columns(cursor: sqlite3_Cursor):
-    jargon_args = get_jargon_args_obj_types()
+    deduce_args = get_deduce_args_obj_types()
     for heard_raw_tablename, otx_columnname in get_all_heard_raw_otx_columns(cursor):
         columnname_without_otx = otx_columnname[:-4]
         x_arg = copy_copy(columnname_without_otx)
         if x_arg[-5:] == "ERASE":
             x_arg = x_arg[:-6]
-        arg_obj_type = jargon_args.get(x_arg)
+        arg_obj_type = deduce_args.get(x_arg)
         set_heard_raw_inx_column(
             cursor, heard_raw_tablename, columnname_without_otx, arg_obj_type
         )
@@ -64,18 +64,18 @@ def set_heard_raw_inx_column(
     column_without_otx: str,
     arg_obj_type: str,
 ):
-    if arg_obj_type in jargonable_obj_types():
-        jargon_type_abbv = None
+    if arg_obj_type in deduceable_obj_types():
+        deduce_type_abbv = None
         if arg_obj_type == "NameTerm":
-            jargon_type_abbv = "name"
+            deduce_type_abbv = "name"
         elif arg_obj_type == "TitleTerm":
-            jargon_type_abbv = "title"
+            deduce_type_abbv = "title"
         elif arg_obj_type == "LabelTerm":
-            jargon_type_abbv = "label"
+            deduce_type_abbv = "label"
         elif arg_obj_type == "RopeTerm":
-            jargon_type_abbv = "rope"
+            deduce_type_abbv = "rope"
         update_calc_inx_sqlstr = create_update_heard_raw_existing_inx_col_sqlstr(
-            jargon_type_abbv, heard_raw_tablename, column_without_otx
+            deduce_type_abbv, heard_raw_tablename, column_without_otx
         )
         cursor.execute(update_calc_inx_sqlstr)
     update_empty_inx_sqlstr = create_update_heard_raw_empty_inx_col_sqlstr(

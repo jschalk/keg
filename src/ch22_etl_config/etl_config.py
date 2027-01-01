@@ -2,7 +2,7 @@ from ch00_py.dict_toolbox import get_empty_set_if_None, get_from_nested_dict
 from ch00_py.file_toolbox import create_path, open_json
 from ch09_person_atom.atom_config import get_delete_key_name
 from ch16_tash.tash_config import get_context_tashable_args, set_tashable_otx_inx_args
-from ch18_jargon.jargon_config import set_jargonable_otx_inx_args
+from ch18_deduce.deduce_config import set_deduceable_otx_inx_args
 from ch20_db_tool.db_toolbox import get_create_table_sqlstr
 from ch21_brick.brick_config import (
     get_brick_config_dict,
@@ -31,14 +31,14 @@ ALL_DIMEN_ABBV7 = {
     "PRNUNIT",
     "TSHTIME",
     "TSHFUND",
-    "JRNTITL",
-    "JRNNAME",
-    "JRNROPE",
-    "JRNLABE",
-    "JRNCORE",
+    "DDCTITL",
+    "DDCNAME",
+    "DDCROPE",
+    "DDCLABE",
+    "DDCCORE",
 }
 ALL_DIMEN_ABBV2 = {
-    "MP",
+    "MC",
     "MB",
     "MH",
     "MM",
@@ -57,11 +57,11 @@ ALL_DIMEN_ABBV2 = {
     "PU",
     "TT",
     "TF",
-    "JT",
-    "JN",
-    "JR",
-    "JL",
-    "JC",
+    "DT",
+    "DN",
+    "DR",
+    "DL",
+    "DC",
 }
 
 
@@ -86,11 +86,11 @@ def get_dimen_to_abbv7_dict() -> dict[str, str]:
         "personunit": "PRNUNIT",
         "tash_timenum": "TSHTIME",
         "tash_fundnum": "TSHFUND",
-        "jargon_title": "JRNTITL",
-        "jargon_name": "JRNNAME",
-        "jargon_rope": "JRNROPE",
-        "jargon_label": "JRNLABE",
-        "jargon_core": "JRNCORE",
+        "deduce_title": "DDCTITL",
+        "deduce_name": "DDCNAME",
+        "deduce_rope": "DDCROPE",
+        "deduce_label": "DDCLABE",
+        "deduce_core": "DDCCORE",
     }
 
 
@@ -100,7 +100,7 @@ def get_dimen_abbv7(dimen: str) -> str:
 
 def get_dimen_abbv2(dimen: str) -> str:
     return {
-        "moment_ceckbook": "MP",
+        "moment_ceckbook": "MC",
         "moment_budunit": "MB",
         "moment_epoch_hour": "MH",
         "moment_epoch_month": "MM",
@@ -119,11 +119,11 @@ def get_dimen_abbv2(dimen: str) -> str:
         "personunit": "PU",
         "tash_timenum": "TT",
         "tash_fundnum": "TF",
-        "jargon_title": "JT",
-        "jargon_name": "JN",
-        "jargon_rope": "JR",
-        "jargon_label": "JL",
-        "jargon_core": "JC",
+        "deduce_title": "DT",
+        "deduce_name": "DN",
+        "deduce_rope": "DR",
+        "deduce_label": "DL",
+        "deduce_core": "DC",
     }.get(dimen)
 
 
@@ -162,7 +162,7 @@ def etl_stage_types_config_path() -> str:
 
 
 def get_etl_stage_types_config_dict() -> dict:
-    """Config data for etl dimenensions (jargon, moment, person...) including required columns per stage"""
+    """Config data for etl dimenensions (deduce, moment, person...) including required columns per stage"""
     return open_json(etl_stage_types_config_path())
 
 
@@ -181,7 +181,7 @@ def etl_brick_category_config_path() -> str:
 
 
 def etl_brick_category_config_dict() -> dict:
-    """Config data for etl dimenensions (jargon, moment, person...) including required columns per stage"""
+    """Config data for etl dimenensions (deduce, moment, person...) including required columns per stage"""
     return open_json(etl_brick_category_config_path())
 
 
@@ -258,28 +258,28 @@ def get_etl_category_stages_dict() -> dict:
         "tash_s_agg": {"brick_category": "tash", "stage_type": "s_agg"},
         "tash_s_raw": {"brick_category": "tash", "stage_type": "s_raw"},
         "tash_s_vld": {"brick_category": "tash", "stage_type": "s_vld"},
-        "jargon_s_agg": {
-            "brick_category": "jargon",
+        "deduce_s_agg": {
+            "brick_category": "deduce",
             "stage_type": "s_agg",
         },
-        "jargon_s_raw": {
-            "brick_category": "jargon",
+        "deduce_s_raw": {
+            "brick_category": "deduce",
             "stage_type": "s_raw",
         },
-        "jargon_s_vld": {
-            "brick_category": "jargon",
+        "deduce_s_vld": {
+            "brick_category": "deduce",
             "stage_type": "s_vld",
         },
-        "jargon_core_s_agg": {
-            "brick_category": "jargon_core",
+        "deduce_core_s_agg": {
+            "brick_category": "deduce_core",
             "stage_type": "s_agg",
         },
-        "jargon_core_s_raw": {
-            "brick_category": "jargon_core",
+        "deduce_core_s_raw": {
+            "brick_category": "deduce_core",
             "stage_type": "s_raw",
         },
-        "jargon_core_s_vld": {
-            "brick_category": "jargon_core",
+        "deduce_core_s_vld": {
+            "brick_category": "deduce_core",
             "stage_type": "s_vld",
         },
     }
@@ -308,9 +308,9 @@ def remove_staging_columns(columns_set: set) -> set:
 
 
 def get_all_dimen_columns_set(x_dimen: str) -> set[str]:
-    if x_dimen == "jargon_core":
-        jargon_core_dict = etl_brick_category_config_dict().get("jargon_core")
-        return set(jargon_core_dict.get("core_columns"))
+    if x_dimen == "deduce_core":
+        deduce_core_dict = etl_brick_category_config_dict().get("deduce_core")
+        return set(deduce_core_dict.get("core_columns"))
     x_config = get_brick_config_dict().get(x_dimen)
     columns = set(x_config.get("jkeys").keys())
     columns.update(set(x_config.get("jvalues").keys()))
@@ -364,10 +364,10 @@ def get_prime_columns(
     if table_keylist[-1] == "del":
         columns = get_del_dimen_columns_set(x_dimen)
 
-    if x_dimen == "jargon_core":
-        brick_category = "jargon_core"
-    elif x_dimen.find("jargon") == 0:
-        brick_category = "jargon"
+    if x_dimen == "deduce_core":
+        brick_category = "deduce_core"
+    elif x_dimen.find("deduce") == 0:
+        brick_category = "deduce"
     elif x_dimen.find("tash") == 0:
         brick_category = "tash"
     elif x_dimen.find("moment") == 0:
@@ -377,9 +377,9 @@ def get_prime_columns(
     config_keylist = [brick_category, "stages", *table_keylist]
 
     otx_keylist = copy_copy(config_keylist)
-    otx_keylist.append("set_jargonable_otx_inx_args")
+    otx_keylist.append("set_deduceable_otx_inx_args")
     if get_from_nested_dict(etl_brick_category_config, otx_keylist, True):
-        columns = set_jargonable_otx_inx_args(columns)
+        columns = set_deduceable_otx_inx_args(columns)
 
     tashable_keylist = copy_copy(config_keylist)
     tashable_keylist.append("set_tashable_otx_inx_args")

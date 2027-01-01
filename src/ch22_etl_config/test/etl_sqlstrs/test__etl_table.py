@@ -50,7 +50,7 @@ def test_remove_staging_columns_ReturnsObj():
 def test_ALL_DIMEN_ABBV7_has_all_dimens():
     # ESTABLISH
     brick_config_keys = set(get_brick_config_dict().keys())
-    brick_config_keys.add("jargon_core")
+    brick_config_keys.add("deduce_core")
 
     # WHEN / THEN
     assert len(ALL_DIMEN_ABBV7) == len(brick_config_keys)
@@ -64,6 +64,8 @@ def test_get_dimen_abbv7_HasAll_dimens():
         dimen_abbv7 = get_dimen_abbv7(brick_dimen)
         print(f"{brick_dimen=} {dimen_abbv7=}")
         assert brick_dimen[:1].upper() == dimen_abbv7[:1]
+        for dimen_abbv_char in dimen_abbv7:
+            assert dimen_abbv_char in brick_dimen.upper()
 
 
 def test_get_dimen_abbv2_HasAll_dimens():
@@ -73,7 +75,7 @@ def test_get_dimen_abbv2_HasAll_dimens():
     # THEN
     expected_abbv2_set = set()
     brick_config_keys = set(get_brick_config_dict().keys())
-    brick_config_keys.add("jargon_core")
+    brick_config_keys.add("deduce_core")
     for brick_dimen in brick_config_keys:
         dimen_abbv2 = get_dimen_abbv2(brick_dimen)
         print(f"{dimen_abbv2=}")
@@ -82,6 +84,8 @@ def test_get_dimen_abbv2_HasAll_dimens():
         assert brick_dimen[:1].upper() == dimen_abbv2[:1]
         expected_abbv2_set.add(dimen_abbv2)
         assert dimen_abbv2 in gen_abbv2_set
+        for dimen_abbv_char in dimen_abbv2:
+            assert dimen_abbv_char in brick_dimen.upper()
 
     assert gen_abbv2_set == expected_abbv2_set
     assert len(gen_abbv2_set) == len(ALL_DIMEN_ABBV7)
@@ -141,15 +145,15 @@ def test_create_prime_tablename_ReturnsObj_Scenario0_ExpectedReturns():
     mmtweek_s_agg_table = create_prime_tablename(kw.mmtweek, kw.s_agg)
     mmtoffi_s_agg_table = create_prime_tablename(kw.mmtoffi, kw.s_agg)
     tshtime_s_agg_table = create_prime_tablename(kw.tshtime, kw.s_agg)
-    jrnname_s_agg_table = create_prime_tablename(kw.jrnname, kw.s_agg)
-    jrnlabe_s_agg_table = create_prime_tablename(kw.jrnlabe, kw.s_agg)
-    jrnrope_s_agg_table = create_prime_tablename(kw.jrnrope, kw.s_agg)
-    jrntitl_s_agg_table = create_prime_tablename(kw.jrntitl, kw.s_agg)
-    jrntitl_h_vld_table = create_prime_tablename(kw.jrntitl, kw.h_vld)
-    jrntitl_s_raw_table = create_prime_tablename(kw.jrntitl, kw.s_raw)
-    jrntitl_s_val_table = create_prime_tablename(kw.jrntitl, kw.s_vld)
-    jrncore_s_raw_table = create_prime_tablename(kw.jrncore, kw.s_raw)
-    jrncore_s_agg_table = create_prime_tablename(kw.jrncore, kw.s_agg)
+    ddcname_s_agg_table = create_prime_tablename(kw.ddcname, kw.s_agg)
+    ddclabe_s_agg_table = create_prime_tablename(kw.ddclabe, kw.s_agg)
+    ddcrope_s_agg_table = create_prime_tablename(kw.ddcrope, kw.s_agg)
+    ddctitl_s_agg_table = create_prime_tablename(kw.ddctitl, kw.s_agg)
+    ddctitl_h_vld_table = create_prime_tablename(kw.ddctitl, kw.h_vld)
+    ddctitl_s_raw_table = create_prime_tablename(kw.ddctitl, kw.s_raw)
+    ddctitl_s_val_table = create_prime_tablename(kw.ddctitl, kw.s_vld)
+    ddccore_s_raw_table = create_prime_tablename(kw.ddccore, kw.s_raw)
+    ddccore_s_agg_table = create_prime_tablename(kw.ddccore, kw.s_agg)
     prncont_job_table = create_prime_tablename(kw.prncont, kw.job, None)
     prngrou_job_table = create_prime_tablename(kw.prngrou, kw.job, None)
 
@@ -173,15 +177,15 @@ def test_create_prime_tablename_ReturnsObj_Scenario0_ExpectedReturns():
     assert mmtweek_s_agg_table == f"{kw.moment_epoch_weekday}_{kw.s_agg}"
     assert mmtoffi_s_agg_table == f"{kw.moment_timeoffi}_{kw.s_agg}"
     assert tshtime_s_agg_table == f"{kw.tash_timenum}_{kw.s_agg}"
-    assert jrnname_s_agg_table == f"{kw.jargon_name}_{kw.s_agg}"
-    assert jrnlabe_s_agg_table == f"{kw.jargon_label}_{kw.s_agg}"
-    assert jrnrope_s_agg_table == f"{kw.jargon_rope}_{kw.s_agg}"
-    assert jrntitl_s_agg_table == f"{kw.jargon_title}_{kw.s_agg}"
-    assert jrntitl_h_vld_table == f"{kw.jargon_title}_{kw.h_vld}"
-    assert jrntitl_s_raw_table == f"{kw.jargon_title}_{kw.s_raw}"
-    assert jrntitl_s_val_table == f"{kw.jargon_title}_{kw.s_vld}"
-    assert jrncore_s_raw_table == f"{kw.jargon_core}_{kw.s_raw}"
-    assert jrncore_s_agg_table == f"{kw.jargon_core}_{kw.s_agg}"
+    assert ddcname_s_agg_table == f"{kw.deduce_name}_{kw.s_agg}"
+    assert ddclabe_s_agg_table == f"{kw.deduce_label}_{kw.s_agg}"
+    assert ddcrope_s_agg_table == f"{kw.deduce_rope}_{kw.s_agg}"
+    assert ddctitl_s_agg_table == f"{kw.deduce_title}_{kw.s_agg}"
+    assert ddctitl_h_vld_table == f"{kw.deduce_title}_{kw.h_vld}"
+    assert ddctitl_s_raw_table == f"{kw.deduce_title}_{kw.s_raw}"
+    assert ddctitl_s_val_table == f"{kw.deduce_title}_{kw.s_vld}"
+    assert ddccore_s_raw_table == f"{kw.deduce_core}_{kw.s_raw}"
+    assert ddccore_s_agg_table == f"{kw.deduce_core}_{kw.s_agg}"
     assert prncont_job_table == f"{kw.person_contactunit}_job"
     assert prngrou_job_table == f"{kw.person_groupunit}_job"
 
@@ -199,13 +203,13 @@ def test_get_all_dimen_columns_set_ReturnsObj_Scenario0_brick_config_Dimens():
         assert dimen_columns == expected_columns
 
 
-def test_get_all_dimen_columns_set_ReturnsObj_Scenario1_jargon_core_Dimens():
+def test_get_all_dimen_columns_set_ReturnsObj_Scenario1_deduce_core_Dimens():
     # ESTABLISH / WHEN
-    jargon_core_columns = get_all_dimen_columns_set(kw.jargon_core)
+    deduce_core_columns = get_all_dimen_columns_set(kw.deduce_core)
 
     # THEN
     expected_columns = {kw.spark_face, kw.otx_knot, kw.inx_knot, kw.unknown_str}
-    assert jargon_core_columns == expected_columns
+    assert deduce_core_columns == expected_columns
 
 
 def test_etl_stage_types_config_path_ReturnsObj():
@@ -318,8 +322,8 @@ def test_get_etl_brick_category_config_dict_ReturnsObj_Scenario0_IsFullyPopulate
     assert etl_brick_category_config
     etl_brick_category_config_dimens = set(etl_brick_category_config.keys())
     assert kw.moment in etl_brick_category_config_dimens
-    assert kw.jargon_core in etl_brick_category_config_dimens
-    assert kw.jargon in etl_brick_category_config_dimens
+    assert kw.deduce_core in etl_brick_category_config_dimens
+    assert kw.deduce in etl_brick_category_config_dimens
     assert kw.person in etl_brick_category_config_dimens
     assert kw.tash in etl_brick_category_config_dimens
     assert len(etl_brick_category_config_dimens) == 5
@@ -331,7 +335,7 @@ def test_get_etl_brick_category_config_dict_ReturnsObj_Scenario0_IsFullyPopulate
             print(f"{stage_type=}")
     # check each brick category has different intial character
     simple_config_dimens = copy_copy(etl_brick_category_config_dimens)
-    simple_config_dimens.remove(kw.jargon_core)
+    simple_config_dimens.remove(kw.deduce_core)
     for simple_config_dimen in simple_config_dimens:
         for x_config_dimen in simple_config_dimens:
             if simple_config_dimen != x_config_dimen:
@@ -415,7 +419,7 @@ def test_get_prime_columns_ReturnsObj_Scenario2_moment_epoch_month():
     }
 
 
-def test_get_prime_columns_ReturnsObj_Scenario3_h_raw_set_jargonable_otx_inx_args():
+def test_get_prime_columns_ReturnsObj_Scenario3_h_raw_set_deduceable_otx_inx_args():
     # ESTABLISH
     x_dimen = kw.moment_epoch_month
     table_keylist = [kw.h_raw]

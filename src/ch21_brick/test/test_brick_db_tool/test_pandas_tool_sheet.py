@@ -152,7 +152,7 @@ def test_save_sheet_AddNewSheetToExistingFile(temp_excel_file, sample_dataframe)
     pandas_testing_assert_frame_equal(df_new, sample_dataframe)
 
 
-def test_get_all_excel_sheet_names_ReturnsObj_Scenario0_NoJargon(
+def test_get_all_excel_sheet_names_ReturnsObj_Scenario0_NoDeduce(
     temp3_fs,
 ):
     # ESTABLISH

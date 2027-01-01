@@ -25,7 +25,7 @@ def get_brick_config_dict(brick_categorys: set[str] = None) -> dict:
 
 
 def get_brick_categorys():
-    return {"person", "moment", "jargon", "tash"}
+    return {"person", "moment", "deduce", "tash"}
 
 
 def get_allowed_curds() -> set[str]:
@@ -205,7 +205,7 @@ def get_brick_sqlite_types() -> dict[str, str]:
         "iux_rope": "TEXT",
         "iux_time": "INTEGER",
         "iux_title": "TEXT",
-        "jargon_spark_num": "INTEGER",
+        "deduce_spark_num": "INTEGER",
         "job_listen_rotations": "INTEGER",
         "keeps_buildable": "INTEGER",
         "keeps_justified": "INTEGER",
@@ -368,10 +368,10 @@ class BrickFormatsEnum(str, Enum):
     bk00129_personunit_v0_0_0 = "bk00129_personunit_v0_0_0"
     bk00136_problem_healer_v0_0_0 = "bk00136_problem_healer_v0_0_0"
     bk00140_map_otx2inx_v0_0_0 = "bk00140_map_otx2inx_v0_0_0"
-    bk00142_jargon_title_v0_0_0 = "bk00142_jargon_title_v0_0_0"
-    bk00143_jargon_name_v0_0_0 = "bk00143_jargon_name_v0_0_0"
-    bk00144_jargon_label_v0_0_0 = "bk00144_jargon_label_v0_0_0"
-    bk00145_jargon_rope_v0_0_0 = "bk00145_jargon_rope_v0_0_0"
+    bk00142_deduce_title_v0_0_0 = "bk00142_deduce_title_v0_0_0"
+    bk00143_deduce_name_v0_0_0 = "bk00143_deduce_name_v0_0_0"
+    bk00144_deduce_label_v0_0_0 = "bk00144_deduce_label_v0_0_0"
+    bk00145_deduce_rope_v0_0_0 = "bk00145_deduce_rope_v0_0_0"
     bk00150_delete_person_contact_membership_v0_0_0 = (
         "bk00150_delete_person_contact_membership_v0_0_0"
     )
@@ -436,10 +436,10 @@ def get_brick_format_filenames() -> set[str]:
         ifx.bk00128_person_planunit_v0_0_0,
         ifx.bk00129_personunit_v0_0_0,
         ifx.bk00136_problem_healer_v0_0_0,
-        ifx.bk00142_jargon_title_v0_0_0,
-        ifx.bk00143_jargon_name_v0_0_0,
-        ifx.bk00144_jargon_label_v0_0_0,
-        ifx.bk00145_jargon_rope_v0_0_0,
+        ifx.bk00142_deduce_title_v0_0_0,
+        ifx.bk00143_deduce_name_v0_0_0,
+        ifx.bk00144_deduce_label_v0_0_0,
+        ifx.bk00145_deduce_rope_v0_0_0,
         ifx.bk00150_delete_person_contact_membership_v0_0_0,
         ifx.bk00151_delete_person_contactunit_v0_0_0,
         ifx.bk00152_delete_person_plan_awardunit_v0_0_0,
@@ -542,10 +542,10 @@ def get_brick_format_headers() -> dict[str, list[str]]:
         "person_name,plan_rope,begin,close,addin,numor,denom,morph,gogo_want,stop_want,poynt,pledge,problem_bool,knot": ifx.bk00128_person_planunit_v0_0_0,
         "moment_rope,person_name,credor_respect,debtor_respect,fund_pool,max_tree_traverse,fund_grain,mana_grain,respect_grain,knot": ifx.bk00129_personunit_v0_0_0,
         "moment_rope,person_name,plan_rope,healer_name,problem_bool": ifx.bk00136_problem_healer_v0_0_0,
-        "otx_title,inx_title,otx_knot,inx_knot,unknown_str": ifx.bk00142_jargon_title_v0_0_0,
-        "otx_name,inx_name,otx_knot,inx_knot,unknown_str": ifx.bk00143_jargon_name_v0_0_0,
-        "otx_label,inx_label,otx_knot,inx_knot,unknown_str": ifx.bk00144_jargon_label_v0_0_0,
-        "otx_rope,inx_rope,otx_knot,inx_knot,unknown_str": ifx.bk00145_jargon_rope_v0_0_0,
+        "otx_title,inx_title,otx_knot,inx_knot,unknown_str": ifx.bk00142_deduce_title_v0_0_0,
+        "otx_name,inx_name,otx_knot,inx_knot,unknown_str": ifx.bk00143_deduce_name_v0_0_0,
+        "otx_label,inx_label,otx_knot,inx_knot,unknown_str": ifx.bk00144_deduce_label_v0_0_0,
+        "otx_rope,inx_rope,otx_knot,inx_knot,unknown_str": ifx.bk00145_deduce_rope_v0_0_0,
         "moment_rope,person_name,contact_name,group_title_ERASE": ifx.bk00150_delete_person_contact_membership_v0_0_0,
         "moment_rope,person_name,contact_name_ERASE": ifx.bk00151_delete_person_contactunit_v0_0_0,
         "person_name,plan_rope,awardee_title_ERASE": ifx.bk00152_delete_person_plan_awardunit_v0_0_0,
@@ -687,10 +687,10 @@ def get_brick_dimen_ref() -> dict[str, set[str]]:
             "bk00173",
             "bk00174",
         },
-        "jargon_label": {"bk00144", "bk00173"},
-        "jargon_name": {"bk00143", "bk00171"},
-        "jargon_rope": {"bk00145", "bk00174"},
-        "jargon_title": {"bk00142", "bk00172"},
+        "deduce_label": {"bk00144", "bk00173"},
+        "deduce_name": {"bk00143", "bk00171"},
+        "deduce_rope": {"bk00145", "bk00174"},
+        "deduce_title": {"bk00142", "bk00172"},
     }
 
 
@@ -727,10 +727,10 @@ def get_dimen_minimum_put_brick_names() -> dict[str, str]:
         "person_plan_reasonunit": ifx.bk00127_person_plan_reasonunit_v0_0_0,
         "person_planunit": ifx.bk00128_person_planunit_v0_0_0,
         "personunit": ifx.bk00129_personunit_v0_0_0,
-        "jargon_label": ifx.bk00144_jargon_label_v0_0_0,
-        "jargon_name": ifx.bk00143_jargon_name_v0_0_0,
-        "jargon_title": ifx.bk00142_jargon_title_v0_0_0,
-        "jargon_rope": ifx.bk00145_jargon_rope_v0_0_0,
+        "deduce_label": ifx.bk00144_deduce_label_v0_0_0,
+        "deduce_name": ifx.bk00143_deduce_name_v0_0_0,
+        "deduce_title": ifx.bk00142_deduce_title_v0_0_0,
+        "deduce_rope": ifx.bk00145_deduce_rope_v0_0_0,
     }
 
 

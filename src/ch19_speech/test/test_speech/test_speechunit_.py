@@ -4,14 +4,14 @@ from ch09_person_atom.atom_config import (
     get_atom_args_obj_types,
 )
 from ch15_moment.moment_config import get_moment_args_obj_types
-from ch18_jargon.jargon_config import (
-    get_jargon_args_obj_types,
-    get_jargon_labelterm_args,
-    get_jargon_nameterm_args,
-    get_jargon_ropeterm_args,
-    get_jargon_titleterm_args,
-    get_jargonable_args,
-    jargonable_obj_types,
+from ch18_deduce.deduce_config import (
+    deduceable_obj_types,
+    get_deduce_args_obj_types,
+    get_deduce_labelterm_args,
+    get_deduce_nameterm_args,
+    get_deduce_ropeterm_args,
+    get_deduce_titleterm_args,
+    get_deduceable_args,
 )
 from ch19_speech.speech_config import (
     get_speech_args_obj_types,
@@ -38,7 +38,7 @@ def test_get_speech_args_obj_types_ReturnsObj():
     speech_args_obj_types = get_speech_args_obj_types()
 
     # THEN
-    expected_speech_args_obj_types = get_jargon_args_obj_types()
+    expected_speech_args_obj_types = get_deduce_args_obj_types()
     expected_speech_args_obj_types.pop(kw.spark_face)
     expected_speech_args_obj_types[kw.speech_audie] = kw.TitleTerm
     assert speech_args_obj_types == expected_speech_args_obj_types
@@ -49,7 +49,7 @@ def test_speechable_obj_types_ReturnsObj():
     x_speechable_obj_types = speechable_obj_types()
 
     # THEN
-    assert x_speechable_obj_types == jargonable_obj_types()
+    assert x_speechable_obj_types == deduceable_obj_types()
 
 
 def test_get_speechable_args_ReturnsObj():
@@ -58,7 +58,7 @@ def test_get_speechable_args_ReturnsObj():
 
     # THEN
     print(f"{speechable_obj_types()=}")
-    # assert speechable_args == get_jargonable_args()
+    # assert speechable_args == get_deduceable_args()
     assert speechable_args == {
         kw.awardee_title,
         kw.person_name,

@@ -277,12 +277,12 @@ def test_GoalUnit_set_goal_Raises_Scenario05_MissingIntermediateSubgoal():
 def test_GoalUnit_set_goal_Raises_Scenario06_RopeNotUnderThisGoal():
     # ESTABLISH
     big_unit = goalunit_shop("big1", "BigGoal", ":")
-    bad_ropes = [":big2:emotion1:", "big1", "emotion1"]
+    bad_ropes = [":big2:emotion1:", ":big1:", ":emotion1:"]
 
     # WHEN / THEN
     for bad_rope in bad_ropes:
         with raises(ValueError):
-            big_unit.set_goal(bad_rope, "EmotionGoal")
+            big_unit.set_goal(bad_rope, ":EmotionGoal:")
 
 
 def test_GoalUnit_set_goal_SetsAttr_Scenario07_GoalWeightGiven():
@@ -392,7 +392,7 @@ def test_GoalUnit_del_goal_Raises_Scenario04_GoalDoesNotExist():
 def test_GoalUnit_del_goal_Raises_Scenario05_RopeNotUnderThisGoal():
     # ESTABLISH
     big_unit = goalunit_shop("big1", "BigGoal", ":")
-    bad_ropes = [":big2:emotion1:", "big1", "emotion1"]
+    bad_ropes = [":big2:emotion1:", ":big1:", ":emotion1:"]
 
     # WHEN / THEN
     for bad_rope in bad_ropes:
@@ -1135,10 +1135,10 @@ def test_create_dirt_goals_md_Raises_Scenario04_GoalTypesOutOfOrderWritesNoFile(
     md_path = tmp_path / "dirt_goals.md"
     csv_path.write_text(
         CSV_HEADER
-        + "BigGoal,,:,big1\n"
-        + "EmotionGoal,,:,big1:emotion1\n"
-        + "DirtGoal,,:,big1:emotion1:dirt1\n"
-        + "EmotionGoal,,:,big1:emotion1:dirt1:emotion2\n"
+        + "BigGoal,,:,:big1:\n"
+        + "EmotionGoal,,:,:big1:emotion1:\n"
+        + "DirtGoal,,:,:big1:emotion1:dirt1:\n"
+        + "EmotionGoal,,:,:big1:emotion1:dirt1:emotion2:\n"
     )
 
     # WHEN / THEN

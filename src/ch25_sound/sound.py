@@ -1,12 +1,12 @@
 from ch05_rope.rope import default_knot_if_None
-from ch18_jargon.jargon_config import (
-    get_jargon_column_ref,
-    get_jargon_labelterm_args,
-    get_jargon_nameterm_args,
-    get_jargon_ropeterm_args,
-    get_jargon_titleterm_args,
+from ch18_deduce.deduce_config import (
+    get_deduce_column_ref,
+    get_deduce_labelterm_args,
+    get_deduce_nameterm_args,
+    get_deduce_ropeterm_args,
+    get_deduce_titleterm_args,
 )
-from ch18_jargon.jargon_main import default_unknown_str_if_None
+from ch18_deduce.deduce_main import default_unknown_str_if_None
 from ch20_db_tool.db_toolbox import (
     create_update_inconsistency_error_query,
     delete_all_duplicate_rows,
@@ -14,20 +14,20 @@ from ch20_db_tool.db_toolbox import (
 )
 from ch21_brick.brick_config import get_brick_dimen_ref
 from ch22_etl_config.etl_sqlstr import (
-    create_insert_into_jargon_core_raw_sqlstr,
-    create_insert_jargon_core_agg_into_vld_sqlstr,
-    create_insert_jargon_sound_vld_table_sqlstr,
-    create_insert_missing_spark_face_into_jargon_core_vld_sqlstr,
+    create_insert_deduce_core_agg_into_vld_sqlstr,
+    create_insert_deduce_sound_vld_table_sqlstr,
+    create_insert_into_deduce_core_raw_sqlstr,
+    create_insert_missing_spark_face_into_deduce_core_vld_sqlstr,
     create_knot_exists_in_label_error_update_sqlstr,
     create_knot_exists_in_name_error_update_sqlstr,
     create_prime_tablename,
     create_sound_agg_insert_sqlstrs,
     create_sound_raw_update_inconsist_error_message_sqlstr,
-    create_update_jargon_sound_agg_inconsist_sqlstr,
-    create_update_jrnlabe_sound_agg_knot_error_sqlstr,
-    create_update_jrnname_sound_agg_knot_error_sqlstr,
-    create_update_jrnrope_sound_agg_knot_error_sqlstr,
-    create_update_jrntitl_sound_agg_knot_error_sqlstr,
+    create_update_ddclabe_sound_agg_knot_error_sqlstr,
+    create_update_ddcname_sound_agg_knot_error_sqlstr,
+    create_update_ddcrope_sound_agg_knot_error_sqlstr,
+    create_update_ddctitl_sound_agg_knot_error_sqlstr,
+    create_update_deduce_sound_agg_inconsist_sqlstr,
     get_insert_into_heard_raw_sqlstrs,
     get_insert_into_sound_vld_sqlstrs,
     get_moment_person_sound_agg_tablenames,
@@ -62,25 +62,25 @@ def etl_sound_raw_tables_to_sound_agg_tables(cursor: sqlite3_Cursor):
     insert_sound_raw_selects_into_sound_agg_tables(cursor)
 
 
-def insert_jargon_sound_agg_into_jargon_core_raw_table(cursor: sqlite3_Cursor):
-    for dimen in get_jargon_column_ref():
-        cursor.execute(create_insert_into_jargon_core_raw_sqlstr(dimen))
-    delete_all_duplicate_rows(cursor, create_prime_tablename("jrncore", "s_raw"))
+def insert_deduce_sound_agg_into_deduce_core_raw_table(cursor: sqlite3_Cursor):
+    for dimen in get_deduce_column_ref():
+        cursor.execute(create_insert_into_deduce_core_raw_sqlstr(dimen))
+    delete_all_duplicate_rows(cursor, create_prime_tablename("ddccore", "s_raw"))
 
 
-def insert_jargon_core_agg_to_jargon_core_vld_table(cursor: sqlite3_Cursor):
+def insert_deduce_core_agg_to_deduce_core_vld_table(cursor: sqlite3_Cursor):
     knot = default_knot_if_None()
     unknown = default_unknown_str_if_None()
-    insert_sqlstr = create_insert_jargon_core_agg_into_vld_sqlstr(knot, unknown)
+    insert_sqlstr = create_insert_deduce_core_agg_into_vld_sqlstr(knot, unknown)
     cursor.execute(insert_sqlstr)
-    delete_all_duplicate_rows(cursor, create_prime_tablename("jrncore", "s_vld"))
+    delete_all_duplicate_rows(cursor, create_prime_tablename("ddccore", "s_vld"))
 
 
-def update_inconsistency_jargon_core_raw_table(cursor: sqlite3_Cursor):
-    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", "s_raw")
+def update_inconsistency_deduce_core_raw_table(cursor: sqlite3_Cursor):
+    deduce_core_s_raw_tablename = create_prime_tablename("ddccore", "s_raw")
     sqlstr = create_update_inconsistency_error_query(
         cursor,
-        x_tablename=jargon_core_s_raw_tablename,
+        x_tablename=deduce_core_s_raw_tablename,
         focus_columns={"spark_face"},
         exclude_columns={"source_dimen"},
         error_holder_column="error_message",
@@ -90,82 +90,82 @@ def update_inconsistency_jargon_core_raw_table(cursor: sqlite3_Cursor):
     cursor.execute(sqlstr)
 
 
-def insert_jargon_core_raw_to_jargon_core_agg_table(cursor: sqlite3_Cursor):
-    jargon_core_s_raw_tablename = create_prime_tablename("jrncore", "s_raw")
-    jargon_core_s_agg_tablename = create_prime_tablename("jrncore", "s_agg")
+def insert_deduce_core_raw_to_deduce_core_agg_table(cursor: sqlite3_Cursor):
+    deduce_core_s_raw_tablename = create_prime_tablename("ddccore", "s_raw")
+    deduce_core_s_agg_tablename = create_prime_tablename("ddccore", "s_agg")
     sqlstr = f"""
-INSERT INTO {jargon_core_s_agg_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
+INSERT INTO {deduce_core_s_agg_tablename} (spark_face, otx_knot, inx_knot, unknown_str)
 SELECT spark_face, MAX(otx_knot), MAX(inx_knot), MAX(unknown_str)
-FROM {jargon_core_s_raw_tablename}
+FROM {deduce_core_s_raw_tablename}
 WHERE error_message IS NULL
 GROUP BY spark_face
 """
     cursor.execute(sqlstr)
-    delete_all_duplicate_rows(cursor, jargon_core_s_agg_tablename)
+    delete_all_duplicate_rows(cursor, deduce_core_s_agg_tablename)
 
 
-def update_jargon_sound_agg_inconsist_errors(cursor: sqlite3_Cursor):
-    for dimen in get_jargon_column_ref():
-        cursor.execute(create_update_jargon_sound_agg_inconsist_sqlstr(dimen))
+def update_deduce_sound_agg_inconsist_errors(cursor: sqlite3_Cursor):
+    for dimen in get_deduce_column_ref():
+        cursor.execute(create_update_deduce_sound_agg_inconsist_sqlstr(dimen))
 
 
-def update_jargon_sound_agg_knot_errors(cursor: sqlite3_Cursor):
-    cursor.execute(create_update_jrnlabe_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_jrnrope_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_jrnname_sound_agg_knot_error_sqlstr())
-    cursor.execute(create_update_jrntitl_sound_agg_knot_error_sqlstr())
+def update_deduce_sound_agg_knot_errors(cursor: sqlite3_Cursor):
+    cursor.execute(create_update_ddclabe_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_ddcrope_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_ddcname_sound_agg_knot_error_sqlstr())
+    cursor.execute(create_update_ddctitl_sound_agg_knot_error_sqlstr())
 
 
-def insert_jargon_sound_agg_tables_to_jargon_sound_vld_table(
+def insert_deduce_sound_agg_tables_to_deduce_sound_vld_table(
     cursor: sqlite3_Cursor,
 ):
-    for dimen in get_jargon_column_ref():
-        cursor.execute(create_insert_jargon_sound_vld_table_sqlstr(dimen))
+    for dimen in get_deduce_column_ref():
+        cursor.execute(create_insert_deduce_sound_vld_table_sqlstr(dimen))
         delete_all_duplicate_rows(cursor, create_prime_tablename(dimen, "s_vld"))
 
 
 def set_moment_person_sound_agg_knot_errors(cursor: sqlite3_Cursor):
-    jargon_label_args = get_jargon_labelterm_args()
-    jargon_name_args = get_jargon_nameterm_args()
-    jargon_title_args = get_jargon_titleterm_args()
-    jargon_rope_args = get_jargon_ropeterm_args()
-    jargon_args = copy_copy(jargon_label_args)
-    jargon_args.update(jargon_name_args)
-    jargon_args.update(jargon_title_args)
-    jargon_args.update(jargon_rope_args)
-    jargonable_tuples = get_moment_person_sound_agg_jargonable_columns(
-        cursor, jargon_args
+    deduce_label_args = get_deduce_labelterm_args()
+    deduce_name_args = get_deduce_nameterm_args()
+    deduce_title_args = get_deduce_titleterm_args()
+    deduce_rope_args = get_deduce_ropeterm_args()
+    deduce_args = copy_copy(deduce_label_args)
+    deduce_args.update(deduce_name_args)
+    deduce_args.update(deduce_title_args)
+    deduce_args.update(deduce_rope_args)
+    deduceable_tuples = get_moment_person_sound_agg_deduceable_columns(
+        cursor, deduce_args
     )
-    for heard_raw_tablename, jargonable_columnname in jargonable_tuples:
+    for heard_raw_tablename, deduceable_columnname in deduceable_tuples:
         error_update_sqlstr = None
-        if jargonable_columnname in jargon_label_args:
+        if deduceable_columnname in deduce_label_args:
             error_update_sqlstr = create_knot_exists_in_label_error_update_sqlstr(
-                heard_raw_tablename, jargonable_columnname
+                heard_raw_tablename, deduceable_columnname
             )
-        if jargonable_columnname in jargon_name_args:
+        if deduceable_columnname in deduce_name_args:
             error_update_sqlstr = create_knot_exists_in_name_error_update_sqlstr(
-                heard_raw_tablename, jargonable_columnname
+                heard_raw_tablename, deduceable_columnname
             )
         if error_update_sqlstr:
             cursor.execute(error_update_sqlstr)
 
 
-def get_moment_person_sound_agg_jargonable_columns(
-    cursor: sqlite3_Cursor, jargon_args: set[str]
+def get_moment_person_sound_agg_deduceable_columns(
+    cursor: sqlite3_Cursor, deduce_args: set[str]
 ) -> set[tuple[str, str]]:
-    jargon_columns = set()
+    deduce_columns = set()
     for x_tablename in get_insert_into_heard_raw_sqlstrs().keys():
         x_tablename = x_tablename.replace("_h_", "_s_")
         x_tablename = x_tablename.replace("_raw", "_agg")
         for columnname in get_table_columns(cursor, x_tablename):
-            if columnname in jargon_args:
-                jargon_columns.add((x_tablename, columnname))
-    return jargon_columns
+            if columnname in deduce_args:
+                deduce_columns.add((x_tablename, columnname))
+    return deduce_columns
 
 
-def populate_jargon_core_vld_with_missing_spark_faces(cursor: sqlite3_Cursor):
+def populate_deduce_core_vld_with_missing_spark_faces(cursor: sqlite3_Cursor):
     for agg_tablename in get_moment_person_sound_agg_tablenames():
-        insert_sqlstr = create_insert_missing_spark_face_into_jargon_core_vld_sqlstr(
+        insert_sqlstr = create_insert_missing_spark_face_into_deduce_core_vld_sqlstr(
             default_knot=default_knot_if_None(),
             default_unknown=default_unknown_str_if_None(),
             moment_person_sound_agg_tablename=agg_tablename,
@@ -173,17 +173,17 @@ def populate_jargon_core_vld_with_missing_spark_faces(cursor: sqlite3_Cursor):
         cursor.execute(insert_sqlstr)
 
 
-def etl_jargon_sound_agg_tables_to_jargon_sound_vld_tables(
+def etl_deduce_sound_agg_tables_to_deduce_sound_vld_tables(
     cursor: sqlite3_Cursor,
 ):
-    insert_jargon_sound_agg_into_jargon_core_raw_table(cursor)
-    update_inconsistency_jargon_core_raw_table(cursor)
-    insert_jargon_core_raw_to_jargon_core_agg_table(cursor)
-    insert_jargon_core_agg_to_jargon_core_vld_table(cursor)
-    populate_jargon_core_vld_with_missing_spark_faces(cursor)
-    update_jargon_sound_agg_inconsist_errors(cursor)
-    update_jargon_sound_agg_knot_errors(cursor)
-    insert_jargon_sound_agg_tables_to_jargon_sound_vld_table(cursor)
+    insert_deduce_sound_agg_into_deduce_core_raw_table(cursor)
+    update_inconsistency_deduce_core_raw_table(cursor)
+    insert_deduce_core_raw_to_deduce_core_agg_table(cursor)
+    insert_deduce_core_agg_to_deduce_core_vld_table(cursor)
+    populate_deduce_core_vld_with_missing_spark_faces(cursor)
+    update_deduce_sound_agg_inconsist_errors(cursor)
+    update_deduce_sound_agg_knot_errors(cursor)
+    insert_deduce_sound_agg_tables_to_deduce_sound_vld_table(cursor)
 
 
 def etl_sound_agg_tables_to_sound_vld_tables(cursor: sqlite3_Cursor):

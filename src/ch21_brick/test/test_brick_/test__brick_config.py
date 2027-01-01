@@ -27,11 +27,11 @@ from ch17_nabu.nabu_config import (
     get_nabu_dimens,
     get_nabuable_args,
 )
-from ch18_jargon.jargon_config import (
-    get_jargon_args_dimen_mapping,
-    get_jargon_config_dict,
-    get_jargon_dimens,
-    get_jargonable_args,
+from ch18_deduce.deduce_config import (
+    get_deduce_args_dimen_mapping,
+    get_deduce_config_dict,
+    get_deduce_dimens,
+    get_deduceable_args,
 )
 from ch19_speech.speech_config import (  # get_speech_args_dimen_mapping,; get_speech_dimens,
     get_speech_args_dimen_mapping,
@@ -101,24 +101,24 @@ def test_get_keg_elements_sort_order_ReturnsObj():
     assert nabuable_otx_cols.issubset(table_sorting_priority)
     assert nabuable_inx_cols.issubset(table_sorting_priority)
 
-    # jargon args
-    jargon_args = set(get_jargon_args_dimen_mapping().keys())
+    # deduce args
+    deduce_args = set(get_deduce_args_dimen_mapping().keys())
     # print(f"{moment_args=}")
-    # print(f"{jargon_args.difference(set(table_sorting_priority))=}")
-    assert jargon_args.issubset(set(table_sorting_priority))
-    jargonable_otx_cols = {f"{trl_arg}_otx" for trl_arg in get_jargonable_args()}
-    jargonable_inx_cols = {f"{trl_arg}_inx" for trl_arg in get_jargonable_args()}
-    # print(f"{jargonable_otx_cols=}")
-    # print(f"{jargonable_inx_cols=}")
-    assert jargonable_otx_cols.issubset(table_sorting_priority)
-    assert jargonable_inx_cols.issubset(table_sorting_priority)
+    # print(f"{deduce_args.difference(set(table_sorting_priority))=}")
+    assert deduce_args.issubset(set(table_sorting_priority))
+    deduceable_otx_cols = {f"{trl_arg}_otx" for trl_arg in get_deduceable_args()}
+    deduceable_inx_cols = {f"{trl_arg}_inx" for trl_arg in get_deduceable_args()}
+    # print(f"{deduceable_otx_cols=}")
+    # print(f"{deduceable_inx_cols=}")
+    assert deduceable_otx_cols.issubset(table_sorting_priority)
+    assert deduceable_inx_cols.issubset(table_sorting_priority)
     x_delete_keys = all_person_dimen_delete_keys
-    jargonable_delete_otx_cols = {f"{trl_arg}_otx" for trl_arg in x_delete_keys}
-    jargonable_delete_inx_cols = {f"{trl_arg}_inx" for trl_arg in x_delete_keys}
-    # print(f"{jargonable_delete_otx_cols=}")
-    # print(f"{jargonable_delete_inx_cols=}")
-    assert jargonable_delete_otx_cols.issubset(table_sorting_priority)
-    assert jargonable_delete_inx_cols.issubset(table_sorting_priority)
+    deduceable_delete_otx_cols = {f"{trl_arg}_otx" for trl_arg in x_delete_keys}
+    deduceable_delete_inx_cols = {f"{trl_arg}_inx" for trl_arg in x_delete_keys}
+    # print(f"{deduceable_delete_otx_cols=}")
+    # print(f"{deduceable_delete_inx_cols=}")
+    assert deduceable_delete_otx_cols.issubset(table_sorting_priority)
+    assert deduceable_delete_inx_cols.issubset(table_sorting_priority)
 
     # speech args
     speech_args = set(get_speech_args_dimen_mapping().keys())
@@ -151,7 +151,7 @@ def test_get_keg_elements_sort_order_ReturnsObj():
     assert table_sorting_priority[0] == kw.world_name
     assert table_sorting_priority[1] == kw.brick_type
     assert table_sorting_priority[2] == kw.source_dimen
-    assert table_sorting_priority[3] == kw.jargon_spark_num
+    assert table_sorting_priority[3] == kw.deduce_spark_num
     assert table_sorting_priority[4] == kw.spark_num
     assert table_sorting_priority[5] == kw.spark_face
     assert table_sorting_priority[6] == f"{kw.spark_face}_otx"
@@ -447,11 +447,11 @@ def test_get_keg_elements_sort_order_ReturnsObj():
     all_args.update(person_calc_args)
     all_args.update(tash_args)
     all_args.update(nabu_args)
-    all_args.update(jargon_args)
-    all_args.update(jargonable_otx_cols)
-    all_args.update(jargonable_inx_cols)
-    all_args.update(jargonable_delete_otx_cols)
-    all_args.update(jargonable_delete_inx_cols)
+    all_args.update(deduce_args)
+    all_args.update(deduceable_otx_cols)
+    all_args.update(deduceable_inx_cols)
+    all_args.update(deduceable_delete_otx_cols)
+    all_args.update(deduceable_delete_inx_cols)
     all_args.update(speech_args)
     all_args.update(speechable_iux_cols)
     all_args.update(speechable_aux_cols)
@@ -465,7 +465,7 @@ def test_get_keg_elements_sort_order_ReturnsObj():
     all_args.add(kw.spark_num)
     all_args.add(kw.spark_face)
     all_args.add(kw.source_dimen)
-    all_args.add(kw.jargon_spark_num)
+    all_args.add(kw.deduce_spark_num)
     all_args.add(kw.error_message)
     all_args.add(kw.world_name)
     all_args.add(kw.net_funds)  # kpi columns
@@ -675,7 +675,7 @@ def test_get_brick_sqlite_types_ReturnsObj():
     assert sqlite_types.get(kw.iux_rope) == "TEXT"
     assert sqlite_types.get(kw.iux_time) == "INTEGER"
     assert sqlite_types.get(kw.iux_title) == "TEXT"
-    assert sqlite_types.get(kw.jargon_spark_num) == "INTEGER"
+    assert sqlite_types.get(kw.deduce_spark_num) == "INTEGER"
     assert sqlite_types.get(kw.job_listen_rotations) == "INTEGER"
     assert sqlite_types.get(kw.keeps_buildable) == "INTEGER"
     assert sqlite_types.get(kw.keeps_justified) == "INTEGER"
@@ -837,7 +837,7 @@ def test_get_brick_categorys_ReturnsObj():
     # ESTABLISH / WHEN
     brick_categorys = get_brick_categorys()
     # THEN
-    assert brick_categorys == {kw.person, kw.moment, kw.jargon, kw.tash}
+    assert brick_categorys == {kw.person, kw.moment, kw.deduce, kw.tash}
     expected_brick_categorys = set()
     for brick_dimen_dict in get_brick_config_dict().values():
         expected_brick_categorys.add(brick_dimen_dict.get(kw.brick_category))
@@ -911,18 +911,18 @@ def test_get_brick_config_dict_ReturnsObj_Scenario0_IsFullyPopulated():
     assert kw.person_planunit in brick_config_dimens
     assert kw.personunit in brick_config_dimens
     assert kw.tash_timenum in brick_config_dimens
-    assert kw.jargon_name in brick_config_dimens
-    assert kw.jargon_title in brick_config_dimens
-    assert kw.jargon_label in brick_config_dimens
-    assert kw.jargon_rope in brick_config_dimens
+    assert kw.deduce_name in brick_config_dimens
+    assert kw.deduce_title in brick_config_dimens
+    assert kw.deduce_label in brick_config_dimens
+    assert kw.deduce_rope in brick_config_dimens
     assert get_person_dimens().issubset(brick_config_dimens)
     assert get_moment_dimens().issubset(brick_config_dimens)
     assert get_tash_dimens().issubset(brick_config_dimens)
-    assert get_jargon_dimens().issubset(brick_config_dimens)
+    assert get_deduce_dimens().issubset(brick_config_dimens)
     gen_all_dimens = get_person_dimens()
     gen_all_dimens.update(get_moment_dimens())
     gen_all_dimens.update(get_tash_dimens())
-    gen_all_dimens.update(get_jargon_dimens())
+    gen_all_dimens.update(get_deduce_dimens())
     assert gen_all_dimens == brick_config_dimens
     assert len(x_brick_config) == 23
     _validate_brick_config(x_brick_config)
@@ -933,7 +933,7 @@ def _validate_brick_config(x_brick_config: dict):
     atom_config_dict = get_atom_config_dict()
     moment_config_dict = get_moment_config_dict()
     tash_config_dict = get_tash_config_dict()
-    jargon_config_dict = get_jargon_config_dict()
+    deduce_config_dict = get_deduce_config_dict()
     # for every brick_format file there exists a unique brick_type with leading zeros to make 5 digits
     for brick_dimen, brick_dict in x_brick_config.items():
         print(f"{brick_dimen=}")
@@ -951,8 +951,8 @@ def _validate_brick_config(x_brick_config: dict):
             sub_dimen = moment_config_dict.get(brick_dimen)
         elif brick_dict.get(kw.brick_category) == kw.tash:
             sub_dimen = tash_config_dict.get(brick_dimen)
-        elif brick_dict.get(kw.brick_category) == kw.jargon:
-            sub_dimen = jargon_config_dict.get(brick_dimen)
+        elif brick_dict.get(kw.brick_category) == kw.deduce:
+            sub_dimen = deduce_config_dict.get(brick_dimen)
 
         assert brick_dict.get(kw.allowed_crud) in get_allowed_curds()
 
@@ -971,10 +971,10 @@ def _validate_brick_config(x_brick_config: dict):
             "map_otx2inx",
             kw.tash_timenum,
             kw.tash_fundnum,
-            kw.jargon_title,
-            kw.jargon_name,
-            kw.jargon_label,
-            kw.jargon_rope,
+            kw.deduce_title,
+            kw.deduce_name,
+            kw.deduce_label,
+            kw.deduce_rope,
         }:
             assert brick_allowed_crud == kw.insert_one_time
         elif brick_dimen in {kw.moment_budunit, kw.moment_ceckbook, kw.moment_timeoffi}:
@@ -1069,7 +1069,7 @@ def test_get_brick_format_filenames_ReturnsObj_Validate_brick_format_files():
     valid_brick_dimens.update(get_person_dimens())
     valid_brick_dimens.update(get_moment_dimens())
     valid_brick_dimens.update(get_tash_dimens())
-    valid_brick_dimens.update(get_jargon_dimens())
+    valid_brick_dimens.update(get_deduce_dimens())
     print("get_brick_config_dict")
     config_dict = get_brick_config_dict()
 
@@ -1175,10 +1175,10 @@ def set_brick_config_json(dimen: str, build_order: int):
 def test_get_brick_config_dict_ReturnsObj_Scenario1_Check_build_order():
     # ESTABLISH / WHEN
     bo = kw.build_order
-    # set_brick_config_json(kw.jargon_name, 0)
-    # set_brick_config_json(kw.jargon_title, 1)
-    # set_brick_config_json(kw.jargon_label, 2)
-    # set_brick_config_json(kw.jargon_rope, 3)
+    # set_brick_config_json(kw.deduce_name, 0)
+    # set_brick_config_json(kw.deduce_title, 1)
+    # set_brick_config_json(kw.deduce_label, 2)
+    # set_brick_config_json(kw.deduce_rope, 3)
     # set_brick_config_json(kw.momentunit, 5)
     # set_brick_config_json(kw.moment_epoch_hour, 6)
     # set_brick_config_json(kw.moment_epoch_month, 7)
@@ -1199,10 +1199,10 @@ def test_get_brick_config_dict_ReturnsObj_Scenario1_Check_build_order():
     x_brick_config = get_brick_config_dict()
 
     # THEN
-    assert x_brick_config.get(kw.jargon_name).get(bo) == 0
-    assert x_brick_config.get(kw.jargon_title).get(bo) == 1
-    assert x_brick_config.get(kw.jargon_label).get(bo) == 2
-    assert x_brick_config.get(kw.jargon_rope).get(bo) == 3
+    assert x_brick_config.get(kw.deduce_name).get(bo) == 0
+    assert x_brick_config.get(kw.deduce_title).get(bo) == 1
+    assert x_brick_config.get(kw.deduce_label).get(bo) == 2
+    assert x_brick_config.get(kw.deduce_rope).get(bo) == 3
     assert x_brick_config.get(kw.tash_timenum).get(bo) == 4
     assert x_brick_config.get(kw.tash_fundnum).get(bo) == 5
     assert x_brick_config.get(kw.momentunit).get(bo) == 6
@@ -1239,10 +1239,10 @@ def test_get_brick_config_dict_ReturnsObj_Scenario2_Person():
     person_brick_config = get_brick_config_dict(kw.person)
 
     # THEN
-    assert not person_brick_config.get(kw.jargon_name)
-    assert not person_brick_config.get(kw.jargon_title)
-    assert not person_brick_config.get(kw.jargon_label)
-    assert not person_brick_config.get(kw.jargon_rope)
+    assert not person_brick_config.get(kw.deduce_name)
+    assert not person_brick_config.get(kw.deduce_title)
+    assert not person_brick_config.get(kw.deduce_label)
+    assert not person_brick_config.get(kw.deduce_rope)
     assert not person_brick_config.get(kw.tash_timenum)
     assert not person_brick_config.get(kw.momentunit)
     assert not person_brick_config.get(kw.moment_epoch_hour)
@@ -1268,8 +1268,8 @@ def test_get_brick_config_dict_ReturnsObj_Scenario3_CountDimens():
     assert len(get_brick_config_dict(brick_categorys={kw.person})) == 10
     assert len(get_brick_config_dict(brick_categorys={kw.moment})) == 7
     assert len(get_brick_config_dict(brick_categorys={kw.tash})) == 2
-    assert len(get_brick_config_dict(brick_categorys={kw.jargon})) == 4
-    assert len(get_brick_config_dict({kw.tash, kw.jargon})) == 6
+    assert len(get_brick_config_dict(brick_categorys={kw.deduce})) == 4
+    assert len(get_brick_config_dict({kw.tash, kw.deduce})) == 6
 
 
 def test_get_quick_bricks_column_ref_ReturnsObj():
